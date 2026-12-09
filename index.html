@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אטלס פיזיקה</title>
+<meta name="claude:search" content="אתר לימוד בעברית לפיזיקה עם סרגל צד ועמוד לכל נושא. יחידת מימדים וגדלים: גדלים פיזיקליים, יחידות מידה, קידומות, מעבר יחידות, רישום מדעי, מסה ומשקל, תאוצת הכובד, נפח וצפיפות. יחידת כוחות ווקטורים: מהו כוח, סימון כוח, שקול כוחות, טריגונומטריה, פירוק כוח לרכיבים וחיבור כוחות במרחב. כולל הדמיות אינטראקטיביות, סרטון צעד-אחר-צעד, מחשבון שיטת הטבלה, דוגמאות פתורות ותרגול עם פתרונות. עיצוב בצבעי כחול כהה, תכלת לרכיב X וכתום לרכיב Y.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap">
+<style>
+/* VOICE everyday study: clear, calm, one visual language from top to bottom
+   IDEA the teacher's force diagram: navy force arrows, cyan X-components, orange Y-components, red resultant
+   PICTURE a draggable force arrow on a block, then every topic shows its mechanism live (sliders, drag, step-by-step film)
+   COLOUR white / deep night ground, navy lead, cyan + orange for components, red for the resultant R
+   TYPE "IBM Plex Sans Hebrew" throughout, 700 for headings, light weights for large numbers
+   LAYOUT sticky topic bar; each topic a full band: text beside its live figure; stacks below 760px */
+:root{color-scheme:light dark;--page:light-dark(#e9ecf0,#0f1115);--bg:light-dark(#ffffff,#181b21);--ink:light-dark(#171b21,#e8eaee);--mute:light-dark(#5c6470,#9aa1ac);--navy:light-dark(#3346c8,#93a3ff);--acc:light-dark(#3346c8,#93a3ff);--panel:light-dark(#f3f5f8,#20242c);--line:light-dark(#e0e4ea,#2c313a);--x:light-dark(#1d7fc0,#5db6ee);--y:light-dark(#d2741c,#f1a55c);--r:light-dark(#c93a52,#ff7d91);--band:light-dark(#171b21,#0b0d10);--xbg:light-dark(#e6f2fa,#14283a);--ybg:light-dark(#fcf0e3,#35261a);--tint:light-dark(#eceefc,#262b45);--sh:0 1px 2px rgba(20,25,35,.05),0 18px 50px -12px rgba(20,25,35,.12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans Hebrew",sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--navy)}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:1.08em;white-space:nowrap}
+.x{color:var(--x);font-weight:700}.y{color:var(--y);font-weight:700}.rr{color:var(--r);font-weight:700}.nv{color:var(--navy);font-weight:700}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+.ucard{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:22px;border-radius:16px;background:var(--band);color:#fff;text-decoration:none}
+.ucard .ubig{grid-row:span 2;font:800 56px/1 "IBM Plex Sans Hebrew";color:#3fd0f0}
+.ucard b{font:800 24px "IBM Plex Sans Hebrew"}.ucard span:last-child{color:#c8d8f6;font-size:15px}
+.ucard:hover{outline:3px solid var(--x)}
+.tree{display:grid;gap:14px;justify-items:center}
+.tnode{padding:12px 18px;border-radius:12px;text-align:center;font:700 18px "IBM Plex Sans Hebrew";background:var(--panel);border:2px solid var(--navy)}
+.tnode small{display:block;font:400 14.5px "IBM Plex Sans Hebrew";color:var(--mute)}
+.tnode.ok{border-color:light-dark(#0a7a3c,#5be08f)}.tnode.no{border-color:var(--r)}
+.tsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;position:relative;padding-top:18px}
+.tsplit:before{content:"";position:absolute;top:0;left:25%;right:25%;height:18px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
+.fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fund div{background:var(--band);color:#fff;border-radius:12px;padding:14px;text-align:center}
+.fund .m{display:block;font-size:30px;color:#3fd0f0}.fund b{font:700 18px "IBM Plex Sans Hebrew";display:block}.fund small{color:#c8d8f6}
+.fund2{margin-top:10px;color:var(--mute);font-size:15px}
+.eqbox{display:flex;gap:10px;align-items:center;justify-content:center;font:700 26px "IBM Plex Sans Hebrew",sans-serif;margin-top:10px}
+.eb{border:2px solid;border-radius:10px;padding:6px 16px}.eb.q{color:var(--navy)}.eb.n{color:var(--x)}.eb.u{color:var(--y)}
+.eqlab{display:flex;justify-content:center;gap:18px;font-size:14px;color:var(--mute);flex-direction:row-reverse}
+.eqrow{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:20px;margin:6px 0}
+.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.clocks b{display:block;font-family:"IBM Plex Sans Hebrew"}.clocks span{color:var(--mute);font-size:15px}
+tr.hl td{background:light-dark(#fff4c2,#3a3208)}
+.ladder{display:grid;gap:4px;margin-top:8px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+.lr .m{font-size:17px}.lr .pw{color:var(--mute);font-size:14px}
+.lr.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}.lr.on .pw{color:inherit}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:90px;margin:14px 0;font:20px "IBM Plex Sans Hebrew",sans-serif;padding:14px;background:var(--panel);border-radius:12px}
+.frac{display:inline-grid;text-align:center;animation:pop .5s}
+.frac span:first-child{border-bottom:2px solid var(--ink);padding:0 6px}
+.chain u{text-decoration:none}.chain u.x{text-decoration:line-through;text-decoration-color:var(--r);text-decoration-thickness:3px;color:var(--mute)}
+.cres{color:var(--r);font-weight:700;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.pow{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.pow div{display:flex;gap:8px;justify-content:center;padding:8px;border-radius:8px;background:var(--panel)}
+.digits{display:flex;flex-wrap:wrap;gap:3px;margin:16px 0 8px;font:700 24px "IBM Plex Sans Hebrew",sans-serif}
+.digits span{border:1px solid var(--line);border-radius:6px;padding:2px 8px}.digits span.ld{border-color:var(--navy);background:var(--panel)}
+.digits i{font-style:normal;align-self:end;padding:0 2px}.digits .nd{color:var(--r);font-size:30px}.digits .od{color:var(--mute);text-decoration:line-through}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}}
+.planets{background:var(--panel);border-radius:14px;padding:18px}.pb{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:12px;align-items:center;margin:12px 0;font-weight:500}.pb i{height:26px;background:var(--bg);border-radius:6px;overflow:hidden;direction:ltr}.pb b{display:block;height:100%;background:var(--navy)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 24px}
+.gr{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;padding:3px 0;border-bottom:1px solid var(--line)}
+.gr i{height:10px;background:var(--panel);border-radius:5px;overflow:hidden;direction:ltr}.gr b{display:block;height:100%;background:var(--navy)}
+#stFig canvas{position:absolute;inset:0}
+@media(prefers-reduced-motion:reduce){.frac,.cres{animation:none}}
+.topbar{position:sticky;top:0;z-index:20;background:var(--band);color:#fff;display:flex;align-items:center;gap:12px;padding:6px max(2vw,12px);min-height:56px}
+.topbar button{background:transparent;color:#fff;border-color:#ffffff40;font-size:20px;min-width:44px}
+.topbar b{font-family:"IBM Plex Sans Hebrew";font-weight:800;font-size:18px;white-space:nowrap}
+.topbar span{color:#c8d8f6;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 56px)}
+body.closed .shell{grid-template-columns:0 minmax(0,1fr)}
+aside{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow-y:auto;background:var(--panel);border-inline-end:1px solid var(--line);padding:14px 10px}
+body.closed aside{visibility:hidden;padding:0;border:0}
+aside h4{font-family:"IBM Plex Sans Hebrew";font-size:14px;color:var(--mute);margin:12px 10px 6px;font-weight:700}
+aside a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15.5px;min-height:44px}
+aside a:hover{background:var(--bg)}
+aside a.cur{background:var(--navy);color:var(--bg);font-weight:700}
+.scrim{display:none}
+.page{display:none}.page.act{display:block}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.hero .pager{border-color:#ffffff30;max-width:1240px;margin-inline:auto}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--navy);font-weight:500;background:var(--bg)}
+.hero .pager a{background:#ffffff14;color:#fff;border-color:#ffffff40}
+.pr h3{margin-top:30px}
+@media(max-width:1000px){.shell,body.closed .shell{grid-template-columns:minmax(0,1fr)}aside{position:fixed;top:56px;inset-inline-start:0;width:min(300px,85vw);z-index:15;transition:transform .25s;box-shadow:0 0 30px #0004}body.closed aside{visibility:hidden;transform:translateX(100%)}body:not(.closed) .scrim{display:block;position:fixed;inset:56px 0 0;background:#0006;z-index:14}}
+nav.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav.top b{font-family:"IBM Plex Sans Hebrew";font-weight:800;margin-inline-end:14px;white-space:nowrap;font-size:17px}
+nav.top a{color:#dbe7ff;text-decoration:none;padding:8px 11px;border-radius:8px;white-space:nowrap;font-size:15px;flex:none}
+nav.top a:hover,nav.top a:focus-visible{background:#ffffff22;color:#fff}
+.hero{background:var(--band);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,4vw,56px)}
+.hero h1{color:#fff}.hero p{color:#d5e2fb}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:340px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow:hidden;touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .fig{min-height:400px;background:#fff;border:0}
+:root[data-theme=dark] .hero .fig{background:#0f1d36}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .fig{background:#0f1d36}}
+svg text{font:600 14px "IBM Plex Sans Hebrew",Arial,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.hero svg text{stroke:light-dark(#fff,#0f1d36)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.parts div{background:#ffffff14;border-radius:10px;padding:10px 12px}
+.parts b{display:block;color:#fff;font-family:"IBM Plex Sans Hebrew"}
+.parts span{color:#c8d8f6;font-size:15px}
+.read{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:18px;margin-top:14px;color:#fff}
+.read .m{font-size:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.alt .card{background:var(--bg)}
+.rule{border-inline-start:5px solid var(--navy);background:var(--panel);padding:14px 18px;border-radius:10px;margin:14px 0}
+.alt .rule{background:var(--bg)}
+ol.rules{margin:6px 0 0;padding-inline-start:22px}ol.rules li{margin:4px 0}
+.warn{background:light-dark(#fff4d6,#3a2d08);border:1px solid light-dark(#f2c94c,#8a6a12);padding:12px 16px;border-radius:10px;margin:12px 0;font-weight:500}
+.ctl{display:grid;gap:12px;margin:14px 0}
+.ctl label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;font-weight:500}
+.ctl output{font-family:"IBM Plex Sans Hebrew",sans-serif;direction:ltr;min-width:4.5em;text-align:left;font-size:18px;font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy);margin:0}
+input[type=number]{font:16px "IBM Plex Sans Hebrew",sans-serif;width:5.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr;text-align:center}
+button{font:500 15px "IBM Plex Sans Hebrew",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--navy)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+button.pri{background:var(--navy);color:var(--bg);border-color:var(--navy);font-weight:700}
+button.on{background:var(--navy);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.big{font-family:"IBM Plex Sans Hebrew";font-weight:800;font-size:clamp(26px,3vw,34px);color:var(--r)}
+.formula{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.formula div{padding:10px 16px;border-radius:10px;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:21px;direction:ltr}
+.fx{background:var(--xbg)}.fy{background:var(--ybg)}.fr{background:light-dark(#fde3e6,#3d1218)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{font-family:"IBM Plex Sans Hebrew";font-weight:700}
+th.cx,td.cx{background:var(--xbg)}th.cy,td.cy{background:var(--ybg)}
+tr.sum td{font-weight:700;border-top:2px solid var(--navy)}
+td .m{font-size:1em}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.player .fig{border:0;border-radius:0;min-height:360px}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.prog{flex:1 1 160px;display:flex;gap:4px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line);cursor:pointer}
+.prog i.done{background:var(--navy)}
+.cap{padding:14px 18px;min-height:96px;font-size:17px;border-top:1px solid var(--line)}
+.cap b{font-family:"IBM Plex Sans Hebrew"}
+select{font:16px "IBM Plex Sans Hebrew",sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.q{display:flex;flex-direction:column;gap:10px}
+.q p{margin:0;font-weight:500}
+.q .fb{font-size:15px;min-height:1.4em}
+.q .ok{color:light-dark(#0a7a3c,#5be08f)}.q .no{color:var(--r)}
+.q button.right{background:light-dark(#d9f5e4,#0f3a22);border-color:light-dark(#0a7a3c,#5be08f)}
+.q button.wrong{background:light-dark(#fde3e6,#3d1218);border-color:var(--r)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab .fig{min-height:380px}
+.res{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:12px 0}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.ex .card svg{width:100%;height:auto;display:block;margin:6px 0}
+.sm{font-size:14px}.ex table{font-size:14px}.ex th,.ex td{padding:6px 4px}
+.steps{margin:0;padding-inline-start:22px}.steps li{margin:5px 0}
+.note{font-size:14.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0;background:var(--bg)}
+details[open]{padding-bottom:14px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;gap:8px}
+summary::marker{color:var(--navy)}
+.qno{font-family:"IBM Plex Sans Hebrew";font-weight:800;color:var(--navy)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:16px;overflow:hidden;background:#0a1426;color:#e9f0ff}
+.tool>div{padding:26px 28px}
+.tool>div+div{border-inline-start:1px solid #2c3d60}
+.tool h3{color:#fff;font-size:22px}
+.tool .m{font-size:20px;display:inline-block;margin:6px 0}
+.tool .tx{color:#3fd0f0}.tool .ty{color:#ffa850}.tool .tr{color:#ff8a95}
+@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.tool>div+div{border-inline-start:0;border-top:1px solid #2c3d60}}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;font:600 14px "IBM Plex Sans Hebrew",sans-serif;direction:ltr;background:var(--panel)}
+.tool .kbd{background:#16264a;border-color:#3a4f7a;color:#fff}
+footer{background:var(--band);color:#c8d8f6;padding:28px max(5vw,16px);font-size:15px}
+footer b{color:#fff}
+.meter{position:relative;height:34px;background:var(--panel);border-radius:8px;margin:28px 0 30px;border:1px solid var(--line)}
+.meter .ok{position:absolute;top:0;bottom:0;background:light-dark(#d9f5e4,#0f3a22)}
+.meter .pt{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--r);border-radius:2px;transform:translateX(-50%)}
+.meter .tk{position:absolute;top:100%;font-size:13px;transform:translateX(-50%);direction:ltr;color:var(--mute);margin-top:2px}
+.meter .tg{position:absolute;bottom:100%;font-size:13px;transform:translateX(-50%);direction:ltr;font-weight:700;margin-bottom:2px}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.parts div{padding:8px 10px}.parts span{font-size:14px}.ctl label{grid-template-columns:minmax(0,1fr) auto}.ctl label input{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}html{scroll-behavior:auto}}
+
+/* ---- refined skin: silver ground, floating sheets, pill controls ---- */
+body{background:var(--page);font-family:"IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif}
+h1,h2{font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+h2{font-size:clamp(28px,3.2vw,38px)}
+h3{font-weight:600}
+.topbar{background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line)}
+.topbar button{color:var(--ink);border-color:var(--line);background:var(--bg);border-radius:999px;font-size:18px}
+.topbar b{font-weight:700;letter-spacing:-.01em}
+.topbar span{color:var(--mute)}
+.shell{gap:0}
+aside{background:transparent;border:0;padding:18px 12px}
+aside a{border-radius:999px;padding:9px 16px;font-size:15px;min-height:42px;color:var(--ink)}
+aside a:hover{background:var(--bg)}
+aside a.cur{background:var(--bg);color:var(--acc);font-weight:600;box-shadow:var(--sh)}
+aside h4{font-size:12.5px;font-weight:600;color:var(--mute);margin:18px 16px 6px}
+@media(max-width:1000px){aside{background:var(--page)}}
+main{padding:14px clamp(10px,1.6vw,22px) 24px}
+.band.page,.hero.page{background:var(--bg);border-radius:26px;box-shadow:var(--sh);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);padding:clamp(24px,3.6vw,52px) clamp(18px,3.6vw,52px)}
+.band.alt{background:var(--bg)}
+.hero{color:var(--ink)}
+.hero h1{color:var(--ink)}.hero p{color:var(--ink)}
+.hero .fig,.fig{background:linear-gradient(160deg,light-dark(#fbfcfd,#1d2128),light-dark(#eef1f5,#15181d));border:1px solid var(--line);border-radius:20px}
+:root[data-theme=dark] .hero .fig{background:linear-gradient(160deg,#1d2128,#15181d)}
+.parts div{background:var(--panel);border-radius:14px}
+.parts b{color:var(--ink);font-weight:600}.parts span{color:var(--mute)}
+.read{color:var(--ink)}.read span[style]{color:var(--mute)!important}
+.hero svg text{stroke:var(--bg)}
+.card{border-radius:18px;border-color:var(--line)}
+.rule{border-inline-start:3px solid var(--acc);background:var(--panel);border-radius:14px}
+.alt .rule{background:var(--panel)}
+.warn{border-radius:14px}
+button,select{border-radius:999px;padding-inline:16px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button.on{background:var(--tint);color:var(--acc);border-color:var(--acc)}
+input[type=number]{border-radius:12px}
+input[type=range]{accent-color:var(--acc)}
+.big{font-weight:300;letter-spacing:-.02em}
+.qno{color:var(--acc);font-weight:700}
+details{border-radius:16px}
+.pager a{border-radius:999px;color:var(--ink);background:var(--panel);border-color:transparent}
+.pager a:hover{background:var(--tint);color:var(--acc)}
+.hero .pager{border-color:var(--line)}.hero .pager a{background:var(--panel);color:var(--ink);border-color:transparent}
+.tool{background:light-dark(#171b21,#0c0e12);border-radius:22px}
+.tool .tx{color:#6cc0f5}.tool .ty{color:#f3ae6b}.tool .tr{color:#ff8fa0}
+.tool .kbd{background:#232831;border-color:#3a414d}
+.fund div{background:var(--panel);color:var(--ink);border-radius:16px}
+.fund .m{color:var(--acc)}.fund small{color:var(--mute)}
+.tnode{border-width:1.5px;border-radius:16px;font-weight:600}
+.ucard{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:none;transition:box-shadow .2s,transform .2s}
+.ucard:hover{outline:0;box-shadow:var(--sh);transform:translateY(-2px)}
+.ucard .ubig{font:300 44px/1 "IBM Plex Sans Hebrew";color:var(--acc)}
+.ucard b{font:600 20px "IBM Plex Sans Hebrew"}.ucard span:last-child{color:var(--mute)}
+.lr.on{background:var(--tint);color:var(--acc);border-color:var(--acc)}
+.chain,.pow div,.planets{background:var(--panel)}
+.pb b,.gr b{background:var(--acc)}
+footer{background:transparent;color:var(--mute);padding:10px clamp(24px,4vw,60px) 34px}
+footer b{color:var(--ink)}
+th.cx,td.cx{background:var(--xbg)}th.cy,td.cy{background:var(--ybg)}
+/* home */
+.homehero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:center}
+@media(max-width:900px){.homehero{grid-template-columns:minmax(0,1fr)}}
+.homehero h1{font-size:clamp(40px,5.4vw,64px);font-weight:700;margin-bottom:.25em}
+.lead{font-size:18px;color:var(--mute);max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.cta a.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.diag{border-radius:22px;background:linear-gradient(160deg,light-dark(#fbfcfd,#1d2128),light-dark(#e8ecf1,#14171c));border:1px solid var(--line);padding:8px;position:relative;overflow:hidden}
+.diag svg{width:100%;height:auto;display:block}
+.diag a text{cursor:pointer}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px;padding:0;list-style:none}
+.legend a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:10px 12px;border-radius:14px;text-decoration:none;color:var(--ink);background:var(--panel);height:100%}
+.legend a:hover{background:var(--tint)}
+.legend i{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 14px/26px "IBM Plex Sans Hebrew";text-align:center;font-style:normal}
+.legend b{font-weight:600;font-size:15px}.legend span{font-size:14px;color:var(--mute)}
+.sec-t{margin-top:40px}
+@keyframes drawF{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+.fdraw{stroke-dasharray:300;animation:drawF 1.4s .3s ease-out both}
+@media(prefers-reduced-motion:reduce){.fdraw{animation:none;stroke-dasharray:none}}
+/* ==== premium skin v3: chrome waves on graphite, glass, colour-coded topics ==== */
+:root{--page:light-dark(#e3e7ed,#0a0c10);--bg:light-dark(#ffffff,#13171e);--ink:light-dark(#0e1219,#eaedf2);--mute:light-dark(#596272,#98a2b2);--acc:light-dark(#3d6bff,#86a2ff);--acc2:light-dark(#14a9df,#4fd1ff);--navy:var(--acc);--panel:light-dark(#f3f5f9,#1a1f28);--line:light-dark(#e1e5eb,#29303b);--x:light-dark(#1597cf,#52c4f2);--y:light-dark(#ea8a1c,#ffb25e);--r:light-dark(#e6455f,#ff7a92);--tint:light-dark(#eaf0ff,#1d2540);--xbg:light-dark(#e2f3fb,#132a38);--ybg:light-dark(#fdf0df,#33261a);--sh:0 1px 2px rgba(14,18,25,.05),0 24px 60px -24px rgba(14,18,25,.22);--gc:#3d6bff}
+body{font:16.5px/1.7 "IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;background:radial-gradient(1100px 520px at 80% -8%,light-dark(#f8fafc,#151b28),transparent 70%),linear-gradient(180deg,var(--page),light-dark(#d6dce5,#07080b));background-attachment:fixed}
+h1,h2,h3{font-family:"IBM Plex Sans Hebrew",sans-serif}
+h2{font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em}
+h3{font-weight:600;font-size:19px}
+b,strong{font-weight:600}
+.m{font-weight:500;font-size:1em;letter-spacing:.01em}
+.topbar{background:color-mix(in srgb,var(--page) 72%,transparent);border-bottom:0;min-height:64px;padding-inline:clamp(12px,1.6vw,22px)}
+.topbar b{font-weight:600;font-size:18px;display:flex;align-items:center;gap:10px}
+.topbar b::before{content:"";width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,#3d6bff,#14a9df,#f29a2e,#ec4a68,#7c5cff,#3d6bff);box-shadow:0 4px 14px -4px #3d6bff}
+.topbar button{background:var(--bg);box-shadow:var(--sh);border:0}
+.shell{grid-template-columns:286px minmax(0,1fr)}
+aside{top:76px;height:calc(100vh - 92px);margin:6px 0 16px;margin-inline-start:16px;border-radius:26px;background:linear-gradient(180deg,#141a26,#0c1017);color:#cdd5e2;padding:18px 12px;box-shadow:0 30px 60px -30px #0008}
+aside a{color:#c3ccda;font-weight:400}
+aside a:hover{background:#ffffff0f;color:#fff}
+aside a.cur{background:linear-gradient(90deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#14a9df));color:#fff;font-weight:500;box-shadow:0 10px 24px -10px var(--gc)}
+aside h4{color:#8592a8;font-weight:500;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+aside h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gc);box-shadow:0 0 10px var(--gc)}
+aside>a{margin-bottom:4px}
+@media(max-width:1000px){aside{background:linear-gradient(180deg,#141a26,#0c1017);margin:0;border-radius:0 0 0 24px;height:calc(100vh - 64px);top:64px}.scrim{inset:64px 0 0!important}}
+main{padding:6px clamp(10px,1.6vw,22px) 24px}
+.band.page,.hero.page{padding:14px 14px clamp(28px,3.4vw,48px);border-radius:30px;border:1px solid light-dark(#ffffffaa,#ffffff0d)}
+.page>.wrap,.page>.wrap.pager,.hero.page>.wrap{padding-inline:clamp(8px,2.4vw,38px)}
+.pban,.hhero{position:relative;overflow:hidden;border-radius:24px;color:#fff;isolation:isolate;background:radial-gradient(520px 300px at 12% 0%,color-mix(in srgb,var(--gc) 55%,transparent),transparent 65%),radial-gradient(500px 260px at 100% 110%,color-mix(in srgb,var(--gc) 25%,transparent),transparent 70%),linear-gradient(135deg,#0c1016,#1a2232 60%,#0e131b)}
+.pban{min-height:210px;padding:30px clamp(20px,3vw,40px);margin-bottom:34px;display:flex;align-items:flex-end}
+.pban>svg.wave,.hhero>svg.wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pb-t{max-width:min(620px,70%)}
+.pban h2,.pban h1{color:#fff;font-weight:200;font-size:clamp(34px,4.4vw,58px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 8px}
+.pb-n{color:#a9b6ca;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff22;font-size:13.5px;color:#dfe6f2;backdrop-filter:blur(6px)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gc);box-shadow:0 0 10px var(--gc)}
+@media(max-width:700px){.pb-t{max-width:100%}.pban{min-height:180px}}
+/* home */
+.hhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(28px,4vw,56px);min-height:520px;margin-bottom:30px}
+@media(max-width:960px){.hhero{grid-template-columns:minmax(0,1fr);min-height:0}}
+.hhero h1{color:#fff;font-weight:200;font-size:clamp(46px,6vw,82px);line-height:1;letter-spacing:-.035em;margin:18px 0 16px}
+.hhero .lead{color:#c2cddd;font-size:18px;max-width:36ch}
+.cta a{border-color:#ffffff40;color:#fff;background:#ffffff0d;backdrop-filter:blur(6px)}
+.cta a.p{background:linear-gradient(90deg,#3d6bff,#14a9df);border-color:transparent;color:#fff;box-shadow:0 0 0 1px #ffffff40 inset,0 12px 34px -8px #2f8cff}
+.glass{margin:0;border-radius:24px;background:linear-gradient(160deg,#ffffff16,#ffffff06);border:1px solid #ffffff26;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 80px -30px #000c,inset 0 1px 0 #ffffff30;padding:10px;--ink:#eef2f8;--mute:#9fadc2;--line:#ffffff2a;--acc:#8fb0ff;--bg:#151b27;--x:#5fd0ff;--y:#ffb25e;--r:#ff7a92}
+.glass.diag{background:linear-gradient(160deg,#ffffff16,#ffffff06)}
+.glass figcaption{color:#9fadc2;font-size:13.5px;text-align:center;padding:4px 0 2px}
+.glass svg path[fill="url(#hwave)"]{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--panel);border-radius:20px;padding:18px 20px;position:relative;overflow:hidden}
+.stat b{display:block;font-weight:200;font-size:52px;line-height:1;background:linear-gradient(90deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:14.5px}
+.stat i{position:absolute;inset-inline-end:16px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--gc);box-shadow:0 0 14px var(--gc)}
+.legend a{background:var(--panel);border-radius:18px}
+.legend i{background:linear-gradient(135deg,#3d6bff,#14a9df);color:#fff}
+.units{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ucard{grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:20px;border-radius:22px;background:var(--bg);border:1px solid var(--line);align-items:start}
+.ucard .ubig{grid-row:span 2;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:300 26px/1 "IBM Plex Sans Hebrew";color:#fff;background:linear-gradient(135deg,var(--gc),color-mix(in srgb,var(--gc) 45%,#0c1016));box-shadow:0 12px 26px -10px var(--gc)}
+.ucard b{font:600 19px "IBM Plex Sans Hebrew"}
+.ucard:hover{box-shadow:0 0 0 1px var(--gc),var(--sh)}
+/* content polish */
+.card{border-radius:22px;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.rule{border-inline-start:0;background:linear-gradient(90deg,var(--panel),var(--panel));position:relative;padding-inline-start:22px;border-radius:18px}
+.rule::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--gc),#14a9df)}
+.warn{border-radius:18px}
+button.pri{background:linear-gradient(90deg,var(--gc),color-mix(in srgb,var(--gc) 50%,#14a9df));border:0;color:#fff;box-shadow:0 10px 24px -10px var(--gc)}
+button.on{background:var(--tint);color:var(--acc);border-color:var(--acc)}
+.fig{border-radius:22px;background:radial-gradient(400px 200px at 90% 0%,color-mix(in srgb,var(--gc) 9%,transparent),transparent),linear-gradient(160deg,light-dark(#fbfcfe,#1a1f29),light-dark(#eef1f6,#12161d))}
+.formula div{border-radius:14px}
+.big{font-weight:300}
+.ctl output{font-weight:500}
+.pager a{background:var(--panel);font-weight:500}
+.pager a:hover{background:var(--tint);color:var(--acc)}
+.tool{background:radial-gradient(500px 260px at 100% 0%,#3d6bff40,transparent 60%),linear-gradient(135deg,#0c1016,#1a2232);border-radius:24px}
+footer{text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><button id="menuBtn" aria-label="פתיחת תפריט הנושאים" aria-expanded="true">☰</button><b>אטלס פיזיקה</b><span id="curT"></span></div>
+<div class="shell">
+<aside id="side" aria-label="נושאים">
+ <a href="#home">דף הבית</a>
+ <div class="unit"><h4>גדלים ויחידות פיזיקליות</h4>
+  <a href="#dim-intro">פיזיקה וגדלים פיזיקליים</a>
+  <a href="#dim-units">יחידת מידה וסימול</a>
+ </div>
+ <div class="unit"><h4>יחידות מידה והמרות</h4>
+  <a href="#dim-prefix">קידומות</a>
+  <a href="#dim-convert">שיטת מעבר היחידות</a>
+  <a href="#dim-sci">רישום אקספוננציאלי</a>
+ </div>
+ <div class="unit"><h4>מסה ומשקל</h4>
+  <a href="#dim-mass">מסה, משקל ו־W = m·g</a>
+  <a href="#dim-g">תאוצת הכובד g</a>
+ </div>
+ <div class="unit"><h4>נפח וצפיפות</h4>
+  <a href="#dim-volume">נפח ומצבי צבירה</a>
+  <a href="#dim-density">צפיפות</a>
+ </div>
+ <div class="unit"><h4>כוחות ווקטורים</h4>
+  <a href="#force">מהו כוח</a>
+  <a href="#mark">סימון כוח</a>
+  <a href="#line">שקול על קו אחד</a>
+  <a href="#trig">טריגונומטריה</a>
+  <a href="#decomp">פירוק כוח לרכיבים</a>
+  <a href="#space">חיבור כוחות במרחב</a>
+  <a href="#film">סרטון: צעד אחר צעד</a>
+  <a href="#lab">מחשבון שיטת הטבלה</a>
+  <a href="#examples">דוגמאות פתורות</a>
+  <a href="#toolbox">ארגז הכלים</a>
+ </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main id="main">
+<section class="band page home" id="home">
+ <div class="hhero" data-wave="3" style="--gc:#3d6bff">
+  <div class="hh-txt">
+   <span class="chip">מבוא למדעים מדויקים · פיזיקה</span>
+   <h1>אטלס פיזיקה</h1>
+   <p class="lead">כל החומר מהשיעורים, מחולק לנושאים: הסברים, הדמיות שאפשר להזיז, סרטוני צעד־אחר־צעד ותרגול עם פתרונות.</p>
+   <div class="cta"><a class="p" href="#dim-intro">להתחיל ללמוד</a><a href="#force">כוחות ווקטורים</a></div>
+  </div>
+  <figure class="glass diag" aria-label="דיאגרמת כוחות: מריצה נמשכת בכוח 15 ניוטון בזווית 40 מעלות">
+   <svg viewBox="196 96 400 340" role="img">
+     <defs>
+      <linearGradient id="hbox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:light-dark(#f1f3f6,#2f3540)"/><stop offset="1" style="stop-color:light-dark(#d3d9e1,#232831)"/></linearGradient>
+      <linearGradient id="hwave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:light-dark(#dde2e9,#20242c);stop-opacity:0"/><stop offset=".5" style="stop-color:light-dark(#d5dbe3,#242933)"/><stop offset="1" style="stop-color:light-dark(#dde2e9,#20242c);stop-opacity:0"/></linearGradient>
+      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" style="stroke:var(--line)" stroke-width="3"/></pattern>
+     </defs>
+     <path d="M0,250 C160,190 300,300 470,230 S700,170 760,210 L760,440 L0,440Z" fill="url(#hwave)" opacity=".7"/>
+     <rect x="30" y="330" width="700" height="16" fill="url(#hatch)"/>
+     <line x1="30" y1="330" x2="730" y2="330" style="stroke:var(--mute)" stroke-width="2"/>
+     <rect x="240" y="226" width="180" height="104" rx="14" fill="url(#hbox)" style="stroke:var(--mute);stroke-opacity:.5" stroke-width="1.5"/>
+     <ellipse cx="330" cy="334" rx="96" ry="5" style="fill:var(--ink)" opacity=".08"/>
+     <line x1="506" y1="132" x2="506" y2="278" style="stroke:var(--mute)" stroke-width="1.3" stroke-dasharray="5 5"/>
+     <line x1="330" y1="132" x2="506" y2="132" style="stroke:var(--mute)" stroke-width="1.3" stroke-dasharray="5 5"/>
+     <line x1="330" y1="278" x2="490" y2="278" style="stroke:var(--x)" stroke-width="5" stroke-linecap="round"/><polygon points="508,278 488,268 488,288" style="fill:var(--x)"/>
+     <line x1="330" y1="278" x2="330" y2="150" style="stroke:var(--y)" stroke-width="5" stroke-linecap="round"/><polygon points="330,130 320,152 340,152" style="fill:var(--y)"/>
+     <line class="fdraw" x1="330" y1="278" x2="492" y2="144" style="stroke:var(--acc)" stroke-width="7" stroke-linecap="round"/><polygon points="508,130 482,136 498,156" style="fill:var(--acc)"/>
+     <line x1="330" y1="278" x2="330" y2="402" style="stroke:var(--r)" stroke-width="6" stroke-linecap="round"/><polygon points="330,424 318,398 342,398" style="fill:var(--r)"/>
+     <path d="M384,278 A54,54 0 0 0 371.4,243.3" fill="none" style="stroke:var(--ink)" stroke-width="2"/>
+     <circle cx="330" cy="278" r="7" style="fill:var(--ink)"/>
+     <text x="398" y="262" style="fill:var(--ink);font-size:17px">40°</text>
+     <text x="352" y="168" style="fill:var(--acc);font-size:19px;font-weight:700" direction="ltr">F = 15N</text>
+     <text x="440" y="304" style="fill:var(--x);font-size:16px;font-weight:600" direction="ltr">Fx = 11.5N</text>
+     <text x="318" y="190" text-anchor="end" style="fill:var(--y);font-size:16px;font-weight:600" direction="ltr">Fy = 9.6N</text>
+     <text x="344" y="400" style="fill:var(--r);font-size:17px;font-weight:700" direction="ltr">W = m·g</text>
+     <text x="260" y="318" style="fill:var(--mute);font-size:15px" direction="ltr">m [kg]</text>
+     <a href="#dim-units"><circle cx="246" cy="300" r="13" style="fill:var(--ink)"/><text x="246" y="305" text-anchor="middle" style="fill:var(--bg);font-size:14px;stroke:none">1</text></a>
+     <a href="#dim-mass"><circle cx="440" cy="394" r="13" style="fill:var(--ink)"/><text x="440" y="399" text-anchor="middle" style="fill:var(--bg);font-size:14px;stroke:none">2</text></a>
+     <a href="#force"><circle cx="520" cy="110" r="13" style="fill:var(--ink)"/><text x="520" y="115" text-anchor="middle" style="fill:var(--bg);font-size:14px;stroke:none">3</text></a>
+     <a href="#decomp"><circle cx="562" cy="298" r="13" style="fill:var(--ink)"/><text x="562" y="303" text-anchor="middle" style="fill:var(--bg);font-size:14px;stroke:none">4</text></a>
+     <a href="#trig"><circle cx="442" cy="254" r="13" style="fill:var(--ink)"/><text x="442" y="259" text-anchor="middle" style="fill:var(--bg);font-size:14px;stroke:none">5</text></a>
+    </svg>
+   <figcaption>מריצה נמשכת בכוח 15N בזווית 40° · לחצו על מספר</figcaption>
+  </figure>
+ </div>
+ <div class="wrap">
+  <div class="stats" id="stats"></div>
+  <ul class="legend">
+   <li><a href="#dim-units"><i>1</i><b>מסה ויחידות מידה</b><span>m – כמות החומר, נמדדת בק"ג</span></a></li>
+   <li><a href="#dim-mass"><i>2</i><b>משקל ותאוצת הכובד</b><span>W = m·g – כוח המשיכה, בניוטון</span></a></li>
+   <li><a href="#force"><i>3</i><b>כוח וסימון כוח</b><span>גודל וכיוון – חץ ממרכז המסה</span></a></li>
+   <li><a href="#decomp"><i>4</i><b>פירוק לרכיבים</b><span>Fx = F·cos α, Fy = F·sin α</span></a></li>
+   <li><a href="#trig"><i>5</i><b>טריגונומטריה</b><span>sin, cos, tan של הזווית α</span></a></li>
+  </ul>
+  <h2 class="sec-t">נושאים</h2>
+  <div class="units" id="units"></div>
+  <div class="rule" style="margin-top:26px"><b>על הקורס (מתוך שקף הפתיחה, ד"ר אסנת רוה)</b>
+   <ul style="margin:6px 0 0;padding-inline-start:20px">
+    <li>המצגות משמשות להרצאה, ולא ניתן ללמוד מן המצגות בלבד. את החומר ניתן למצוא בספרים שבסילבוס, ברשת, בצ'אט, ומומלץ לסכם את השיעור.</li>
+    <li>ציון: 15% בחני אמצע, 85% מבחן סופי. התרגילים נמצאים באתר הקורס, ויש תרגול עם אסף מגן.</li>
+    <li>חובה לעבור על החומר של השיעור הקודם לפני תחילת השיעור הבא, ולהכין שאלות על מה שלא היה מובן.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band page" id="dim-intro">
+ <div class="wrap two">
+  <div>
+   <h2>פיזיקה וגדלים פיזיקליים</h2>
+   <p><b>פיזיקה</b> – מדע הטבע: חקר מבנה היקום והתהליכים המתרחשים בו.</p>
+   <p><b>מדע</b> – הגישה המדעית מחפשת סדר וחוקיות בעולם.</p>
+   <div class="rule"><b>גודל פיזיקלי</b> – תכונה של עצם הניתנת למדידה. כמו: זמן, אורך, מסה, מהירות.</div>
+   <p>לא כל תכונה ניתנת למדידה: "אומרים אהבה יש בעולם – מה זאת אהבה?" אהבה <b>אינה ניתנת למדידה</b>, ולכן אינה גודל פיזיקלי.</p>
+   <h3 style="margin-top:22px">הגדלים היסודיים</h3>
+   <p><b>זמן, אורך ומסה</b> הם גדלים פיזיקליים יסודיים. ניתן לתאר באמצעותם את הגדלים האחרים: מהירות, תאוצה, אנרגיה, כוח ותנע. (דוגמה מהמצגת: מהי מהירות?)</p>
+  </div>
+  <div>
+   <div class="tree">
+    <div class="tnode top">גודל פיזיקלי<small>תכונה של עצם</small></div>
+    <div class="tsplit">
+     <div class="tnode ok">ניתנת למדידה<small>זמן, אורך, מסה, מהירות</small></div>
+     <div class="tnode no">אינה ניתנת למדידה<small>"מה זאת אהבה?"</small></div>
+    </div>
+   </div>
+   <h3 style="margin-top:22px">סימול הגדלים היסודיים</h3>
+   <div class="fund">
+    <div><span class="m">[t]</span><b>זמן</b><small>Time</small></div>
+    <div><span class="m">[l]</span><b>אורך</b><small>Length</small></div>
+    <div><span class="m">[m]</span><b>מסה</b><small>Mass</small></div>
+   </div>
+   <div class="fund2">⟵ מהם בנויים: מהירות · תאוצה · אנרגיה · כוח · תנע</div>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-units">
+ <div class="wrap two">
+  <div>
+   <h2>יחידת מידה וסימול</h2>
+   <p>בכל מדידה יש להגדיר את יחידת המידה בה התבצעה המדידה.</p>
+   <div class="rule"><b>יחידת מידה</b> – גודל מוסכם וקבוע, המשמש למדידת מאפיין של עצם מסוים.</div>
+   <p><b>בפיזיקה: למדידה יש משמעות רק עם ציון יחידת המידה!</b> ולא רק בפיזיקה – בבית: "קפה, 2 סוכר." 2 כפיות או 2 כפות?</p>
+   <h3 style="margin-top:20px">סימול</h3>
+   <p>מייצגים את הערך הפיזיקלי בעזרת הערך הכמותי ויחידת המדידה שלו בצמוד לו. את הערך הפיזיקלי מציינים באות לועזית:</p>
+   <div class="eqbox" dir="ltr"><span class="eb q">m</span><span>=</span><span class="eb n">10</span><span class="eb u">Kg</span></div>
+   <div class="eqlab"><span>הערך הפיזיקלי</span><span>הערך הכמותי</span><span>יחידת המדידה</span></div>
+   <p style="margin-top:14px">סימול עבור זמן: <span class="m">t = 30sec, t = 40min, t = 12hr</span><br>סימול עבור אורך: <span class="m">L = 40m, L = 5f, L = 20i</span></p>
+   <p style="font-size:15px;color:var(--mute)">לא לכל הערכים הפיזיקליים קיימת יחידת מדידה.</p>
+  </div>
+  <div>
+   <div class="card">
+    <h3>רשמו באופן פיזיקלי</h3>
+    <p>"הילדה זרקה את הכדור במסה של <b>2 ק"ג</b> לגובה של <b>56 ס"מ</b>. הכדור היה באוויר במשך <b>3 שניות</b>."</p>
+    <div class="btns"><button id="storyBtn" class="pri">הצג תשובה</button></div>
+    <div id="story" hidden><div class="eqrow"><span class="m">m = 2kg</span><span class="m">L = 56cm</span><span class="m">t = 3sec</span></div><div class="note">חישוב בשיטת המצגת: לכל נתון – אות לועזית, ערך כמותי ויחידת מידה.</div></div>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <h3>חישובים עם ערכים פיזיקליים</h3>
+    <p style="font-size:15.5px">(מהערות המרצה לשקף)</p>
+    <ul class="steps">
+     <li>כל משוואה פיזיקלית חייבת להיות <b>מאוזנת מבחינת היחידות</b>: היחידות באגף שמאל זהות לאלו שבאגף ימין.</li>
+     <li><b>כפל וחילוק</b> נעשים בנפרד על הכמויות ועל היחידות, ללא מגבלה. היחידה שמתקבלת מגדירה יחידה פיזיקלית חדשה, אך לא בהכרח בעלת משמעות פיזיקלית.</li>
+     <li><b>חיבור וחיסור</b> נעשים רק בין כמויות שונות של אותו ערך פיזיקלי. אסור לחבר או לחסר ערכים פיזיקליים שונים.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ <div class="wrap" style="margin-top:30px">
+  <h3>הפיזיקה מודדת גדלים – מדידות צריכות להיערך במדויק</h3>
+  <div class="clocks">
+   <div class="card"><b>שעה ביממה</b><span>מספיק שעון עם מחוג אחד</span></div>
+   <div class="card"><b>כמה זמן לוקח שיעור</b><span>צריך שעון עם שני מחוגים</span></div>
+   <div class="card"><b>מדידת דופק</b><span>צריך שעון עם מחוג שניות</span></div>
+   <div class="card"><b>מקצה 100 מטר באולימפיאדה</b><span>מי הגיע ראשון ובכמה זמן – צריך מצלמה מיוחדת</span></div>
+  </div>
+  <div class="rule">גבול המדידה של מכשיר נקרא <b>שגיאת המדידה של המכשיר</b>. שגיאת מדידה היא תכונה בסיסית של המדידה. (גם כשמשתמשים בכפית – האם לקפה יש כל פעם את אותו הטעם?)</div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-prefix">
+ <div class="wrap">
+  <h2>קידומות: יחידות שגדלות וקטנות</h2>
+  <div class="two">
+   <div>
+    <p>יחידות מידה יכולות <b>לגדול</b> בכפולות של 1000 על ידי הוספת קידומת: <span class="m">1000g = 1kg</span>, <span class="m">1000m = 1km</span>, <span class="m">1000000g = 1Mg</span>. <b>הכלל: לכל 3 אפסים יש שם.</b></p>
+    <p>ויכולות <b>לקטון</b> בכפולות של 1000: <span class="m">0.001g = 1mg</span>, <span class="m">0.000001g = 1µg</span>, <span class="m">0.000000001g = 1ng</span>. <b>הכלל: לכל 3 מקומות אחרי הנקודה יש שם.</b></p>
+    <p>לפי השיטה, יחידת מדידה יכולה לגדול או לקטון בכפולות של 10, ולכל כפולה קיימת אות המייצגת אותה:</p>
+    <div class="scroll"><table id="pfxT"></table></div>
+   </div>
+   <div>
+    <div class="card">
+     <h3>מחשבון קידומות</h3>
+     <div class="btns" style="align-items:center">
+      <input type="number" id="pv" value="1" step="any" aria-label="ערך">
+      <select id="pp" aria-label="קידומת"></select>
+      <select id="pu" aria-label="יחידה"><option value="g">g (גרם)</option><option value="m">m (מטר)</option></select>
+     </div>
+     <div id="pOut" class="ladder"></div>
+     <div class="note">השורה המודגשת היא הערך שהזנתם. כל שורה = אותו גודל, בקידומת אחרת.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-convert">
+ <div class="wrap two">
+  <div>
+   <h2>שיטת מעבר היחידות</h2>
+   <p><b>העיקרון:</b> ניתן לבצע על היחידות את פעולות החשבון כאילו היו מספרים.</p>
+   <p>כמה שניות הן שעה וחצי? <span class="m">1hour = 60min</span>, <span class="m">1min = 60sec</span>, ולכן:</p>
+   <p class="m" style="display:block;font-size:18px">60min / 1hour = 1 &nbsp;&nbsp; 60sec / 1min = 1</p>
+   <p>כופלים בשברים ששווים ל־1, כך שהיחידות מצטמצמות כמו מספרים ונשארת רק היחידה הרצויה.</p>
+   <div class="rule"><b>יחסים מהמצגת</b><br><span class="m">60 sec = 1 min</span> · <span class="m">60 min = 1 hour</span> · <span class="m">24 hour = 1 day</span><br><span class="m">1000 mg = 1 g</span> · <span class="m">1000 g = 1 kg</span> · <span class="m">1000 kg = 1 ton</span></div>
+  </div>
+  <div>
+   <div class="card">
+    <h3>סרטון המרה: צעד אחר צעד</h3>
+    <div class="btns" style="align-items:center">
+     <input type="number" id="cv" value="1.5" step="any" aria-label="ערך">
+     <select id="cf" aria-label="מיחידה"></select><span>←</span><select id="ct" aria-label="ליחידה"></select>
+    </div>
+    <div class="btns"><button data-cq="t">זמן</button><button data-cq="m">מסה</button><button id="cPlay" class="pri">▶ הפעל</button></div>
+    <div class="chain" id="chain" dir="ltr"></div>
+    <div id="cCap" class="note" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap pr2" data-set="convert"></div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-sci">
+ <div class="wrap two">
+  <div>
+   <h2>צורת רישום אקספוננציאלית</h2>
+   <div class="pow" id="powL" dir="ltr"></div>
+   <h3 style="margin-top:18px">דוגמאות מהמצגת</h3>
+   <div class="scroll"><table dir="ltr" class="m" style="font-size:17px">
+    <tr><td>2×10² = 200</td><td>2.1×10² = 210</td></tr>
+    <tr><td>3×10⁵ = 300000</td><td>3.1×10⁵ = 310000</td></tr>
+    <tr><td>5×10⁻¹ = 0.5</td><td>5.24×10⁻¹ = 0.524</td></tr>
+    <tr><td>5×10⁻² = 0.05</td><td>5.24×10⁻² = 0.0524</td></tr>
+   </table></div>
+   <h3 style="margin-top:18px">במחשבון</h3>
+   <p><span dir="ltr" style="display:inline-block"><span class="kbd">5</span> <span class="kbd">EXP</span> <span class="kbd">6</span></span> = <span class="m">5×10⁶ = 5000000</span></p>
+   <p><span dir="ltr" style="display:inline-block"><span class="kbd">7</span> <span class="kbd">EXP</span> <span class="kbd">(−)</span> <span class="kbd">6</span></span> = <span class="m">7×10⁻⁶ = 0.000007</span></p>
+  </div>
+  <div>
+   <div class="card">
+    <h3>ממיר לרישום מדעי</h3>
+    <label>מספר: <input type="number" id="sn" value="2919" step="any" style="width:9em"></label>
+    <div class="btns"><button data-sn="91">91</button><button data-sn="229">229</button><button data-sn="2919">2919</button><button data-sn="0.123">0.123</button><button data-sn="0.0027">0.0027</button><button data-sn="5000000">5000000</button><button data-sn="0.000007">0.000007</button></div>
+    <div class="digits" id="sDig" dir="ltr"></div>
+    <div id="sOut" class="big m" style="color:var(--navy)"></div>
+    <div id="sCap" class="note"></div>
+   </div>
+   <details><summary><span class="qno">לבית</span> רשמו ברישום מדעי: 91, 229, 2912, 0.123, 0.0027</summary><div><b>פתרון מהמצגת:</b><br><span class="m">91 = 9.1×10¹</span><br><span class="m">229 = 2.29×10²</span><br><span class="m">2919 = 2.919×10³</span><br><span class="m">0.123 = 1.23×10⁻¹</span><br><span class="m">0.0027 = 2.7×10⁻³</span><div class="note">בשאלה כתוב 2912 ובפתרון 2919 – אותו עיקרון: <span class="m">2912 = 2.912×10³</span>.</div></div></details>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-mass">
+ <div class="wrap">
+  <h2>מסה ומשקל</h2>
+  <div class="vs">
+   <div class="card"><h3>מסה <span class="m">m</span></h3><ul class="steps">
+    <li><b>הגדרה:</b> כמות החומר.</li><li>גודל קבוע, <b>אינו תלוי</b> במיקום הגוף.</li><li>מדידה על ידי <b>מאזני כפות</b>.</li><li>יחידות: גרם, ק"ג, טון. <span class="m">1000g = 1kg</span></li></ul></div>
+   <div class="card"><h3>משקל <span class="m">W</span></h3><ul class="steps">
+    <li><b>הגדרה:</b> גודל המבטא את כוח המשיכה המופעל על מסה.</li><li><b>משתנה</b> עם מיקום הגוף (כדה"א לעומת הירח): ככל שגוף קרוב יותר, הכוח הפועל עליו גדול יותר.</li><li>מודדים ביחידות <b>ניוטון N</b>.</li><li>"שומרי משקל" הם בעצם "שומרי מסה".</li></ul></div>
+  </div>
+  <div class="two" style="margin-top:24px">
+   <div>
+    <h3>הקשר בין משקל ומסה</h3>
+    <div class="formula"><div class="fr">W = m × g</div></div>
+    <p>ככל שמסת גוף גבוהה יותר, כך מופעל עליו כוח משיכה חזק יותר – יש בין שניהם <b>יחס ישר</b>. משקל = מסה × g.</p>
+    <p>המקדם <b>g</b> נקרא <b>תאוצת הכובד</b> (<a href="#dim-g">עמוד משלו</a>). על פני כדה"א: <span class="m">g = 9.8 m/s²</span>.</p>
+    <div class="rule"><b>יחידות:</b> משקל מודדים בניוטון: <span class="m">[N = m·kg/s²]</span>. <b>המסה תמיד ב־kg!</b><br>משתנה פיזיקלי = ערך כמותי × יחידת מידה.</div>
+   </div>
+   <div>
+    <div class="fig" id="mwFig" style="min-height:320px" aria-label="מאזני כפות ומד כוח: המסה קבועה והמשקל משתנה"><svg id="mwSvg"></svg></div>
+    <div class="ctl"><label><span>מסה</span><input type="range" id="mwM" min="0.5" max="300" step="0.5" value="8"><output id="mwMo"></output></label></div>
+    <div class="btns" id="mwP"></div>
+    <div class="res"><span class="big m" id="mwW"></span><span id="mwT"></span></div>
+    <div class="note">ערכי g: כדור הארץ 9.8, ירח 1.62 (בתשובות) / 1.6 (בשאלות), מאדים 3.7 – כפי שמופיעים בשאלות ובתשובות של המצגת.</div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap pr2" data-set="mass"></div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-g">
+ <div class="wrap">
+  <h2>תאוצת הכובד g</h2>
+  <div class="two">
+   <div>
+    <div class="formula"><div class="fr">W = m × g</div></div>
+    <p>המקדם <b>g</b> בנוסחת המשקל נקרא <b>תאוצת הכובד</b>. על פני כדור הארץ: <span class="m">g = 9.8 m/s²</span>.</p>
+    <p><b>לגרמי השמיים השונים – כוחות משיכה שונים.</b> בשאלות ובתשובות במצגת מופיעים: ירח <span class="m">1.62</span> (ובחלק מהשאלות <span class="m">1.6</span>), מאדים <span class="m">3.7</span>. על נוגה כוח המשיכה דומה מאוד לזה של כדור הארץ.</p>
+    <div class="rule"><b>על הירח g קטן יותר.</b> למה האסטרונאוטים יכלו להתקדם בקפיצות על הירח ובחלל? האם הם חסרי מסה? (לא – המסה שלהם לא השתנתה, רק המשקל.) <a href="https://www.youtube.com/watch?v=PrSD8tpoSz0">סרטון: נחיתה על הירח</a></div>
+   </div>
+   <div>
+    <div class="planets" id="plBars"></div>
+   </div>
+  </div>
+  <h3 style="margin-top:30px">g משתנה גם על פני כדור הארץ</h3>
+  <p>תאוצת הכובד במקומות שונים על כדור הארץ <span class="m">(m/s²)</span>, מהגבוה לנמוך (טבלה מהמצגת):</p>
+  <div class="gl" id="gList"></div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-volume">
+ <div class="wrap two">
+  <div>
+   <h2>נפח ומצבי צבירה</h2>
+   <div class="rule"><b>נפח</b> – המקום שהחומר תופס. ככל שגוף תופס יותר מקום – נפחו גדול יותר. לכל חומר בכל מצב צבירה יש נפח שונה.<br>יחידות: מ"ל, סמ"ק, ליטר. <span class="m">1 ליטר = 1000 סמ"ק</span>, <span class="m">1 מ"ל = 1 סמ"ק</span></div>
+   <p>כל חומר יכול להיות באחד משלושה מצבים הנקראים <b>מצבי צבירה</b>: מוצק, נוזל וגז. במוצק ובנוזל הנפח דומה; בגז – הנפח גדול.</p>
+  </div>
+  <div>
+   <div class="fig" id="stFig" style="min-height:260px" aria-label="חלקיקים במוצק, נוזל וגז"><canvas id="stC"></canvas></div>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="dim-density">
+ <div class="wrap two">
+  <div>
+   <h2>צפיפות</h2>
+   <div class="rule"><b>צפיפות</b> – כמות החומר המצויה ביחידת נפח מסוימת (מסה ליחידת נפח אחת של החומר). ככל שכמות החומר באותה יחידת נפח גדולה יותר, צפיפות החומר גדולה יותר. צפיפות נקראת גם <b>מסה סגולית</b>.</div>
+   <div class="formula"><div class="fr">ρ = m / V</div><div class="fx">צפיפות [גרם/סמ"ק] = מסה [גרם] ÷ נפח [סמ"ק]</div></div>
+   <p>צפיפות <b>אופיינית לסוג החומר ואינה תלויה בכמות החומר</b>. שאלה מהמצגת: מה יותר כבד – קילו ברזל או קילו נוצות?</p>
+  </div>
+  <div>
+   <div class="card">
+    <h3>מעבדת צפיפות</h3>
+    <div class="btns" id="dSub"></div>
+    <div class="ctl"><label><span>נפח V</span><input type="range" id="dV" min="1" max="500" step="1" value="5"><output id="dVo"></output></label></div>
+    <div class="fig" id="dFig" style="min-height:220px" aria-label="קוביית חומר: אותו נפח, צפיפות שונה"><svg id="dSvg"></svg></div>
+    <div class="res"><span class="big m" id="dM"></span></div>
+    <div class="m" id="dEq" style="white-space:normal"></div>
+    <div class="note">ערכי הצפיפות לקוחים מהשאלות במצגת. לשמן מופיעים שני ערכים בשתי שאלות שונות (0.85 ו־0.92).</div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap pr2" data-set="density"></div>
+ <div class="wrap pager"></div>
+</section>
+
+
+<header class="hero page" id="force">
+ <div class="wrap hgrid">
+  <div>
+   <h1>כוחות ווקטורים</h1>
+   <p><b>מהו כוח (Force)?</b> אינטראקציה של דחיפה או משיכה בין גופים. יחידת המידה: ניוטון <span class="m">(N)</span>.</p>
+   <p>גופים נעים בהשפעת הכוחות הפועלים עליהם. תיאור שלם של כוח המופעל על גוף כולל שני נתונים: <b>גודל הכוח</b> ו<b>הכיוון</b> בו הוא מופעל.</p>
+   <p><b>וקטור</b> – גודל פיזיקלי המתאפיין בגודל ובכיוון. <i>(שאלה למחשבה מהמצגת: אלו גדלים פיזיקליים נוספים הם וקטורים?)</i></p>
+   <div class="parts">
+    <div><b>נקודת הפעלת הכוח</b><span>מרכז המסה של הגוף – רגל החץ</span></div>
+    <div><b>כיוון פעולת הכוח</b><span>לאן מופנה ראש החץ</span></div>
+    <div><b>גודל הכוח</b><span>אורך החץ, בקנה מידה</span></div>
+    <div><b>קו הפעולה</b><span>הקו הישר שעליו מונח החץ</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="fig" id="heroFig" aria-label="הדמיה: חץ כוח על גוף. גררו את ראש החץ"><svg id="heroSvg"></svg></div>
+   <div class="read"><span>גררו את ראש החץ:</span><span>גודל <span class="m" id="hMag">40 N</span></span><span>כיוון <span class="m" id="hAng">35°</span></span><span style="color:#c8d8f6;font-size:15px">כל משבצת ברשת = 10N</span></div>
+  </div>
+ </div>
+<div class="pager"></div></header>
+
+<section class="band page" id="mark">
+ <div class="wrap two">
+  <div>
+   <h2>סימון כוח</h2>
+   <p>כדי להבין תנועות מורכבות, עורכים <b>תיאור גרפי</b> של כוחות. התיאור כולל את גודל הכוח (בקנה מידה) ואת הכיוון בו הוא מופעל.</p>
+   <p>הסוס מפעיל כוח ומושך את העגלה בכיוון החץ. הסימון הגרפי: חץ <b>ממרכז המסה של העגלה</b> בכיוון הכוח. ההורה מפעיל כוח מן הצד השני של האופניים, אך לאותו כיוון – ולכן הסימון זהה: חץ ממרכז המסה של הילדה בכיוון הכוח.</p>
+   <div class="rule"><b>מרכז מסה</b> – נקודה בגוף שמסת המערכת כולה מתנהגת כאילו היא מרוכזת בה.</div>
+   <div class="rule"><b>כללי הסימון</b>
+    <ol class="rules">
+     <li>הכוח מסומן כחץ <b>אך ורק על הגוף עליו הוא פועל</b></li>
+     <li>רגל החץ נמצאת במרכז המסה של הגוף</li>
+     <li>ראש החץ מופנה בכיוון פעולת הכוח</li>
+     <li>גודל החץ כגודל הכוח (קנה מידה)</li>
+    </ol>
+   </div>
+   <div class="warn">הכוח מסומן רק על הגוף עליו הוא פועל, ולא על הגוף המפעיל אותו. הכוח שהמתאמנת מפעילה על המשקולת – מסומן על המשקולת.</div>
+  </div>
+  <div>
+   <div class="fig" id="markFig" style="min-height:300px" aria-label="סוס מושך עגלה, החץ יוצא ממרכז המסה של העגלה"><svg id="markSvg"></svg></div>
+   <h3 style="margin-top:22px">תרגול: על איזה גוף מסמנים?</h3>
+   <p>בחרו את הגוף שעליו מציירים את החץ. (מתוך שקפי "סמנו את הכוחות הבאים" ו"מזהים כוחות במרחב")</p>
+  </div>
+ </div>
+ <div class="wrap quiz" id="quiz" style="margin-top:8px"></div>
+ <div class="wrap pr" data-set="mark"></div>
+<div class="wrap pager"></div></section>
+
+<section class="band alt page" id="line">
+ <div class="wrap two">
+  <div>
+   <h2>שקול כוחות על קו אחד</h2>
+   <p><b>הכוח השקול</b> <span class="m">(Net / Resultant Force)</span> – כוח המבטא את הפעולה המשותפת של כמה כוחות שונים הפועלים על אותו גוף, כאילו היו כוח אחד.</p>
+   <div class="formula"><div class="fr">R = ΣF</div></div>
+   <p style="font-size:15px;color:var(--mute)"><span class="m">R</span> = הכוח השקול, <span class="m">Σ</span> = סכום וקטורי.</p>
+   <p><b>א. שני הכוחות פועלים באותו כיוון:</b> מחברים. <span class="m">R = 5N + 2.5N = 7.5N</span> ימינה.</p>
+   <p><b>ב. שני הכוחות פועלים בכיוונים מנוגדים:</b> מחסרים. <span class="m">R = 5N − 2.5N = 2.5N</span></p>
+   <p><b>חבל במשיכה:</b> <span class="m">R<sub>x</sub> = 100 + (−100) = 0 N</span> – הכוח השקול הוא אפס, הגוף אינו משנה את תנועתו.</p>
+   <p><b>שאלה מהמצגת:</b> באיזה מן המצבים תהיה תנועה? (משיכת חבל, דחיפת מכונית) – נסו בהדמיה.</p>
+   <p style="font-size:15px">הדמיה מומלצת במצגת: <a href="http://phet.colorado.edu/en/simulation/forces-and-motion-basics">PhET – Forces and Motion: Basics</a></p>
+  </div>
+  <div>
+   <div class="fig" id="lineFig" style="min-height:280px" aria-label="הדמיית שני כוחות על קו אחד ושקולם"><svg id="lineSvg"></svg></div>
+   <div class="ctl">
+    <label><span>כוח 1</span><input type="range" id="l1" min="0" max="100" step="0.5" value="5"><output id="l1o"></output></label>
+    <label><span>כוח 2</span><input type="range" id="l2" min="0" max="100" step="0.5" value="2.5"><output id="l2o"></output></label>
+   </div>
+   <div class="btns">
+    <button id="l1d">כוח 1: ימינה ⟵⟶</button><button id="l2d">כוח 2: ימינה ⟵⟶</button>
+   </div>
+   <div class="btns">
+    <button data-lp="5,1,2.5,1">אותו כיוון 5N + 2.5N</button>
+    <button data-lp="5,1,2.5,-1">מנוגדים 5N, 2.5N</button>
+    <button data-lp="100,1,100,-1">חבל 100N מול 100N</button>
+   </div>
+   <div class="res"><span>שקול:</span><span class="big m" id="lR"></span><span id="lTxt"></span></div>
+  </div>
+ </div>
+<div class="wrap pr" data-set="line"></div><div class="wrap pager"></div></section>
+
+<section class="band page" id="trig">
+ <div class="wrap two">
+  <div>
+   <h2>מבוא לטריגונומטריה</h2>
+   <p>נתון משולש ישר זווית בעל זווית <span class="m">α</span>. במשולש זה מתקיימים היחסים הבאים:</p>
+   <div class="scroll"><table>
+    <tr><td class="m">sin α = A / C</td><td>ניצב <b>מול</b> הזווית ÷ היתר</td></tr>
+    <tr><td class="m">cos α = B / C</td><td>ניצב <b>ליד</b> הזווית ÷ היתר</td></tr>
+    <tr><td class="m">tan α = A / B</td><td>ניצב מול הזווית ÷ ניצב ליד הזווית</td></tr>
+   </table></div>
+   <p style="margin-top:12px"><b>A</b> – ניצב מול הזווית, <b>B</b> – ניצב ליד הזווית, <b>C</b> – היתר.</p>
+   <p>שנו את הזווית וראו שהיחסים תלויים רק בזווית, לא בגודל המשולש.</p>
+  </div>
+  <div>
+   <div class="fig" id="trigFig" style="min-height:300px" aria-label="משולש ישר זווית עם ניצבים ויתר"><svg id="trigSvg"></svg></div>
+   <div class="ctl"><label><span>זווית α</span><input type="range" id="ta" min="5" max="85" value="35"><output id="tao"></output></label></div>
+   <div class="scroll"><table id="trigT"></table></div>
+  </div>
+ </div>
+<div class="wrap pager"></div></section>
+
+<section class="band alt page" id="decomp">
+ <div class="wrap two">
+  <div>
+   <h2>פירוק כוח לרכיבים</h2>
+   <p>ניתן לראות כל כוח כאילו הוא <b>שקול הכוחות של שני כוחות שונים</b>. אמנם <span class="m">5+5=10</span>, אך את 10 ניתן לפרק גם ל־4 ו־6 או ל־2 ו־8.</p>
+   <p>לשם הפשטות בוחרים את דרך הפירוק הנוחה לנו: מציגים את הכוח כמורכב משני כוחות – <span class="x">האחד מקביל לציר X</span> ו<span class="y">השני מקביל לציר Y</span>. נוצר משולש ישר זווית, ולכן:</p>
+   <p class="m" style="display:block;font-size:18px"><span class="x">cos α = F<sub>x</sub>/F</span> ⇒ <span class="x">F<sub>x</sub> = F·cos α</span></p>
+   <p class="m" style="display:block;font-size:18px"><span class="y">sin α = F<sub>y</sub>/F</span> ⇒ <span class="y">F<sub>y</sub> = F·sin α</span></p>
+   <p style="font-size:15px;color:var(--mute)"><span class="m">F</span> = גודל הכוח המקורי, <span class="m">α</span> = זווית הכוח (ביחס לציר X).</p>
+   <h3 style="margin-top:22px">הדרך ההפוכה: מרכיבים לכוח</h3>
+   <p>כשנתון כוח אחד על ציר X וכוח אחד על ציר Y (<span class="m">f<sub>x</sub>, f<sub>y</sub></span>):</p>
+   <p><b>פיתגורס:</b> <span class="m">F² = f<sub>x</sub>² + f<sub>y</sub>²</span> &nbsp; <b>זווית:</b> <span class="m">tan α = f<sub>y</sub>/f<sub>x</sub></span> ⇒ <span class="m">α = tan⁻¹(f<sub>y</sub>/f<sub>x</sub>)</span></p>
+   <div class="card" style="margin-top:10px">
+    <div class="btns" style="margin-top:0;align-items:center">
+     <label><span class="x">f<sub>x</sub></span> <input type="number" id="ix" value="80" step="any"></label>
+     <label><span class="y">f<sub>y</sub></span> <input type="number" id="iy" value="60" step="any"></label>
+    </div>
+    <div id="invOut"></div>
+   </div>
+  </div>
+  <div>
+   <div class="fig" id="decFig" style="min-height:360px" aria-label="כוח ורכיביו על ציר X ועל ציר Y"><svg id="decSvg"></svg></div>
+   <div class="ctl">
+    <label><span>גודל F</span><input type="range" id="dF" min="1" max="250" step="0.5" value="200"><output id="dFo"></output></label>
+    <label><span>זווית α</span><input type="range" id="dA" min="0" max="90" step="1" value="30"><output id="dAo"></output></label>
+   </div>
+   <div class="btns">
+    <button data-dp="200,30">200N, 30°</button><button data-dp="2.5,30">2.5N, 30°</button><button data-dp="12,30">12N, 30°</button><button data-dp="10,60">10N, 60°</button><button id="dPlay" class="pri">▶ הנפשת זווית</button>
+   </div>
+   <div class="card" id="decOut"></div>
+  </div>
+ </div>
+<div class="wrap pr" data-set="decomp"></div><div class="wrap pager"></div></section>
+
+<section class="band page" id="space">
+ <div class="wrap two">
+  <div>
+   <h2>חיבור כוחות במרחב</h2>
+   <p>כאשר שני הכוחות <b>אינם פועלים על אותו ציר</b> – משתמשים בשיטה החישובית: מפרקים כל כוח לרכיביו, מחברים כל ציר בנפרד, ומרכיבים חזרה את השקול.</p>
+   <h3>שלבי החישוב</h3>
+   <ol class="steps">
+    <li>בניית מערכת צירים סביב הכוחות A ו־B</li>
+    <li>פירוק A לרכיבים: <span class="m">A<sub>x</sub> = A·cos α, A<sub>y</sub> = A·sin α</span></li>
+    <li>פירוק B לרכיבים: <span class="m">B<sub>x</sub> = B·cos β, B<sub>y</sub> = B·sin β</span></li>
+    <li>איחוד הכוחות על כל ציר בנפרד: <span class="m"><span class="x">F<sub>x</sub> = A<sub>x</sub> + B<sub>x</sub></span>, <span class="y">F<sub>y</sub> = A<sub>y</sub> + B<sub>y</sub></span></span></li>
+    <li>חישוב השקול: <span class="m rr">R = √(F<sub>x</sub>² + F<sub>y</sub>²)</span></li>
+    <li>חישוב הזווית: <span class="m">tan α = F<sub>y</sub>/F<sub>x</sub></span></li>
+   </ol>
+  </div>
+  <div>
+   <h3>שיטת הטבלה (The Magic Table)</h3>
+   <p>1. לפרק כל כוח לרכיבי X ו־Y ← 2. לחבר את עמודת X בנפרד למציאת <span class="m">R<sub>x</sub></span> ← 3. לחבר את עמודת Y בנפרד למציאת <span class="m">R<sub>y</sub></span>.</p>
+   <div class="scroll"><table>
+    <tr><th>כוח פועל</th><th class="cx">חישוב אופקי X<br><span class="m">F<sub>x</sub> = F·cos α</span></th><th class="cy">חישוב אנכי Y<br><span class="m">F<sub>y</sub> = F·sin α</span></th></tr>
+    <tr><td>כוח <span class="m">F<sub>1</sub></span></td><td class="cx"></td><td class="cy"></td></tr>
+    <tr><td>כוח <span class="m">F<sub>2</sub></span></td><td class="cx"></td><td class="cy"></td></tr>
+    <tr class="sum"><td>שקול סופי (R)</td><td class="cx m">ΣF<sub>x</sub> = R<sub>x</sub></td><td class="cy m">ΣF<sub>y</sub> = R<sub>y</sub></td></tr>
+   </table></div>
+   <p style="margin-top:12px">את הטבלה הזו ממלאים אוטומטית ב<a href="#lab">מחשבון הטבלה</a>, וצופים בתהליך צעד אחר צעד ב<a href="#film">סרטון</a>.</p>
+  </div>
+ </div>
+<div class="wrap pr" data-set="space"></div><div class="wrap pager"></div></section>
+
+<section class="band alt page" id="film">
+ <div class="wrap">
+  <h2>סרטון: חיבור כוחות צעד אחר צעד</h2>
+  <p>בחרו דוגמה מהמצגות ולחצו נגן. כל שלב מצויר ומחושב מול העיניים.</p>
+  <div class="player">
+   <div class="pbar" style="border-top:0;border-bottom:1px solid var(--line)">
+    <select id="fSel" aria-label="בחירת דוגמה"></select>
+   </div>
+   <div class="fig" id="filmFig" aria-label="אנימציית שלבי חיבור כוחות"><svg id="filmSvg"></svg></div>
+   <div class="cap" id="fCap" aria-live="polite"></div>
+   <div class="pbar">
+    <button id="fPrev" aria-label="שלב קודם">⏵ קודם</button>
+    <button id="fPlay" class="pri">▶ נגן</button>
+    <button id="fNext" aria-label="שלב הבא">הבא ⏴</button>
+    <div class="prog" id="fProg"></div>
+   </div>
+  </div>
+ </div>
+<div class="wrap pager"></div></section>
+
+<section class="band page" id="lab">
+ <div class="wrap">
+  <h2>מחשבון שיטת הטבלה</h2>
+  <p>הזינו כוחות (גודל בניוטון וזווית במעלות מעל ציר X). הטבלה, השרטוט והשקול מתעדכנים מיד.</p>
+  <div class="lab">
+   <div>
+    <div class="btns" id="labPre"></div>
+    <div class="scroll"><table id="labT"></table></div>
+    <div class="btns"><button id="labAdd">+ הוספת כוח</button></div>
+    <div class="card" id="labOut"></div>
+   </div>
+   <div class="fig" id="labFig" aria-label="שרטוט הכוחות והשקול"><svg id="labSvg"></svg></div>
+  </div>
+ </div>
+<div class="wrap pager"></div></section>
+
+<section class="band alt page" id="examples">
+ <div class="wrap">
+  <h2>דוגמאות פתורות מהמצגות</h2>
+  <div class="ex" id="exList"></div>
+ </div>
+<div class="wrap pager"></div></section>
+
+
+
+<section class="band alt page" id="toolbox">
+ <div class="wrap">
+  <h2>ארגז הכלים השלם: גזרו ושמרו</h2>
+  <div class="tool">
+   <div>
+    <h3>חלק א': פירוק כוח מלוכסן</h3>
+    <div>רכיב אופקי (X): <span class="m tx">F<sub>x</sub> = F × cos(θ)</span></div>
+    <div>רכיב אנכי (Y): <span class="m ty">F<sub>y</sub> = F × sin(θ)</span></div>
+    <h3 style="margin-top:20px">במחשבון</h3>
+    <div>רכיב: <span dir="ltr" style="display:inline-block"><span class="kbd">2.5</span> <span class="kbd">×</span> <span class="kbd">cos</span> <span class="kbd">30</span> <span class="kbd">=</span></span></div>
+    <div style="margin-top:8px">זווית (פעולת חילוץ): <span dir="ltr" style="display:inline-block"><span class="kbd">SHIFT</span> <span class="kbd">tan</span> <span class="kbd">(60÷80)</span> <span class="kbd">=</span> → <span class="m">36.87°</span></span></div>
+   </div>
+   <div>
+    <h3>חלק ב': הרכבת כוח שקול</h3>
+    <div>שקול אופקי: <span class="m tx">R<sub>x</sub> = ΣF<sub>x</sub></span></div>
+    <div>שקול אנכי: <span class="m ty">R<sub>y</sub> = ΣF<sub>y</sub></span></div>
+    <div>גודל השקול הסופי: <span class="m tr">R = √(R<sub>x</sub>² + R<sub>y</sub>²)</span></div>
+    <div>כיוון השקול (זווית): <span class="m tr">θ = tan⁻¹(|R<sub>y</sub>| / |R<sub>x</sub>|)</span></div>
+   </div>
+  </div>
+ </div>
+<div class="wrap pager"></div></section>
+
+</main>
+</div>
+<footer>
+ <div class="wrap">
+  <p><b>מקורות:</b> כל התוכן באתר לקוח אך ורק מהמצגות שהועלו – "מימדים וגדלים" (מבוא למדעים – פיזיקה, ד"ר אסנת רוה), "כוחות 1: מדידת כוחות, וקטורים" (ד"ר אסנת רוה) ו"כוחות ווקטורים: זיהוי, פירוק וחישוב – צעד אחר צעד" (מצגת כוחות תוספת). ההדמיות מחשבות לפי הנוסחאות שבמצגות.</p>
+  <p style="margin:0">יחידות נוספות יתווספו עם החומר הבא.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const r2=(v,n=2)=>{const k=10**n;let s=(Math.round(v*k)/k).toString();return s==='-0'?'0':s};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={x:'var(--x)',y:'var(--y)',r:'var(--r)',n:'var(--navy)',m:'var(--mute)',l:'var(--line)',i:'var(--ink)'};
+function arrow(x1,y1,x2,y2,c,w=4,dash){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return'';const ux=dx/L,uy=dy/L,h=Math.min(10+w*2.2,L*.55),hw=h*.5,bx=x2-ux*h,by=y2-uy*h;return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round" ${dash?'stroke-dasharray="7 6"':''}/><polygon points="${x2},${y2} ${bx-uy*hw},${by+ux*hw} ${bx+uy*hw},${by-ux*hw}" style="fill:${c}"/>`}
+const txt=(x,y,s,c=C.i,a='middle',sz=14)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:${sz}px" direction="ltr">${s}</text>`;
+const ln=(x1,y1,x2,y2,c,w=1.5,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+function watch(el,fn){const ro=new ResizeObserver(()=>fn(el.clientWidth,el.clientHeight));ro.observe(el);return()=>fn(el.clientWidth,el.clientHeight)}
+function arcPath(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];const[s0,s1]=p(a0),[e0,e1]=p(a1);return `M${s0},${s1} A${r},${r} 0 ${Math.abs(a1-a0)>180?1:0} 0 ${e0},${e1}`}
+/* fit points (N units) into W×H */
+function fit(pts,W,H,m=44){let x0=0,x1=0,y0=0,y1=0;for(const[a,b]of pts){x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}const sx=x1-x0||1,sy=y1-y0||1;const k=Math.min((W-2*m)/sx,(H-2*m)/sy);const ox=(W-(sx*k))/2-x0*k,oy=(H+(sy*k))/2+y0*k;return{k,X:v=>ox+v*k,Y:v=>oy-v*k,ox,oy}}
+function axes(t,W,H){return ln(12,t.oy,W-12,t.oy,C.m,1.2)+ln(t.ox,H-12,t.ox,12,C.m,1.2)+txt(W-18,t.oy-8,'X',C.m,'end')+txt(t.ox+10,24,'Y',C.m,'start')}
+
+/* ---------- HERO ---------- */
+{const el=$('#heroFig'),s=$('#heroSvg');let tip=null,W=0,H=0;
+ const draw=(w,h)=>{W=w;H=h;const px=W*.42,py=H*.62;if(!tip)tip={x:px+Math.cos(rad(35))*160,y:py-Math.sin(rad(35))*160};
+  const dx=tip.x-px,dy=py-tip.y,L=Math.hypot(dx,dy),ang=(deg(Math.atan2(dy,dx))+360)%360,g=40;
+  let o='';for(let x=px%g;x<W;x+=g)o+=ln(x,0,x,H,'light-dark(#e3eaf5,#1c2c4a)',1);for(let y=py%g;y<H;y+=g)o+=ln(0,y,W,y,'light-dark(#e3eaf5,#1c2c4a)',1);
+  const bw=Math.min(220,W*.42),bh=70,d=34;
+  o+=`<polygon points="${px-bw/2},${py} ${px+bw/2},${py} ${px+bw/2+d},${py-d*.6} ${px-bw/2+d},${py-d*.6}" style="fill:light-dark(#d9d1c4,#5a5244)"/>`;
+  o+=`<polygon points="${px-bw/2},${py} ${px+bw/2},${py} ${px+bw/2},${py+bh} ${px-bw/2},${py+bh}" style="fill:light-dark(#c4b9a8,#463f33)"/>`;
+  o+=`<polygon points="${px+bw/2},${py} ${px+bw/2+d},${py-d*.6} ${px+bw/2+d},${py+bh-d*.6} ${px+bw/2},${py+bh}" style="fill:light-dark(#a99d8a,#3a342a)"/>`;
+  const ux=dx/(L||1),uy=-dy/(L||1),ext=Math.max(W,H);
+  o+=ln(px-ux*ext,py-uy*ext,px+ux*ext,py+uy*ext,C.n,1.6,'8 7');
+  o+=arrow(px,py,tip.x,tip.y,C.n,7);
+  o+=`<circle cx="${px}" cy="${py}" r="8" style="fill:var(--navy)"/>`;
+  o+=`<circle cx="${tip.x}" cy="${tip.y}" r="22" style="fill:var(--navy);opacity:.12;cursor:grab"/>`;
+  if(L>1)o+=`<path d="${arcPath(px,py,46,0,ang)}" fill="none" style="stroke:var(--r)" stroke-width="2"/>`+ln(px,py,px+70,py,C.r,1.2,'3 4');
+  o+=txt(px,py+bh+24,'נקודת הפעלה',C.n);
+  const mx=(px+tip.x)/2-uy*22,my=(py+tip.y)/2+ux*22;o+=txt(mx,my,r2(L/4,0)+' N',C.n,'middle',15);
+  s.innerHTML=o;$('#hMag').textContent=r2(L/4,0)+' N';$('#hAng').textContent=r2(ang,0)+'°'};
+ const redraw=watch(el,draw);let drag=false;
+ const pos=e=>{const b=el.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+ el.addEventListener('pointerdown',e=>{drag=true;el.setPointerCapture(e.pointerId);tip=pos(e);redraw()});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);tip={x:Math.max(10,Math.min(W-10,p.x)),y:Math.max(10,Math.min(H-10,p.y))};redraw()});
+ el.addEventListener('pointerup',()=>drag=false);
+}
+
+/* ---------- MARK (horse & cart) ---------- */
+{const el=$('#markFig'),s=$('#markSvg');
+ watch(el,(W0,H0)=>{const W=Math.max(W0,560),H=H0*W/W0;s.setAttribute('viewBox',`0 0 ${W} ${H}`);const g=H*.72;let o=ln(10,g,W-10,g,C.m,2);
+  const cx=W*.6,wy=g-26;
+  o+=`<rect x="${cx-70}" y="${wy-58}" width="140" height="50" rx="6" style="fill:light-dark(#c9a46a,#7a5d33)"/>`;
+  o+=`<circle cx="${cx-38}" cy="${wy}" r="26" style="fill:none;stroke:var(--ink)" stroke-width="4"/><circle cx="${cx+38}" cy="${wy}" r="26" style="fill:none;stroke:var(--ink)" stroke-width="4"/>`;
+  o+=ln(cx-70,wy-30,cx-150,wy-40,C.i,4);
+  const hx=cx-200;o+=`<ellipse cx="${hx}" cy="${g-78}" rx="52" ry="22" style="fill:light-dark(#6b4a2b,#a07650)"/>`;
+  for(const lx of[hx-38,hx-22,hx+22,hx+38])o+=ln(lx,g-64,lx,g,'light-dark(#6b4a2b,#a07650)',6);
+  o+=`<path d="M${hx-44},${g-90} L${hx-70},${g-132} L${hx-92},${g-120} L${hx-62},${g-82}Z" style="fill:light-dark(#6b4a2b,#a07650)"/>`;
+  const my=wy-33;o+=`<circle cx="${cx}" cy="${my}" r="7" style="fill:var(--r)"/>`;
+  o+=arrow(cx,my,Math.max(30,cx-Math.min(260,W*.45)),my,C.n,6);
+  o+=txt(cx+14,my-40,'מרכז המסה של העגלה',C.r,'middle');
+  o+=txt(W/2,H-18,'החץ מסומן על העגלה – הגוף שעליו פועל הכוח',C.n,'middle');
+  s.innerHTML=o})}
+
+/* ---------- QUIZ ---------- */
+{const Q=[
+ ['הכוח שהמתאמנת מפעילה על המשקולת','המשקולת','המתאמנת'],
+ ['הסוס מושך את העגלה','העגלה','הסוס'],
+ ['ההורה דוחף מאחור את הילדה על האופניים','הילדה (על האופניים)','ההורה'],
+ ['הכוח שהקבוצה מצד ימין מפעילה על הקבוצה מצד שמאל','הקבוצה מצד שמאל','הקבוצה מצד ימין'],
+ ['הכוח שהקבוצה מצד שמאל מפעילה על הקבוצה מצד ימין','הקבוצה מצד ימין','הקבוצה מצד שמאל'],
+ ['הכוח שהמתאמן מפעיל על הכדור','הכדור','המתאמן'],
+ ['הכוח שהמתאמנת מפעילה על רגל ימין','רגל ימין','המתאמנת כולה'],
+ ['הכוח שהאב מפעיל על העגלה בזמן ריצה','העגלה','האב'],
+ ['הכוח שהרוח מפעילה על המפרש','המפרש','הרוח']];
+ $('#quiz').innerHTML=Q.map((q,i)=>{const opts=i%2?[q[2],q[1]]:[q[1],q[2]];return `<div class="card q" data-i="${i}"><p>${q[0]}</p><div class="btns" style="margin:0">${opts.map(o=>`<button data-a="${o===q[1]?1:0}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}).join('');
+ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.q'),q=Q[c.dataset.i],ok=b.dataset.a==='1';c.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');const f=c.querySelector('.fb');f.className='fb '+(ok?'ok':'no');f.textContent=ok?`נכון. מסמנים על ${q[1]} – הגוף שעליו הכוח פועל.`:`לא. הכוח מסומן רק על הגוף שעליו הוא פועל (${q[1]}), ולא על הגוף המפעיל אותו.`});
+}
+
+/* ---------- LINE ---------- */
+{const el=$('#lineFig'),s=$('#lineSvg');const st={a:5,da:1,b:2.5,db:1};
+ const upd=()=>{$('#l1').value=st.a;$('#l2').value=st.b;$('#l1o').textContent=st.a+' N';$('#l2o').textContent=st.b+' N';$('#l1d').textContent='כוח 1: '+(st.da>0?'ימינה →':'שמאלה ←');$('#l2d').textContent='כוח 2: '+(st.db>0?'ימינה →':'שמאלה ←');
+  const R=st.a*st.da+st.b*st.db;$('#lR').textContent='R = '+r2(Math.abs(R))+' N';
+  const eq=st.da===st.db?`${st.a} + ${st.b}`:`${Math.max(st.a,st.b)} − ${Math.min(st.a,st.b)}`;
+  $('#lTxt').textContent=R===0?`(${st.a} + (−${st.b}) = 0) הכוח השקול הוא אפס – הגוף אינו משנה את תנועתו`:`(${eq}) ${R>0?'ימינה':'שמאלה'}`;rd()};
+ const rd=watch(el,(W,H)=>{const cx=W/2,by=H*.36,R=st.a*st.da+st.b*st.db,mx=Math.max(st.a,st.b,Math.abs(R),1),k=(W/2-40)/mx;let o='';
+  o+=`<rect x="${cx-30}" y="${by-26}" width="60" height="52" rx="4" style="fill:light-dark(#6c9bd6,#3c6aa6)"/>`;
+  o+=arrow(cx,by-10,cx+st.da*st.a*k,by-10,C.n,5)+arrow(cx,by+12,cx+st.db*st.b*k,by+12,'light-dark(#5b6f95,#8aa2cf)',5);
+  if(st.a)o+=txt(cx+st.da*st.a*k-st.da*4,by-22,st.a+'N',C.n,st.da>0?'end':'start');
+  if(st.b)o+=txt(cx+st.db*st.b*k-st.db*4,by+38,st.b+'N','light-dark(#5b6f95,#8aa2cf)',st.db>0?'end':'start');
+  const ry=H*.78;o+=`<rect x="${cx-30}" y="${ry-24}" width="60" height="48" rx="4" style="fill:light-dark(#6c9bd6,#3c6aa6);opacity:.55"/>`;
+  if(R)o+=arrow(cx,ry,cx+R*k,ry,C.r,7)+txt(cx+R*k-(R>0?4:-4),ry-16,'R = '+r2(Math.abs(R))+'N',C.r,R>0?'end':'start',15);else o+=txt(cx,ry+44,'R = 0',C.r,'middle',15);
+  o+=txt(16,ry-34,'שקול',C.m,'start');s.innerHTML=o});
+ $('#l1').oninput=e=>{st.a=+e.target.value;upd()};$('#l2').oninput=e=>{st.b=+e.target.value;upd()};
+ $('#l1d').onclick=()=>{st.da*=-1;upd()};$('#l2d').onclick=()=>{st.db*=-1;upd()};
+ document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{const[a,da,c,dc]=b.dataset.lp.split(',').map(Number);Object.assign(st,{a,da,b:c,db:dc});upd()});upd();
+}
+
+/* ---------- TRIG ---------- */
+{const el=$('#trigFig'),s=$('#trigSvg');let a=35;
+ const rd=watch(el,(W,H)=>{const m=50,Cl=Math.min((W-2*m)/Math.cos(rad(a))*.95,(H-2*m)/Math.sin(rad(a))*.95,(W-2*m)),B=Cl*Math.cos(rad(a)),A=Cl*Math.sin(rad(a));const x0=(W-B)/2,y0=(H+A)/2;let o='';
+  o+=`<polygon points="${x0},${y0} ${x0+B},${y0} ${x0+B},${y0-A}" style="fill:var(--panel)"/>`;
+  o+=ln(x0,y0,x0+B,y0,C.x,5)+ln(x0+B,y0,x0+B,y0-A,C.y,5)+ln(x0,y0,x0+B,y0-A,C.n,5);
+  o+=`<path d="M${x0+B-16},${y0} v-16 h16" fill="none" style="stroke:var(--ink)" stroke-width="1.5"/>`;
+  o+=`<path d="${arcPath(x0,y0,40,0,a)}" fill="none" style="stroke:var(--r)" stroke-width="2.5"/>`+txt(x0+56*Math.cos(rad(a/2)),y0-56*Math.sin(rad(a/2))+5,'α',C.r,'middle',17);
+  o+=txt(x0+B/2,y0+26,'B (ליד)',C.x)+txt(x0+B+12,y0-A/2+5,'A (מול)',C.y,'start')+txt(x0+B/2-24*Math.sin(rad(a)),y0-A/2-18*Math.cos(rad(a)),'C (יתר)',C.n,'end');
+  s.innerHTML=o});
+ const upd=()=>{$('#tao').textContent=a+'°';const A=Math.sin(rad(a))*10,B=Math.cos(rad(a))*10;
+  $('#trigT').innerHTML=`<tr><th>יחס</th><th>עם C = 10</th><th>ערך</th></tr><tr><td class="m">sin ${a}°</td><td class="m"><span class="y">${r2(A)}</span> / 10</td><td class="m">${r2(Math.sin(rad(a)),3)}</td></tr><tr><td class="m">cos ${a}°</td><td class="m"><span class="x">${r2(B)}</span> / 10</td><td class="m">${r2(Math.cos(rad(a)),3)}</td></tr><tr><td class="m">tan ${a}°</td><td class="m"><span class="y">${r2(A)}</span> / <span class="x">${r2(B)}</span></td><td class="m">${r2(Math.tan(rad(a)),3)}</td></tr>`;rd()};
+ $('#ta').oninput=e=>{a=+e.target.value;upd()};upd();
+}
+
+/* ---------- DECOMPOSE ---------- */
+{const el=$('#decFig'),s=$('#decSvg');const st={F:200,a:30};let anim=null;
+ const rd=watch(el,(W,H)=>{const fx=st.F*Math.cos(rad(st.a)),fy=st.F*Math.sin(rad(st.a));const t=fit([[0,0],[st.F,0],[0,st.F]],W,H,48);let o=axes(t,W,H);
+  const X=t.X(fx),Y=t.Y(fy);o+=ln(X,t.oy,X,Y,C.m,1.4,'6 5')+ln(t.ox,Y,X,Y,C.m,1.4,'6 5');
+  o+=arrow(t.ox,t.oy,X,t.oy,C.x,6)+arrow(t.ox,t.oy,t.ox,Y,C.y,6)+arrow(t.ox,t.oy,X,Y,C.n,6);
+  o+=`<path d="${arcPath(t.ox,t.oy,44,0,st.a)}" fill="none" style="stroke:var(--r)" stroke-width="2"/>`+txt(t.ox+62*Math.cos(rad(st.a/2)),t.oy-62*Math.sin(rad(st.a/2))+5,st.a+'°',C.r,'middle');
+  o+=txt((t.ox+X)/2,t.oy+24,'Fx = '+r2(fx)+'N',C.x)+txt(t.ox-8,(t.oy+Y)/2,'Fy = '+r2(fy)+'N',C.y,'end');
+  o+=txt((t.ox+X)/2-10,(t.oy+Y)/2-14,'F = '+st.F+'N',C.n,'end',15);s.innerHTML=o});
+ const upd=()=>{$('#dF').value=st.F;$('#dA').value=st.a;$('#dFo').textContent=st.F+' N';$('#dAo').textContent=st.a+'°';
+  const fx=st.F*Math.cos(rad(st.a)),fy=st.F*Math.sin(rad(st.a));
+  $('#decOut').innerHTML=`<div><b>נתונים:</b> <span class="m">F = ${st.F}N, α = ${st.a}°</span></div><div><b>הצבה:</b> <span class="m x">F<sub>x</sub> = ${st.F} × cos(${st.a}°) = ${r2(fx)} N</span></div><div style="margin-inline-start:3.6em"><span class="m y">F<sub>y</sub> = ${st.F} × sin(${st.a}°) = ${r2(fy)} N</span></div><div class="note">במחשבון: <span dir="ltr" style="display:inline-block"><span class="kbd">${st.F}</span> <span class="kbd">×</span> <span class="kbd">cos</span> <span class="kbd">${st.a}</span> <span class="kbd">=</span></span></div>`;rd()};
+ $('#dF').oninput=e=>{st.F=+e.target.value;upd()};$('#dA').oninput=e=>{st.a=+e.target.value;upd()};
+ document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{const[F,a]=b.dataset.dp.split(',').map(Number);st.F=F;st.a=a;upd()});
+ $('#dPlay').onclick=()=>{if(anim){cancelAnimationFrame(anim);anim=null;$('#dPlay').textContent='▶ הנפשת זווית';return}if(reduce){st.a=45;upd();return}let t0=null;$('#dPlay').textContent='⏸ עצירה';const step=ts=>{t0??=ts;const p=((ts-t0)/6000)%1;st.a=Math.round(90*(p<.5?p*2:2-p*2));upd();anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+ const inv=()=>{const x=+$('#ix').value,y=+$('#iy').value;if(!x&&!y){$('#invOut').textContent='הזינו ערכים';return}const F=Math.hypot(x,y),a=deg(Math.atan(Math.abs(y)/Math.abs(x||1e-9)));
+  $('#invOut').innerHTML=`<div><span class="m">F = √(${x}² + ${y}²) = <b class="rr">${r2(F)} N</b></span></div><div><span class="m">α = tan⁻¹(${y}/${x}) = <b class="rr">${r2(a)}°</b></span></div><div class="note">רצף הלחיצות במחשבון: <span dir="ltr" style="display:inline-block"><span class="kbd">SHIFT</span> → <span class="kbd">tan</span> → <span class="kbd">(${y}÷${x})</span> → <span class="kbd">=</span></span></div>`};
+ $('#ix').oninput=inv;$('#iy').oninput=inv;inv();upd();
+}
+
+/* ---------- shared: comps ---------- */
+const comps=fs=>{const c=fs.map(f=>({...f,x:f.m*Math.cos(rad(f.a)),y:f.m*Math.sin(rad(f.a))}));const Rx=c.reduce((s,f)=>s+f.x,0),Ry=c.reduce((s,f)=>s+f.y,0);return{c,Rx,Ry,R:Math.hypot(Rx,Ry),th:deg(Math.atan(Math.abs(Ry)/Math.abs(Rx||1e-9)))}};
+const EX=[
+ {t:'A = 5N אופקי, B = 2.5N ב־60°',f:[{n:'A',m:5,a:0},{n:'B',m:2.5,a:60}],src:'כוחות 1, שקף "חשבו את השקול"',ans:'R = 6.61N, α = 19.1°'},
+ {t:'A = 3N ב־20°, B = 7N ב־60°',f:[{n:'A',m:3,a:20},{n:'B',m:7,a:60}],src:'כוחות 1, פתרון בכתב יד',ans:'R ≈ 9.5N, α ≈ 48.2°'},
+ {t:'A = 10N ב־40°, B = 6N ב־0°',f:[{n:'A',m:10,a:40},{n:'B',m:6,a:0}],src:'מצגת כוחות תוספת, "דוגמה מסכמת"',ans:'R = 15.09N'},
+ {t:'A = 10N אופקי, B = 6N ב־40° (שאלה 1)',f:[{n:'A',m:10,a:0},{n:'B',m:6,a:40}],src:'כוחות 1, "תשובות" שאלה 1',ans:'R ≈ 15.1N',note:'במצגת כוחות 1 מופיע 15.5N, כי ב־R עוגל 14.59 ל־15. החישוב המדויק נותן 15.1N – כמו התוצאה 15.09N במצגת התוספת (אותם כוחות, צירים מסובבים).'},
+ {t:'שלושה כוחות בני 6N בזווית 60° זה מזה (אתגר)',f:[{n:'f1',m:6,a:30},{n:'f2',m:6,a:90},{n:'f3',m:6,a:150}],src:'כוחות 1, "תשובות" שאלה 2',ans:'R = 12N בכיוון f2'}];
+
+/* ---------- FILM ---------- */
+{const el=$('#filmFig'),s=$('#filmSvg');let ex=0,k=0,t=1,play=false,raf=null,t0=0;
+ $('#fSel').innerHTML=EX.map((e,i)=>`<option value="${i}">${e.t}</option>`).join('');
+ const steps=()=>{const d=comps(EX[ex].f),n=d.c.length;return 1+n+4};
+ const caption=()=>{const d=comps(EX[ex].f),n=d.c.length;let h;
+  if(k===0)h=`<b>שלב 1 – בונים מערכת צירים.</b> נתונים: ${d.c.map(f=>`<span class="m">${f.n} = ${f.m}N (${f.a}°)</span>`).join(', ')}. כל הזוויות נמדדות מציר X.`;
+  else if(k<=n){const f=d.c[k-1];h=`<b>שלב ${k+1} – מפרקים את ${f.n} לרכיביו.</b> <span class="m x">${f.n}<sub>x</sub> = ${f.m}·cos ${f.a}° = ${r2(f.x)}N</span> &nbsp; <span class="m y">${f.n}<sub>y</sub> = ${f.m}·sin ${f.a}° = ${r2(f.y)}N</span>`}
+  else if(k===n+1)h=`<b>שלב ${k+1} – מחברים את רכיבי ציר X.</b> <span class="m x">F<sub>x</sub> = ${d.c.map(f=>r2(f.x)).join(' + ')} = ${r2(d.Rx)}N</span>`;
+  else if(k===n+2)h=`<b>שלב ${k+1} – מחברים את רכיבי ציר Y.</b> <span class="m y">F<sub>y</sub> = ${d.c.map(f=>r2(f.y)).join(' + ')} = ${r2(d.Ry)}N</span>`;
+  else if(k===n+3)h=`<b>שלב ${k+1} – מוצאים את השקול (פיתגורס).</b> <span class="m rr">R = √(${r2(d.Rx)}² + ${r2(d.Ry)}²) = ${r2(d.R)}N</span>`;
+  else h=`<b>שלב ${k+1} – מוצאים את הזווית.</b> <span class="m">tan α = ${r2(d.Ry)}/${r2(d.Rx)} = ${r2(Math.abs(d.Ry/(d.Rx||1e-9)),3)}</span> ⇒ <span class="m rr">α = ${r2(d.th,1)}°</span>${Math.abs(d.Rx)<1e-9?' (השקול על ציר Y)':''}`;
+  $('#fCap').innerHTML=h;$('#fProg').innerHTML=Array.from({length:steps()},(_,i)=>`<i class="${i<=k?'done':''}" data-k="${i}" title="שלב ${i+1}"></i>`).join('')};
+ const rd=watch(el,(W,H)=>{const d=comps(EX[ex].f),n=d.c.length;const pts=[[0,0],[d.Rx,d.Ry],[d.Rx,0],[0,d.Ry],...d.c.map(f=>[f.x,f.y])];const T=fit(pts,W,H,50);let o=axes(T,W,H);const e=x=>x;const tt=k===0?t:1;
+  d.c.forEach((f,i)=>{const on=k===i+1,done=k>i+1,X=T.X(f.x),Y=T.Y(f.y);const p=k===0?tt:1;
+   o+=`<g style="opacity:${k>n?.35:1}">`+arrow(T.ox,T.oy,T.ox+(X-T.ox)*p,T.oy+(Y-T.oy)*p,C.n,on?6:5)+txt(X+(f.x>=0?8:-8),Y-8,f.n+'='+f.m+'N',C.n,f.x>=0?'start':'end')+'</g>';
+   if(on||done){const q=on?t:1,op=done&&k<=n?.45:(k>n?.2:1);o+=`<g style="opacity:${op}">`+ln(X,Y,X,T.Y(f.y*(1-q)),C.m,1.3,'5 5')+ln(X,Y,T.X(f.x*(1-q)),Y,C.m,1.3,'5 5')+arrow(T.ox,T.oy,T.X(f.x*q),T.oy,C.x,5)+arrow(T.ox,T.oy,T.ox,T.Y(f.y*q),C.y,5)+'</g>';
+    if(on)o+=txt(T.X(f.x/2),T.oy+(f.y>=0?24:-12),f.n+'x='+r2(f.x),C.x)+txt(T.ox-8,T.Y(f.y/2)+5,f.n+'y='+r2(f.y),C.y,'end')}});
+  if(k>=n+1){const q=k===n+1?t:1;o+=arrow(T.ox,T.oy,T.X(d.Rx*q),T.oy,C.x,8)+txt(T.X(d.Rx/2),T.oy+26,'Fx='+r2(d.Rx),C.x,'middle',15)}
+  if(k>=n+2){const q=k===n+2?t:1;o+=arrow(T.ox,T.oy,T.ox,T.Y(d.Ry*q),C.y,8)+txt(T.ox-10,T.Y(d.Ry/2)+5,'Fy='+r2(d.Ry),C.y,'end',15)}
+  if(k>=n+3){const q=k===n+3?t:1;o+=ln(T.X(d.Rx),T.oy,T.X(d.Rx),T.Y(d.Ry),C.m,1.3,'5 5')+ln(T.ox,T.Y(d.Ry),T.X(d.Rx),T.Y(d.Ry),C.m,1.3,'5 5')+arrow(T.ox,T.oy,T.X(d.Rx*q),T.Y(d.Ry*q),C.r,8)+txt(T.X(d.Rx)+(d.Rx>=0?10:-10),T.Y(d.Ry)-10,'R='+r2(d.R)+'N',C.r,d.Rx>=0?'start':'end',16)}
+  if(k>=n+4){const A=(deg(Math.atan2(d.Ry,d.Rx))+360)%360;o+=`<path d="${arcPath(T.ox,T.oy,50,0,A*t)}" fill="none" style="stroke:var(--r)" stroke-width="2.5"/>`+txt(T.ox+70*Math.cos(rad(A/2)),T.oy-70*Math.sin(rad(A/2))+5,r2(d.th,1)+'°',C.r,'middle',15)}
+  s.innerHTML=o});
+ const go=i=>{k=Math.max(0,Math.min(steps()-1,i));t=reduce?1:0;t0=performance.now();caption();rd();if(!raf)raf=requestAnimationFrame(tick)};
+ const tick=ts=>{raf=null;const el2=ts-t0;t=reduce?1:Math.min(1,el2/1100);rd();if(t<1){raf=requestAnimationFrame(tick);return}if(play&&el2>3400){if(k<steps()-1){go(k+1);return}play=false;$('#fPlay').textContent='↺ שוב'}if(play){raf=requestAnimationFrame(tick);return}raf=null};
+ const setPlay=p=>{play=p;$('#fPlay').textContent=p?'⏸ השהה':'▶ נגן';if(p){if(k>=steps()-1)go(0);else{t0=performance.now()-1100;if(!raf)raf=requestAnimationFrame(tick)}}};
+ $('#fPlay').onclick=()=>setPlay(!play);$('#fNext').onclick=()=>go(k+1);$('#fPrev').onclick=()=>go(k-1);
+ $('#fProg').onclick=e=>{const i=e.target.dataset.k;if(i!=null)go(+i)};
+ $('#fSel').onchange=e=>{ex=+e.target.value;setPlay(false);go(0)};
+ k=0;t=1;caption();rd();
+}
+
+/* ---------- LAB ---------- */
+{let F=[{m:10,a:40},{m:6,a:0}];const el=$('#labFig'),s=$('#labSvg');
+ const P=[['10N ב־40° + 6N ב־0°',[[10,40],[6,0]]],['5N + 2.5N ב־60°',[[5,0],[2.5,60]]],['3N ב־20° + 7N ב־60°',[[3,20],[7,60]]],['2N על X + 4N על Y',[[2,0],[4,90]]],['שלושה כוחות 6N',[[6,30],[6,90],[6,150]]]];
+ $('#labPre').innerHTML=P.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+ $('#labPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=P[b.dataset.i][1].map(([m,a])=>({m,a}));build()};
+ const build=()=>{$('#labT').innerHTML=`<tr><th>כוח</th><th>גודל (N)</th><th>זווית (°)</th><th class="cx">F<sub>x</sub></th><th class="cy">F<sub>y</sub></th><th></th></tr>`+F.map((f,i)=>`<tr><td class="m">F<sub>${i+1}</sub></td><td><input type="number" id="lm${i}" data-i="${i}" data-k="m" value="${f.m}" step="any" aria-label="גודל"></td><td><input type="number" id="la${i}" data-i="${i}" data-k="a" value="${f.a}" step="any" aria-label="זווית"></td><td class="cx m" id="lx${i}"></td><td class="cy m" id="ly${i}"></td><td>${F.length>1?`<button data-del="${i}" aria-label="מחיקה">✕</button>`:''}</td></tr>`).join('')+`<tr class="sum"><td colspan="3">שקול סופי</td><td class="cx m" id="lRx"></td><td class="cy m" id="lRy"></td><td></td></tr>`;calc()};
+ const calc=()=>{const d=comps(F.map((f,i)=>({n:'F'+(i+1),m:+f.m||0,a:+f.a||0})));d.c.forEach((f,i)=>{$('#lx'+i).textContent=r2(f.x);$('#ly'+i).textContent=r2(f.y)});$('#lRx').textContent='Rx = '+r2(d.Rx);$('#lRy').textContent='Ry = '+r2(d.Ry);
+  $('#labOut').innerHTML=`<div class="res" style="margin:0"><span class="big m">R = ${r2(d.R)} N</span><span class="m" style="font-size:20px">θ = ${r2(d.th,1)}°</span></div><div class="m" style="white-space:normal">R = √(${r2(d.Rx)}² + ${r2(d.Ry)}²) &nbsp; θ = tan⁻¹(|${r2(d.Ry)}| / |${r2(d.Rx)}|)</div>`;draw()};
+ const draw=watch(el,(W,H)=>{const d=comps(F.map(f=>({n:'',m:+f.m||0,a:+f.a||0})));const T=fit([[0,0],[d.Rx,d.Ry],...d.c.map(f=>[f.x,f.y])],W,H,50);let o=axes(T,W,H);
+  d.c.forEach((f,i)=>{o+=arrow(T.ox,T.oy,T.X(f.x),T.Y(f.y),C.n,4)+txt(T.X(f.x)+(f.x>=0?8:-8),T.Y(f.y)-8,'F'+(i+1),C.n,f.x>=0?'start':'end')});
+  o+=ln(T.X(d.Rx),T.oy,T.X(d.Rx),T.Y(d.Ry),C.m,1.2,'5 5')+ln(T.ox,T.Y(d.Ry),T.X(d.Rx),T.Y(d.Ry),C.m,1.2,'5 5');
+  o+=arrow(T.ox,T.oy,T.X(d.Rx),T.oy,C.x,4)+arrow(T.ox,T.oy,T.ox,T.Y(d.Ry),C.y,4)+arrow(T.ox,T.oy,T.X(d.Rx),T.Y(d.Ry),C.r,7)+txt(T.X(d.Rx)+(d.Rx>=0?10:-10),T.Y(d.Ry)+18,'R',C.r,d.Rx>=0?'start':'end',16);s.innerHTML=o});
+ $('#labT').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;F[i][e.target.dataset.k]=e.target.value;calc()});
+ $('#labT').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;F.splice(+b.dataset.del,1);build()});
+ $('#labAdd').onclick=()=>{F.push({m:5,a:90});build()};build();
+}
+
+/* ---------- EXAMPLES ---------- */
+{const mini=fs=>{const d=comps(fs),W=320,H=220,T=fit([[0,0],[d.Rx,d.Ry],...d.c.map(f=>[f.x,f.y])],W,H,34);let o=axes(T,W,H);d.c.forEach(f=>{o+=arrow(T.ox,T.oy,T.X(f.x),T.Y(f.y),C.n,3.5)+txt(T.X(f.x)+(f.x>=0?6:-6),T.Y(f.y)-6,f.n,C.n,f.x>=0?'start':'end',13)});o+=arrow(T.ox,T.oy,T.X(d.Rx),T.Y(d.Ry),C.r,5)+txt(T.X(d.Rx)+(d.Rx>=0?6:-6),T.Y(d.Ry)+16,'R',C.r,d.Rx>=0?'start':'end',13);return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="שרטוט">${o}</svg>`};
+ $('#exList').innerHTML=EX.map(e=>{const d=comps(e.f);return `<div class="card"><h3>${e.t}</h3>${mini(e.f)}<div class="scroll"><table><tr><th>כוח</th><th class="cx">X</th><th class="cy">Y</th></tr>${d.c.map(f=>`<tr><td><span class="m sm">${f.n} = ${f.m}N</span><br><span class="m sm">(${f.a}°)</span></td><td class="cx"><span class="m sm">${f.m}·cos ${f.a}°</span><br><b>${r2(f.x)}</b></td><td class="cy"><span class="m sm">${f.m}·sin ${f.a}°</span><br><b>${r2(f.y)}</b></td></tr>`).join('')}<tr class="sum"><td>שקול</td><td class="cx m">${r2(d.Rx)}</td><td class="cy m">${r2(d.Ry)}</td></tr></table></div><p style="margin:10px 0 0"><span class="m rr">R = √(${r2(d.Rx)}² + ${r2(d.Ry)}²) = ${r2(d.R)}N</span>, <span class="m">α = ${r2(d.th,1)}°</span></p><div class="note">מקור: ${e.src}. תשובה במקור: <span class="m">${e.ans}</span>${e.note?'<br>'+e.note:''}</div></div>`}).join('');
+}
+
+/* ---------- PRACTICE ---------- */
+{const cp=(F,a)=>`<span class="m x">F<sub>x</sub> = ${F}·cos ${a}° = ${r2(F*Math.cos(rad(a)))}N</span><br><span class="m y">F<sub>y</sub> = ${F}·sin ${a}° = ${r2(F*Math.sin(rad(a)))}N</span>`;
+ const py=(x,y)=>`<span class="m rr">R = √(${x}² + ${y}²) = ${r2(Math.hypot(x,y))}N</span><br><span class="m">tan α = ${y}/${x} ⇒ α = ${r2(deg(Math.atan(y/x)),1)}°</span>`;
+ const M='<b>חישוב בשיטת המצגת:</b><br>',S='<b>פתרון מהמצגת:</b><br>';
+ const L=[
+ ['תירגול 1','חשבו את רכיב X ורכיב Y של הכוח בעל 5 ניוטון, הנטוי ב־60 מעלות מעל ציר ה־X.',M+cp(5,60)],
+ ['תירגול 2','חשבו את רכיב X ורכיב Y של הכוח בעל 6 ניוטון, הנטוי ב־40 מעלות מעל ציר ה־X.',M+cp(6,40)],
+ ['תירגול 3','חשבו את הכוח השקול הנוצר משני כוחות: האחד בן 2 ניוטון הנמצא על ציר X, והשני בן 4 ניוטון הנמצא על ציר Y.',M+py(2,4)],
+ ['תירגול 4','חשבו את הכוח השקול הנוצר משני כוחות: האחד בן 3 ניוטון הנמצא על ציר X, והשני בן 5 ניוטון הנמצא על ציר Y.',M+py(3,5)],
+ ['שאלה 1','מצאו את השקול של שני כוחות, האחד בן 6 ניוטון והשני בן 10 ניוטון, הנמצאים בזווית של 40 מעלות זה מזה.',S+'ל־A רכיב רק בציר X. <span class="m">B<sub>x</sub> = 6·cos 40°, B<sub>y</sub> = 6·sin 40°</span><br><span class="m x">F<sub>x</sub> = 10 + 6·cos 40° = 14.6N</span> &nbsp; <span class="m y">F<sub>y</sub> = 0 + 6·sin 40° = 3.86N</span><br><span class="m rr">R = √(14.6² + 3.86²) ≈ 15.1N</span>, <span class="m">α = tan⁻¹(3.86/14.6) ≈ 14.8°</span><div class="note">במצגת כוחות 1 רשום 15.5N ו־14.2° (בחישוב עוגל 14.59 ל־15). החישוב המדויק כאן תואם את התוצאה 15.09N שבמצגת התוספת.</div>'],
+ ['שאלה 2 (אתגר)','שלושה כוחות בני 6N פועלים על גוף; הכוחות יוצרים זווית של 60° זה עם זה. מהו השקול ומה כיוונו? (מצאו את כיוון השקול ללא חישוב: שרטטו את שלושת הכוחות כאשר האמצעי מקביל לציר Y)',S+'ל־f2 אין רכיב בציר X. הרכיבים של f1 ו־f3 בציר X מבטלים זה את זה; הרכיבים שלהם בציר Y זהים: <span class="m">f1<sub>y</sub> = f3<sub>y</sub> = 6·sin 30° = 3N</span><br><span class="m rr">R = F<sub>y</sub> = (6 + 3 + 3)N = 12N</span> בכיוון ציר f2.'],
+ ['שאלה 3 (חשיבה)','שני כוחות פועלים על גוף – האחד בגודל 6 ניוטון והשני בגודל 9 ניוטון. האם ייתכן שהכוח השקול יהיה 2N, 12N או 16N? נמקו.',S+'הכוח הגדול ביותר: אם הכוחות פועלים באותו כיוון מתקבל <span class="m">15N</span>. הכוח הקטן ביותר: אם הכוחות פועלים בכיוונים מנוגדים מתקבל <span class="m">3N</span>. לכן רק <b>12 ניוטון</b> אפשרי.<div style="margin-top:12px"><b>הדמיה:</b> שנו את הזווית בין הכוחות.</div><div class="ctl"><label><span>זווית בין הכוחות</span><input type="range" id="rgA" min="0" max="180" value="90"><output id="rgO"></output></label></div><div class="meter" id="rgM" dir="ltr"></div>'],
+ ['שאלה 4','פרקו את הכוח בן 12 ניוטון, הנטוי בזווית 30° מעל האופק, לרכיביו.',S+'<span class="m x">F<sub>x</sub> = 12·cos 30° = 10.40N</span><br><span class="m y">F<sub>y</sub> = 12·sin 30° = 6N</span>'],
+ ['שאלה 5','פרקו כוח של 10 ניוטון לשני רכיבים, שאחד מהם יוצר עם הכוח זווית בת 60° וגודלו 5 ניוטון.',S+'נניח כי הזווית היא עם ציר X: <span class="m x">F<sub>x</sub> = 10·cos 60° = 5N</span><br>ואז הרכיב השני הוא: <span class="m y">F<sub>y</sub> = 10·sin 60° = 8.66N</span>'],
+ ['שאלה 6','מתאמנת מושכת מריצה בכוח של 15 ניוטון בזווית של 40° מעל האופק. פרקו כוח זה לרכיביו על הציר האופקי ועל הציר האנכי.',M+cp(15,40)]];
+ const TAG=['decomp','decomp','decomp','decomp','space','space','line','decomp','decomp','decomp'];
+ document.querySelectorAll('.pr').forEach(box=>{const items=L.filter((q,i)=>TAG[i]===box.dataset.set);if(!items.length)return;box.innerHTML=`<h3>תרגול בנושא</h3><p style="font-size:15px;color:var(--mute)">לחצו על שאלה כדי לראות פתרון. "פתרון מהמצגת" – כפי שמופיע במצגת; "חישוב בשיטת המצגת" – שאלה שבמצגת אין לה פתרון, וחושבה בנוסחאות שלמדנו.</p>`+items.map(q=>`<details><summary><span class="qno">${q[0]}</span> ${q[1]}</summary><div>${q[2]}</div></details>`).join('')});
+ const rg=()=>{const a=+$('#rgA').value,R=Math.sqrt(81+36+108*Math.cos(rad(a))),pc=v=>(v/18*100);$('#rgO').textContent=a+'°';
+  $('#rgM').innerHTML=`<div class="ok" style="left:${pc(3)}%;width:${pc(12)}%"></div>${[2,12,16].map(v=>`<span class="tk" style="left:${pc(v)}%">${v}N</span>`).join('')}<span class="tk" style="left:${pc(3)}%;margin-top:16px">3</span><span class="tk" style="left:${pc(15)}%;margin-top:16px">15</span><div class="pt" style="left:${pc(R)}%"></div><span class="tg" style="left:${pc(R)}%;color:var(--r)">R=${r2(R)}N</span>`};
+ $('#rgA').oninput=rg;rg();
+}
+
+/* ================= UNIT: DIMENSIONS ================= */
+{
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sig=(v,p=6)=>{let s=(+v.toPrecision(p)).toString();return s};
+const fmt=x=>{if(x===0)return'0';const a=Math.abs(x);if(a>=1e-4&&a<1e7)return (+x.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:10});const n=Math.floor(Math.log10(a));return sig(x/10**n,4)+'×10'+sup(n)};
+
+/* exercises */
+const EXD={
+convert:[
+ ['S','תירגול 1','רשמו את הערכים הבאים בשעות: 307 דקות, 0.5 שניות, 3.7 ימים.','M','<span class="m">307min × (1hour/60min) = 5.12hour</span><br><span class="m">0.5sec × (1min/60sec) × (1hour/60min) = 1.39×10⁻⁴ hour</span><br><span class="m">3.7day × (24hour/1day) = 88.8hour</span>'],
+ ['S','תירגול 2','רשמו את הערכים הבאים בשניות: 1234 דקות, 9.21 שעות, 7.7 ימים.','M','<span class="m">1234min × (60sec/1min) = 74,040sec</span><br><span class="m">9.21hour × (60min/1hour) × (60sec/1min) = 33,156sec</span><br><span class="m">7.7day × 24 × 60 × 60 = 665,280sec</span>'],
+ ['S','תירגול 3','רשמו את הערכים הבאים בק"ג: 2 מ"ג, 5.4 גרם, 3.7 טון.','M','<span class="m">2mg = 0.002g = 2×10⁻⁶ kg</span><br><span class="m">5.4g = 0.0054kg</span><br><span class="m">3.7ton = 3700kg</span>'],
+ ['S','תירגול 4','רשמו את הערכים הבאים במ"ג: 1234 גרם, 9.21 ק"ג, 7.7 טון.','M','<span class="m">1234g = 1,234,000mg = 1.234×10⁶ mg</span><br><span class="m">9.21kg = 9,210,000mg = 9.21×10⁶ mg</span><br><span class="m">7.7ton = 7.7×10⁹ mg</span>'],
+ ['S','תרגילים 1','מה פירושם המילולי של הנתונים: t=12min, m=250g, L=3.5km, L=125mm, m=0.45kg?','M','<span class="m">t=12min</span> – זמן של 12 דקות<br><span class="m">m=250g</span> – מסה של 250 גרם<br><span class="m">L=3.5km</span> – אורך של 3.5 קילומטר<br><span class="m">L=125mm</span> – אורך של 125 מילימטר<br><span class="m">m=0.45kg</span> – מסה של 0.45 קילוגרם'],
+ ['S','תרגילים 2','גובה עץ הוא 8.2 מטר. א. רשמו בשפה פיזיקלית. ב. מהו גובה העץ בס"מ?','S','<span class="m">h = 8.2m</span><br>גובה העץ בס"מ: <b>820 ס"מ</b>'],
+ ['S','תרגילים 3','מסת הספל היא 0.085kg. א. רשמו בשפה פיזיקלית. ב. מהי מסת הספל בגרמים?','S','<span class="m">m = 0.085kg</span><br>מסת הספל בגרמים: <b>85g</b><div class="note">בפתרון במצגת נכתב m=0.085g – טעות הקלדה; הנתון בשאלה הוא בק"ג.</div>'],
+ ['S','תרגילים 4','כבל באורך 2.4km. א. רשמו בשפה פיזיקלית. ב. מהו אורך הכבל במטרים ובסנטימטרים?','S','<span class="m">L = 2.4km</span><br>במטרים: <b>2400m</b>, בס"מ: <b>240,000 ס"מ</b>'],
+ ['S','תרגילים 5','טמפרטורת גוף האדם היא 36.8°C. א. רשמו בשפה פיזיקלית. ב. הביעו בקלווין: T(k) = T(c) + 273','S','<span class="m">T = 36.8°C</span><br>בפתרון במצגת: <b>309.95 K</b><div class="note">לפי הנוסחה שבשאלה (273+): <span class="m">36.8 + 273 = 309.8K</span>. התשובה 309.95 מתקבלת עם 273.15.</div>']],
+mass:[
+ ['S','שאלות 1','מסתו של גוף 3,333 גרם. מהו משקלו על פני מאדים? (יש קודם למצוא את ערך תאוצת הכובד על פני הפלנטה)','S','<span class="m">W = m×g = 3.333kg × 3.7 = 12.33N</span>'],
+ ['S','שאלות 2','מסתו של גוף 1.1 טון. מהו משקלו על פני הירח?','S','<span class="m">W = 1100kg × 1.62 = 1,782N</span><div class="note">בשקף הספרה "2" של מספר השאלה צמודה לתשובה ונראית כמו 21,782.</div>'],
+ ['S','שאלות 3','מסתו של גוף 3,123 גרם בירח. א. פי כמה גדולה מסתו בכדה"א? ב. פי כמה גדול משקל הגוף במאדים מהירח? ג. בכמה גדול משקל הגוף במאדים מהירח?','S','א. <b>פי 1 (אין שינוי)</b> – המסה אינה תלויה במיקום.<br>ב. <span class="m">3.7 / 1.62 ≈ 2.28</span> – <b>2.28 פעמים</b><br>ג. <span class="m">3.123 × (3.7 − 1.62) ≈ 6.5N</span>'],
+ ['S','שאלות 4','משקלו של גוף 233 ניוטון על פני הירח. מהו משקלו על פני כדה"א?','S','<span class="m">m = 233 / 1.62 ≈ 143.8kg</span><br><span class="m">W = 143.8 × 9.8 ≈ 1,409N</span>'],
+ ['S','שאלה 5','מהו המשקל של גוף שמסתו 500 גרם על פני כדור הארץ? נמקו. (רמז: השתמשו בכבידה 10m/s²)','S','<span class="m">500g = 0.5kg</span><br><span class="m">W = 0.5 × 9.8 = 4.9N</span><br>נימוק: משקל תלוי בכבידה ונמדד בניוטון.<div class="note">בפתרון חושב עם 9.8. לפי הרמז (10m/s²): <span class="m">0.5 × 10 = 5N</span>.</div>'],
+ ['S','שאלה 6','מי צדק? יוני: "אם אשקול 60 ק"ג על כדור הארץ, אשקול רק 10 ק"ג בערך על הירח". תמר: "אם אני שוקלת 600 ניוטון על כדור הארץ, על הירח אשקול הרבה פחות ניוטון".','S','<b>תמר צדקה, יוני טעה.</b><br>המסה (בק"ג) לא משתנה, גם לא על הירח. המשקל (בניוטון) קטן על הירח, כי הכבידה שם נמוכה פי 6.<br>נימוק: ק"ג היא מסה – לא משתנה בין כוכבי לכת. ניוטון הוא משקל – תלוי בכוח המשיכה.<div class="note">בדף התשובות במצגת השמות הוחלפו (נכתב "תמר טועה, יוני צודק"), אבל הנימוק שם הוא הנימוק שלמעלה, והוא מתאים לתמר.</div>'],
+ ['S','שאלה 7','לגדי תיק שמסתו 4 ק"ג. א. מה משקלו על פני הירח (כבידה 1.6m/s²)? ב. האם מסת התיק תשתנה במאדים?','S','א. <span class="m">W = 4 × 1.62 = 6.48N</span><br>ב. <b>לא</b>, מסת התיק לא משתנה, כי מסה קבועה בכל מקום. רק המשקל משתנה לפי הכבידה.<div class="note">בשאלה נתון 1.6, ואז <span class="m">4 × 1.6 = 6.4N</span>. בפתרון חושב עם 1.62.</div>'],
+ ['S','שאלה 8','נכון או לא נכון: א. גוף שמסתו 10 ק"ג ישקול אותו דבר בכל כוכב לכת. ב. גוף ששוקל 90 ניוטון על כדור הארץ ישקול פחות על הירח. ג. מסה נמדדת בניוטון.','S','א. <b>לא נכון</b> – גוף ישקול שונה בכל כוכב, כי משקל תלוי בכבידה.<br>ב. <b>נכון</b> – הירח עם כבידה נמוכה, לכן המשקל קטן יותר.<br>ג. <b>לא נכון</b> – מסה נמדדת בק"ג, לא בניוטון. ניוטון הוא יחידת משקל/כוח.'],
+ ['S','שאלה 9','אם כוח המשיכה על נוגה דומה מאוד לזה של כדור הארץ – האם אדם ששוקל 700 ניוטון בכדה"א ישקול פחות, יותר או כמעט אותו דבר בנוגה?','S','האדם ישקול <b>כמעט אותו דבר</b> בנוגה כמו בכדור הארץ.<br>נימוק: הכבידה על נוגה כמעט זהה לזו של כדור הארץ, ולכן המשקל (בניוטון) דומה.'],
+ ['S','תרגול נוסף 1','במעבדה נמדדה תוצאה של 75 ניוטון. א. איזה גודל פיזיקלי נמדד? ב. באמצעות מאזניים או מד־כוח?','S','א. הגודל שנמדד הוא <b>כוח או משקל</b> (שניהם נמדדים בניוטון).<br>ב. נמדד באמצעות <b>מד־כוח</b> (ולא מאזניים).'],
+ ['S','תרגול נוסף 2','לגוף משקל של 49 ניוטון על פני כדור הארץ. א. רשמו בצורה פיזיקלית. ב. מה מסת הגוף?','S','א. <span class="m">W = 49N</span><br>ב. <span class="m">m = W / g = 49 / 9.8 = 5kg</span>'],
+ ['S','תרגול נוסף 3','על חבילה כתוב שהיא "שוקלת" 8 ק"ג. א. מהי מסת החבילה? ב. מה משקלה על פני כדה"א?','S','א. מסת החבילה היא <b>8 ק"ג</b> (נתון).<br>ב. <span class="m">W = m × g = 8 × 9.8 = 78.4N</span>'],
+ ['S','תרגול נוסף 4','לשני לוויינים בחלל מסה של 250 ק"ג. א. האם המשקל שלהם זהה? ב. הסבירו.','S','א. <b>לא</b>, המשקל שלהם אינו זהה.<br>ב. בחלל כוח הכבידה שונה בכל מקום, ולכן גם אם המסה זהה – המשקל תלוי בכוח המשיכה באותו מקום.'],
+ ['S','תרגול נוסף 5','מסה של רכב מחקר = 300 ק"ג. g ירח = 1.6, g מאדים = 3.7. א. משקלו בכדה"א? ב. בירח? ג. במאדים? ד. האם המסה משתנה?','S','א. <span class="m">W = 300 × 9.8 = 2940N</span><br>ב. <span class="m">W = 300 × 1.6 = 480N</span><br>ג. <span class="m">W = 300 × 3.7 = 1110N</span><br>ד. המסה לא משתנה – תמיד <b>300 ק"ג</b>. רק המשקל משתנה לפי כוח הכבידה.']],
+density:[
+ ['S','שאלה 1','סטודנט מדד מסה של 5 סמ"ק שמן ומצא 4.25 גרם. א. מהי המסה הסגולית? ב. מה מסת 12 סמ"ק מאותו שמן?','S','א. <span class="m">ρ = 4.25 / 5 = 0.85</span> גרם/סמ"ק<br>ב. <span class="m">m = 0.85 × 12 = 10.2</span> גרם'],
+ ['S','שאלה 2','המסה הסגולית של עופרת היא 11.3 גרם/סמ"ק. א. מה מסת 3 סמ"ק? ב. מה מסת 7 סמ"ק?','S','א. <span class="m">3 × 11.3 = 33.9</span> גרם<br>ב. <span class="m">7 × 11.3 = 79.1</span> גרם'],
+ ['S','שאלה 3','צפיפות אוויר יבש בטמפרטורת החדר 1.12×10⁻³ גרם/סמ"ק. לאיזה נפח אוויר יש מסה של 1 ק"ג?','S','<span class="m">V = m / ρ = 1000 / 1.12×10⁻³ ≈ 8.9×10⁵</span> סמ"ק'],
+ ['S','שאלה 4','לנוזל מסוים מסה סגולית 1.4. למה מסה גדולה יותר: ל־100 גרם מהנוזל או ל־110 מ"ל ממנו?','S','<b>ל־110 מ"ל</b>: <span class="m">1.4 × 110 = 154</span> גרם, יותר מ־100 גרם.'],
+ ['S','שאלה 5','הצפיפות של אלומיניום היא 2.7 גרם/סמ"ק. מה נפחו של גוש אלומיניום שמסתו 270 גרם?','S','<span class="m">V = 270 / 2.7 = 100</span> סמ"ק'],
+ ['S','שאלה 6','הצפיפות של שמן היא 0.92 גרם/סמ"ק. מה מסת 500 סמ"ק שמן?','S','<span class="m">m = 0.92 × 500 = 460</span> גרם'],
+ ['S','חשיבה','מה יותר כבד: קילו ברזל או קילו נוצות?','M','לשניהם <b>אותה מסה – 1 ק"ג</b>. ההבדל הוא בצפיפות: לפי <span class="m">ρ = m/V</span>, אותה מסה של חומר פחות צפוף תופסת נפח גדול יותר.']]};
+document.querySelectorAll('.pr2').forEach(box=>{const L=EXD[box.dataset.set]||[];box.innerHTML=`<h3 style="margin-top:30px">תרגול בנושא</h3><p style="font-size:15px;color:var(--mute)">לחצו על שאלה כדי לראות פתרון. "פתרון מהמצגת" – כפי שמופיע במצגת; "חישוב בשיטת המצגת" – שאלה שאין לה פתרון במצגת.</p>`+L.map(q=>`<details><summary><span class="qno">${q[1]}</span> ${q[2]}</summary><div><b>${q[3]==='S'?'פתרון מהמצגת:':'חישוב בשיטת המצגת:'}</b><br>${q[4]}</div></details>`).join('')});
+
+/* story */
+$('#storyBtn').onclick=()=>{const s=$('#story');s.hidden=!s.hidden;$('#storyBtn').textContent=s.hidden?'הצג תשובה':'הסתר תשובה'};
+
+/* prefixes */
+const PF=[['ג\'יגה',9,'G'],['מגה',6,'M'],['קילו',3,'k'],['',0,''],['סנטי',-2,'c'],['מילי',-3,'m'],['מיקרו',-6,'µ'],['נאנו',-9,'n'],['פיקו',-12,'p']];
+$('#pfxT').innerHTML='<tr><th>קידומת</th><th>חזקה של 10</th><th>סימון</th></tr>'+PF.filter(p=>p[0]).map(p=>`<tr${[3,-2,-3].includes(p[1])?' class="hl"':''}><td>${p[0]}</td><td class="m">10${sup(p[1])}</td><td class="m">${p[2]}</td></tr>`).join('');
+$('#pp').innerHTML=PF.map((p,i)=>`<option value="${i}" ${p[1]===3?'selected':''}>${p[2]||'—'} ${p[0]||'(ללא קידומת)'}</option>`).join('');
+const pcalc=()=>{const v=+$('#pv').value||0,i=+$('#pp').value,u=$('#pu').value,base=v*10**PF[i][1];
+ $('#pOut').innerHTML=PF.map((p,k)=>`<div class="lr${k==i?' on':''}"><span class="m">${fmt(base/10**p[1])} ${p[2]}${u}</span><span>${p[0]?p[0]+(u==='g'?'גרם':'מטר'):(u==='g'?'גרם':'מטר')}</span><span class="m pw">×10${sup(p[1])}</span></div>`).join('')};
+['pv','pp','pu'].forEach(id=>$('#'+id).addEventListener('input',pcalc));pcalc();
+
+/* conversion chain */
+{const Q={t:[['sec',1],['min',60],['hour',60],['day',24]],m:[['mg',1],['g',1000],['kg',1000],['ton',1000]]};let q='t',step=99,timer=null;
+ const fill=(f,t)=>{const o=Q[q].map((u,i)=>`<option value="${i}">${u[0]}</option>`).join('');$('#cf').innerHTML=o;$('#ct').innerHTML=o;$('#cf').value=f;$('#ct').value=t};
+ const frs=()=>{const U=Q[q],i=+$('#cf').value,j=+$('#ct').value,F=[];if(j>i)for(let k=i;k<j;k++)F.push({n:[1,U[k+1][0]],d:[U[k+1][1],U[k][0]]});else for(let k=i;k>j;k--)F.push({n:[U[k][1],U[k-1][0]],d:[1,U[k][0]]});return F};
+ const draw=()=>{const v=+$('#cv').value||0,U=Q[q],i=+$('#cf').value,j=+$('#ct').value,F=frs();let r=v;F.forEach(f=>r=r*f.n[0]/f.d[0]);const shown=Math.min(step,F.length+1);
+  let h=`<span class="cv">${v} <u class="${shown>=1&&F.length?'x':''}">${U[i][0]}</u></span>`;
+  F.forEach((f,k)=>{if(k<shown)h+=`<span class="op">×</span><span class="frac"><span>${f.n[0]} <u class="${k+1<shown?'x':''}">${f.n[1]}</u></span><span><u class="${k<shown?'x':''}">${f.d[0]} ${f.d[1]}</u></span></span>`});
+  if(shown>F.length)h+=`<span class="op">=</span><span class="cres">${fmt(r)} ${U[j][0]}</span>`;
+  $('#chain').innerHTML=h;
+  $('#cCap').textContent=shown===0?'מתחילים מהערך הנתון.':!F.length?'אותה יחידה – אין צורך בהמרה.':shown>F.length?`התוצאה: ${fmt(r)} ${U[j][0]}. כל השברים שווים ל־1, ולכן הגודל לא השתנה – רק היחידה.`:`שלב ${shown}: כופלים בשבר ששווה ל־1 (${F[shown-1].n[0]} ${F[shown-1].n[1]} = ${F[shown-1].d[0]} ${F[shown-1].d[1]}). היחידה ${F[shown-1].d[1]} מצטמצמת.`};
+ const play=()=>{clearInterval(timer);step=0;draw();timer=setInterval(()=>{step++;draw();if(step>frs().length){clearInterval(timer)}},reduce?50:1300)};
+ $('#cPlay').onclick=play;['cv','cf','ct'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearInterval(timer);step=99;draw()}));
+ document.querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{q=b.dataset.cq;fill(q==='t'?2:0,q==='t'?0:2);$('#cv').value=q==='t'?1.5:2;step=99;draw()});
+ fill(2,0);draw();
+}
+
+/* powers of ten + sci */
+$('#powL').innerHTML=[-3,-2,-1,0,1,2,3,4].map(n=>`<div><span class="m">10${sup(n)}</span><b>=</b><span class="m">${n<0?(10**n).toFixed(-n):10**n}</span></div>`).join('');
+const sci=()=>{const x=+$('#sn').value;if(!x){$('#sOut').textContent='';$('#sDig').innerHTML='';$('#sCap').textContent='הזינו מספר שאינו 0';return}
+ const n=Math.floor(Math.log10(Math.abs(x))+1e-12),a=+(x/10**n).toPrecision(8);$('#sOut').textContent=`${x} = ${a}×10${sup(n)}`;
+ const s=Math.abs(x).toFixed(Math.max(0,-n+6)).replace(/\.?0+$/,'')||'0';const digs=s.replace('.','');const lead=digs.search(/[1-9]/);
+ const intLen=s.includes('.')?s.indexOf('.'):s.length;
+ let h='';for(let k=0;k<digs.length;k++){if(k===intLen&&n<0)h+='<i class="od">.</i>';h+=`<span class="${k===lead?'ld':''}">${digs[k]}</span>`;if(k===lead)h+='<i class="nd">.</i>';if(k===intLen-1&&n>0&&k!==lead&&s.includes('.'))h+='<i class="od">.</i>'}
+ $('#sDig').innerHTML=h;$('#sCap').textContent=n===0?'המספר כבר בין 1 ל־10: החזקה היא 0.':`הנקודה (באדום) זזה ${Math.abs(n)} מקומות ${n>0?'שמאלה – החזקה חיובית':'ימינה – החזקה שלילית'}. נשארת ספרה אחת (שאינה 0) לפני הנקודה.`};
+$('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{$('#sn').value=b.dataset.sn;sci()});sci();
+
+/* mass & weight */
+{const PL=[['כדור הארץ',9.8],['ירח',1.62],['מאדים',3.7]];let pi=0,m=8;const el=$('#mwFig'),s=$('#mwSvg');
+ $('#mwP').innerHTML=PL.map((p,i)=>`<button data-p="${i}">${p[0]} (g = ${p[1]})</button>`).join('');
+ const rd=watch(el,(W,H)=>{const g=PL[pi][1],w=m*g;let o='';
+  const bx=W*.3,by=H*.42,bw=Math.min(W*.16,120);
+  o+=`<polygon points="${bx-24},${H-26} ${bx+24},${H-26} ${bx},${by}" style="fill:var(--line)"/>`+ln(bx-bw,by,bx+bw,by,C.i,5);
+  for(const sx of[-1,1]){const px=bx+sx*bw;o+=ln(px,by,px-30,by+60,C.m,1.4)+ln(px,by,px+30,by+60,C.m,1.4)+`<path d="M${px-40},${by+60} Q${px},${by+84} ${px+40},${by+60}Z" style="fill:var(--navy)"/>`}
+  o+=`<rect x="${bx-bw-20}" y="${by+24}" width="40" height="34" rx="4" style="fill:var(--y)"/>`+txt(bx-bw,by+16,r2(m,1)+' kg',C.i)+txt(bx+bw,by+16,r2(m,1)+' kg',C.i);
+  o+=txt(bx,H-8,'מאזני כפות: המסה',C.n,'middle',13);
+  const sx=W*.72,top=30,Lmax=H-150,L=40+Lmax*(g/9.8);o+=ln(sx-50,top,sx+50,top,C.i,5);
+  let zz=`M${sx},${top} `;const nz=14;for(let k=1;k<=nz;k++)zz+=`L${sx+(k%2?14:-14)},${top+L*k/nz} `;zz+=`L${sx},${top+L}`;
+  o+=`<path d="${zz}" fill="none" style="stroke:var(--mute);transition:d .4s" stroke-width="2.5"/>`;
+  o+=`<rect x="${sx-30}" y="${top+L}" width="60" height="44" rx="5" style="fill:var(--y)"/>`+arrow(sx+48,top+L+10,sx+48,top+L+70,C.r,4)+txt(sx+58,top+L+58,'W',C.r,'start',15);
+  o+=txt(sx,H-8,'מד־כוח: המשקל',C.n,'middle',13);s.innerHTML=o;
+  $('#mwW').textContent=`W = ${r2(w,1)} N`;$('#mwT').innerHTML=`<span class="m">${r2(m,1)}kg × ${g} = ${r2(w,1)}N</span> · מסה: ${r2(m,1)} ק"ג (לא משתנה)`});
+ $('#mwM').oninput=e=>{m=+e.target.value;$('#mwMo').textContent=m+' kg';rd()};$('#mwMo').textContent=m+' kg';
+ $('#mwP').onclick=e=>{const b=e.target.closest('button');if(!b)return;pi=+b.dataset.p;[...$('#mwP').children].forEach((c,k)=>c.classList.toggle('on',k===pi));rd()};$('#mwP').children[0].classList.add('on');
+}
+{const PB=[['כדור הארץ',9.8],['מאדים',3.7],['ירח',1.62]];$('#plBars').innerHTML='<h3>g בגרמי שמיים שונים</h3>'+PB.map(([n,v])=>`<div class="pb"><span>${n}</span><i><b style="width:${v/9.8*100}%"></b></i><span class="m">${v} m/s²</span></div>`).join('')+'<div class="note">הערכים מתוך השאלות והתשובות במצגת.</div>';}
+{const G='אמסטרדם 9.813,גלזגו 9.816,פריז 9.809,אתונה 9.807,הוואנה 9.788,ריו דה ז\'ניירו 9.788,אוקלנד 9.799,הלסינקי 9.819,רומא 9.803,בנגקוק 9.783,כווית 9.793,סן פרנסיסקו 9.800,בריסל 9.811,ליסבון 9.801,סינגפור 9.781,בואנוס איירס 9.797,לונדון 9.812,סטוקהולם 9.818,כלכותה 9.788,לוס אנג\'לס 9.796,סידני 9.797,קייפ טאון 9.796,מדריד 9.800,טאיפיי 9.790,שיקגו 9.803,מנילה 9.784,טוקיו 9.798,קופנהגן 9.815,מקסיקו סיטי 9.779,ונקובר 9.809,ניקוסיה 9.797,ניו יורק 9.802,וושינגטון 9.801,ג\'קרטה 9.781,אוסלו 9.819,ולינגטון 9.803,פרנקפורט 9.810,אוטווה 9.806,ציריך 9.807'.split(',').map(x=>{const i=x.lastIndexOf(' ');return[x.slice(0,i),+x.slice(i+1)]}).sort((a,b)=>b[1]-a[1]);
+ $('#gList').innerHTML=G.map(([n,v])=>`<div class="gr"><span>${n}</span><i><b style="width:${((v-9.775)/(9.82-9.775)*100).toFixed(1)}%"></b></i><span class="m">${v.toFixed(3)}</span></div>`).join('')}
+
+/* states of matter */
+{const cv=$('#stC'),el=$('#stFig');let P=null,W=0,H=0;const N=36;
+ const init=()=>{W=el.clientWidth;H=el.clientHeight;const dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
+  const pw=W/3;P=[0,1,2].map(k=>Array.from({length:N},(_,i)=>{const x0=k*pw+pw/2-50+(i%6)*20,y0=H-40-Math.floor(i/6)*20;return{k,hx:x0,hy:y0,x:k===2?k*pw+20+Math.random()*(pw-40):x0,y:k===2?30+Math.random()*(H-80):(k===1?H-40-Math.floor(i/9)*16:y0),vx:(Math.random()-.5)*(k===2?3:k===1?1:0),vy:(Math.random()-.5)*(k===2?3:k===1?1:0)}}))};
+ const ro=new ResizeObserver(()=>{init();frame(true)});ro.observe(el);
+ const frame=(once)=>{if(!P)return;const c=cv.getContext('2d'),cs=getComputedStyle(document.body),ink=cs.getPropertyValue('--navy'),mu=cs.getPropertyValue('--line'),tx=cs.color;c.clearRect(0,0,W,H);const pw=W/3;
+  ['מוצק','נוזל','גז'].forEach((t,k)=>{c.strokeStyle=mu;c.lineWidth=2;c.strokeRect(k*pw+10,14,pw-20,H-40);c.fillStyle=tx;c.font='500 15px "IBM Plex Sans Hebrew", Arial';c.textAlign='center';c.fillText(t,k*pw+pw/2,H-8)});
+  c.fillStyle=ink;for(const arr of P)for(const p of arr){if(!once&&!reduce){if(p.k===0){p.x=p.hx+(Math.random()-.5)*3;p.y=p.hy+(Math.random()-.5)*3}else{p.x+=p.vx;p.y+=p.vy;const x0=p.k*pw+16,x1=(p.k+1)*pw-16,y0=p.k===1?H*.45:20,y1=H-32;if(p.x<x0||p.x>x1)p.vx*=-1;if(p.y<y0||p.y>y1)p.vy*=-1;p.x=Math.max(x0,Math.min(x1,p.x));p.y=Math.max(y0,Math.min(y1,p.y))}}c.beginPath();c.arc(p.x,p.y,6,0,7);c.fill()}};
+ const loop=()=>{if(cv.offsetParent)frame(false);requestAnimationFrame(loop)};if(!reduce)requestAnimationFrame(loop);
+}
+
+/* density lab */
+{const SB=[['עופרת',11.3],['אלומיניום',2.7],['נוזל (שאלה 4)',1.4],['שמן (שאלה 6)',0.92],['שמן (שאלה 1)',0.85],['אוויר יבש',1.12e-3]];let si=0,V=5;const el=$('#dFig'),s=$('#dSvg');
+ $('#dSub').innerHTML=SB.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');
+ const rd=watch(el,(W,H)=>{const rho=SB[si][1],mx=Math.min(H-70,W*.5),side=70+(mx-70)*Math.cbrt(V/500),x=W/2-side/2,y=H/2-side/2+10,d=side*.3;let o='';
+  o+=`<polygon points="${x},${y} ${x+d},${y-d} ${x+side+d},${y-d} ${x+side},${y}" style="fill:light-dark(#c7d6ee,#2b3f66)"/><polygon points="${x+side},${y} ${x+side+d},${y-d} ${x+side+d},${y+side-d} ${x+side},${y+side}" style="fill:light-dark(#a9bede,#22345a)"/><rect x="${x}" y="${y}" width="${side}" height="${side}" style="fill:light-dark(#e1eaf8,#1a2a4a);stroke:var(--navy)" stroke-width="1.5"/>`;
+  const n=Math.max(1,Math.round(Math.min(1,rho/11.3)**.6*(side/mx)**2*220));let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;for(let k=0;k<n;k++)o+=`<circle cx="${x+5+rnd()*(side-10)}" cy="${y+5+rnd()*(side-10)}" r="2.4" style="fill:var(--navy)"/>`;
+  o+=txt(x+side/2,y+side+22,`V = ${V} סמ"ק`,C.i);s.innerHTML=o;
+  const mm=rho*V;$('#dM').textContent=`m = ${fmt(+mm.toPrecision(4))} g`;$('#dEq').textContent=`m = ρ × V = ${fmt(rho)} × ${V} = ${fmt(+mm.toPrecision(4))} גרם`;$('#dVo').textContent=V+' סמ"ק'});
+ $('#dSub').onclick=e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;[...$('#dSub').children].forEach((c,k)=>c.classList.toggle('on',k===si));rd()};$('#dSub').children[0].classList.add('on');
+ $('#dV').oninput=e=>{V=+e.target.value;rd()};
+}
+}
+
+/* ---------- SKIN: waves, banners, colour-coding ---------- */
+{const GC=['#3d6bff','#14a9df','#f2931f','#ec4a68','#7c5cff'];
+ const wave=(seed)=>{let sd=seed*9301+49297;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const W=1200,H=420,ph=rnd()*6,amp=50+rnd()*40,base=H*.62;let o=`<svg class="wave" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg${seed}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#cfd9ea" stop-opacity=".08"/><stop offset=".75" style="stop-color:var(--gc)" stop-opacity=".9"/><stop offset="1" stop-color="#e8eef8" stop-opacity=".9"/></linearGradient><linearGradient id="wf${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8bd" stop-opacity=".45"/><stop offset=".25" stop-color="#2a3446" stop-opacity=".6"/><stop offset="1" stop-color="#0c1016" stop-opacity="0"/></linearGradient><linearGradient id="wm${seed}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs>`;
+  const y=(x,k)=>base+amp*Math.sin(x/210+ph+k*.075)+amp*.45*Math.sin(x/97+ph*1.7+k*.05)-k*5.5+(x/W)*-40;
+  let top='';for(let x=0;x<=W;x+=16)top+=(x?'L':'M')+x+','+y(x,0).toFixed(1);
+  o+=`<path d="${top} L${W},${H} L0,${H}Z" fill="url(#wf${seed})"/>`;
+  for(let k=0;k<26;k++){let d='';for(let x=0;x<=W;x+=16)d+=(x?'L':'M')+x+','+y(x,k).toFixed(1);o+=`<path d="${d}" fill="none" stroke="url(#wg${seed})" stroke-width="${k%6===0?1.6:.8}" opacity="${(.25+.75*(1-k/26)).toFixed(2)}"/>`}
+  o+=`<path d="${top}" fill="none" stroke="url(#wm${seed})" stroke-width="2.2"/>`;
+  for(let k=0;k<40;k++){const x=W*(.05+rnd()*.5),yy=H*(.08+rnd()*.5);o+=`<circle cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(rnd()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.15).toFixed(2)}"/>`}
+  return o+'</svg>'};
+ const units=[...document.querySelectorAll('aside .unit')];const map={};
+ units.forEach((u,i)=>{u.style.setProperty('--gc',GC[i%GC.length]);u.querySelectorAll('a').forEach(a=>map[a.getAttribute('href').slice(1)]={g:u.querySelector('h4').textContent,c:GC[i%GC.length],n:a.textContent})});
+ const pages=[...document.querySelectorAll('.page')].filter(p=>p.id!=='home');
+ pages.forEach((pg,i)=>{const m=map[pg.id]||{g:'',c:GC[0],n:''};pg.style.setProperty('--gc',m.c);const h=pg.querySelector('h1,h2');const title=h?h.textContent:m.n;if(h)h.remove();
+  const b=document.createElement('div');b.className='pban';b.innerHTML=wave(i+11)+`<div class="pb-t"><span class="chip">${m.g}</span><h2>${title}</h2><span class="pb-n">נושא ${i+1} מתוך ${pages.length}</span></div>`;pg.prepend(b)});
+ const hh=document.querySelector('.hhero');if(hh)hh.insertAdjacentHTML('afterbegin',wave(3));
+ const cnt=s=>document.querySelectorAll(s).length;
+ $('#stats').innerHTML=[[pages.length,'נושאים',GC[0]],[cnt('.fig')+cnt('.ladder')+cnt('.chain'),'הדמיות ואנימציות',GC[1]],[cnt('details')+cnt('#quiz .q'),'שאלות תרגול',GC[2]],[3,'מצגות מקור',GC[3]]].map(([n,l,c])=>`<div class="stat" style="--gc:${c}"><i></i><b>${n}</b><span>${l}</span></div>`).join('');
+ const UC=[['#dim-intro','גדלים ויחידות פיזיקליות','מהו גודל פיזיקלי, הגדלים היסודיים, יחידת מידה, סימול ושגיאת מדידה'],['#dim-prefix','יחידות מידה והמרות','קידומות, שיטת מעבר היחידות ורישום אקספוננציאלי'],['#dim-mass','מסה ומשקל','מסה מול משקל, W = m·g ותאוצת הכובד g בכדור הארץ, בירח ובמאדים'],['#dim-volume','נפח וצפיפות','נפח, מצבי צבירה וצפיפות ρ = m/V'],['#force','כוחות ווקטורים','מהו כוח, סימון כוח, שקול כוחות, טריגונומטריה, פירוק וחיבור כוחות']];
+ $('#units').innerHTML=UC.map(([h,t,d],i)=>`<a class="ucard" href="${h}" style="--gc:${GC[i]}"><span class="ubig">${i+1}</span><b>${t}</b><span>${d}</span></a>`).join('');
+}
+
+/* ---------- ROUTER + SIDEBAR ---------- */
+{const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('aside a')];const mob=()=>matchMedia('(max-width:1000px)').matches;
+ const setOpen=o=>{document.body.classList.toggle('closed',!o);$('#menuBtn').setAttribute('aria-expanded',o)};
+ if(mob())setOpen(false);
+ $('#menuBtn').onclick=()=>setOpen(document.body.classList.contains('closed'));$('#scrim').onclick=()=>setOpen(false);
+ const name=id=>links.find(a=>a.getAttribute('href')==='#'+id)?.textContent||'';
+ const show=()=>{let id=location.hash.slice(1);if(!pages.some(p=>p.id===id))id=pages[0].id;const i=pages.findIndex(p=>p.id===id);
+  pages.forEach(p=>p.classList.toggle('act',p.id===id));links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));$('#curT').textContent=name(id);
+  const pg=pages[i].querySelector('.pager');if(pg){const pv=pages[i-1],nx=pages[i+1];pg.innerHTML=(pv?`<a href="#${pv.id}">→ ${name(pv.id)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${name(nx.id)} ←</a>`:'')}
+  if(mob())setOpen(false);window.scrollTo(0,0)};
+ addEventListener('hashchange',show);show();
+}
+}
+</script>
+</body>
+</html>
