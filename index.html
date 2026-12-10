@@ -659,6 +659,16 @@ aside .cat span{font:500 11.5px var(--bf);opacity:.75;padding:1px 7px;border-rad
 aside .unit{margin-inline-start:6px}
 .shr{display:inline-block;margin-inline-start:6px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--panel);color:var(--mute);vertical-align:1px}
 aside a.cur .shr{background:rgba(255,255,255,.18);color:inherit}
+aside .catg{margin-top:10px}
+aside button.cat{width:calc(100% - 12px);border:0;cursor:pointer;text-align:start;min-height:46px;margin:6px 6px 0;justify-content:flex-start;background:var(--panel);color:var(--head);box-shadow:none;transition:background .25s,color .25s}
+aside button.cat:hover{background:var(--tint)}
+aside button.cat[aria-expanded=true]{background:var(--head);color:light-dark(#fff,#0b1220)}
+aside .cat .chev{width:18px;height:18px;margin-inline-start:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+aside .cat[aria-expanded=true] .chev{transform:rotate(180deg)}
+aside .catb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+aside .catb>div{overflow:hidden;min-height:0}
+aside .cat[aria-expanded=true]+.catb{grid-template-rows:1fr}
+@media(prefers-reduced-motion:reduce){aside .catb,aside .cat .chev{transition:none}}
 </style>
 </head>
 <body>
@@ -1833,6 +1843,16 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  applySet();lessons.forEach(refreshLesson);setTimeout(onShow,30);
 }
 
+
+/* ---------- SIDEBAR ACCORDION by presentation ---------- */
+{const side=document.getElementById('side');const cats=[...side.querySelectorAll(':scope>.cat')];
+ cats.forEach((c,i)=>{const g=document.createElement('div');g.className='catg';const body=document.createElement('div');body.className='catb';body.id='catb'+i;
+  const btn=document.createElement('button');btn.type='button';btn.className='cat';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',body.id);btn.innerHTML=c.innerHTML+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  let n=c.nextElementSibling;const mv=[];while(n&&!n.classList.contains('cat')){mv.push(n);n=n.nextElementSibling}
+  c.replaceWith(g);g.append(btn,body);const inner=document.createElement('div');body.append(inner);mv.forEach(x=>inner.append(x));
+  btn.onclick=()=>{const o=btn.getAttribute('aria-expanded')!=='true';side.querySelectorAll('.catg>.cat').forEach(b=>b.setAttribute('aria-expanded','false'));btn.setAttribute('aria-expanded',o)}});
+ const openCur=()=>{const id=location.hash.slice(1)||'home';const a=[...side.querySelectorAll('.catb a')].find(a=>a.getAttribute('href')==='#'+id&&!a.classList.contains('sh'))||side.querySelector(`.catb a[href="#${id}"]`);if(!a)return;const b=a.closest('.catg').querySelector('.cat');side.querySelectorAll('.catg>.cat').forEach(x=>x.setAttribute('aria-expanded',x===b?'true':'false'))};
+ addEventListener('hashchange',openCur);openCur();}
 /* ---------- ROUTER + SIDEBAR ---------- */
 {const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('aside a')];const mob=()=>matchMedia('(max-width:1000px)').matches;
  const setOpen=o=>{document.body.classList.toggle('closed',!o);$('#menuBtn').setAttribute('aria-expanded',o)};
