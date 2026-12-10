@@ -654,6 +654,11 @@ aside a.qlink.cur{color:light-dark(#fff,#0b1220)}
  #toast{bottom:84px}}
 @media(prefers-reduced-motion:reduce){body::before,.pban::before,.hhero::before{animation:none}.mslot.shake{animation:none}}
 
+aside .cat{margin:22px 6px 4px;padding:8px 12px;border-radius:14px;background:var(--head);color:light-dark(#fff,#0b1220);font:600 16px var(--hf);display:flex;align-items:center;gap:8px}
+aside .cat span{font:500 11.5px var(--bf);opacity:.75;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+aside .unit{margin-inline-start:6px}
+.shr{display:inline-block;margin-inline-start:6px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--panel);color:var(--mute);vertical-align:1px}
+aside a.cur .shr{background:rgba(255,255,255,.18);color:inherit}
 </style>
 </head>
 <body>
@@ -661,6 +666,7 @@ aside a.qlink.cur{color:light-dark(#fff,#0b1220)}
 <div class="shell">
 <aside id="side" aria-label="נושאים">
  <a href="#home">דף הבית</a>
+ <div class="cat"><span>מצגת</span>מימדים וגדלים</div>
  <div class="unit"><h4>גדלים ויחידות פיזיקליות</h4>
   <a href="#dim-intro">פיזיקה וגדלים פיזיקליים</a>
   <a href="#dim-units">יחידת מידה וסימול</a>
@@ -678,16 +684,25 @@ aside a.qlink.cur{color:light-dark(#fff,#0b1220)}
   <a href="#dim-volume">נפח ומצבי צבירה</a>
   <a href="#dim-density">צפיפות</a>
  </div>
- <div class="unit"><h4>כוחות ווקטורים</h4>
+ <div class="cat"><span>מצגת</span>כוחות 1</div>
+ <div class="unit"><h4>מדידת כוחות, וקטורים</h4>
   <a href="#force">מהו כוח</a>
   <a href="#mark">סימון כוח</a>
   <a href="#line">שקול על קו אחד</a>
   <a href="#trig">טריגונומטריה</a>
   <a href="#decomp">פירוק כוח לרכיבים</a>
   <a href="#space">חיבור כוחות במרחב</a>
+  <a href="#examples">דוגמאות פתורות</a>
+ </div>
+ <div class="cat"><span>מצגת</span>כוחות 2 (תוספת)</div>
+ <div class="unit"><h4>זיהוי, פירוק וחישוב</h4>
+  <a href="#force" class="sh">מהו כוח <small class="shr">גם בכוחות 1</small></a>
+  <a href="#mark" class="sh">מזהים כוחות וסימון <small class="shr">גם בכוחות 1</small></a>
+  <a href="#line" class="sh">שקול על קו אחד <small class="shr">גם בכוחות 1</small></a>
+  <a href="#decomp" class="sh">פירוק כוח לרכיבים <small class="shr">גם בכוחות 1</small></a>
+  <a href="#space" class="sh">שיטת הטבלה במרחב <small class="shr">גם בכוחות 1</small></a>
   <a href="#film">סרטון: צעד אחר צעד</a>
   <a href="#lab">מחשבון שיטת הטבלה</a>
-  <a href="#examples">דוגמאות פתורות</a>
   <a href="#toolbox">ארגז הכלים</a>
  </div>
 </aside>
@@ -1172,6 +1187,15 @@ aside a.qlink.cur{color:light-dark(#fff,#0b1220)}
  </div>
 <div class="wrap pr" data-set="space"></div><div class="wrap pager"></div></section>
 
+<section class="band alt page" id="examples">
+ <div class="wrap">
+  <h2>דוגמאות פתורות מהמצגות</h2>
+  <div class="ex" id="exList"></div>
+ </div>
+<div class="wrap pager"></div></section>
+
+
+
 <section class="band alt page" id="film">
  <div class="wrap">
   <h2>סרטון: חיבור כוחות צעד אחר צעד</h2>
@@ -1207,15 +1231,6 @@ aside a.qlink.cur{color:light-dark(#fff,#0b1220)}
   </div>
  </div>
 <div class="wrap pager"></div></section>
-
-<section class="band alt page" id="examples">
- <div class="wrap">
-  <h2>דוגמאות פתורות מהמצגות</h2>
-  <div class="ex" id="exList"></div>
- </div>
-<div class="wrap pager"></div></section>
-
-
 
 <section class="band alt page" id="toolbox">
  <div class="wrap">
@@ -1584,7 +1599,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
 }
 
 /* ---------- LEARN (A): chapters, quiz pages, meta pages ---------- */
-{const CH=[{id:1,t:'גדלים ויחידות פיזיקליות',p:['dim-intro','dim-units']},{id:2,t:'יחידות מידה והמרות',p:['dim-prefix','dim-convert','dim-sci']},{id:3,t:'מסה ומשקל',p:['dim-mass','dim-g']},{id:4,t:'נפח וצפיפות',p:['dim-volume','dim-density']},{id:5,t:'כוחות ווקטורים',p:['force','mark','line','trig','decomp','space','film','lab','examples','toolbox']}];
+{const CH=[{id:1,t:'גדלים ויחידות פיזיקליות',p:['dim-intro','dim-units']},{id:2,t:'יחידות מידה והמרות',p:['dim-prefix','dim-convert','dim-sci']},{id:3,t:'מסה ומשקל',p:['dim-mass','dim-g']},{id:4,t:'נפח וצפיפות',p:['dim-volume','dim-density']},{id:5,t:'מדידת כוחות, וקטורים',p:['force','mark','line','trig','decomp','space','examples']},{id:6,t:'זיהוי, פירוק וחישוב',p:['film','lab','toolbox']}];
  window.ATLAS={CH};
  const units=[...document.querySelectorAll('aside .unit')];
  CH.forEach(c=>{const last=document.getElementById(c.p[c.p.length-1]);const sec=document.createElement('section');sec.className='band page quizpg';sec.id='quiz-'+c.id;sec.dataset.ch=c.id;
@@ -1600,7 +1615,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
 }
 
 /* ---------- SKIN: waves, banners, colour-coding ---------- */
-{const GC=['#4054d6','#2d9cdb','#7b4bd6','#c73a6b','#234a9e'];
+{const GC=['#4054d6','#2d9cdb','#7b4bd6','#c73a6b','#234a9e','#0e7490'];
  const wave=(seed)=>{let sd=seed*9301+49297;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const W=1200,H=420,ph=rnd()*6,amp=50+rnd()*40,base=H*.62;let o=`<svg class="wave" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg${seed}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#bfe0ff" stop-opacity=".1"/><stop offset=".75" stop-color="#7fd4ff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></linearGradient><linearGradient id="wf${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".35"/><stop offset=".3" stop-color="#0a3a8f" stop-opacity=".5"/><stop offset="1" stop-color="#041434" stop-opacity="0"/></linearGradient><linearGradient id="wm${seed}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs>`;
   const y=(x,k)=>base+amp*Math.sin(x/210+ph+k*.075)+amp*.45*Math.sin(x/97+ph*1.7+k*.05)-k*5.5+(x/W)*-40;
   let top='';for(let x=0;x<=W;x+=16)top+=(x?'L':'M')+x+','+y(x,0).toFixed(1);
@@ -1610,7 +1625,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   for(let k=0;k<40;k++){const x=W*(.05+rnd()*.5),yy=H*(.08+rnd()*.5);o+=`<circle cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(rnd()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.15).toFixed(2)}"/>`}
   return o+'</svg>'};
  const units=[...document.querySelectorAll('aside .unit:not(.meta-u)')];const map={};
- units.forEach((u,i)=>{u.style.setProperty('--gc',GC[i%GC.length]);u.querySelectorAll('a').forEach(a=>map[a.getAttribute('href').slice(1)]={g:u.querySelector('h4').textContent,c:GC[i%GC.length],n:a.textContent})});
+ units.forEach((u,i)=>{u.style.setProperty('--gc',GC[i%GC.length]);u.querySelectorAll('a').forEach(a=>{const id=a.getAttribute('href').slice(1);let cat=u.previousElementSibling;while(cat&&!cat.classList.contains('cat'))cat=cat.previousElementSibling;const g=cat?cat.lastChild.textContent.trim():u.querySelector('h4').textContent;if(map[id]){if(!map[id].g.includes(g))map[id].g+=' · '+g}else map[id]={g,c:GC[i%GC.length],n:a.textContent}})});
  const pages=[...document.querySelectorAll('.page')].filter(p=>p.id!=='home');const lessonsL=pages.filter(p=>!p.classList.contains('meta')&&!p.classList.contains('quizpg'));
  pages.forEach((pg,i)=>{const m=map[pg.id]||{g:pg.dataset.chip||'',c:'#0d2b5e',n:''};pg.style.setProperty('--gc',m.c);const h=pg.querySelector('h1,h2');const title=h?h.textContent:m.n;if(h)h.remove();
   const li=lessonsL.indexOf(pg);const sub=pg.classList.contains('quizpg')?'מבחן קצר עם משוב מיידי':li>=0?`שיעור ${li+1} מתוך ${lessonsL.length}`:'';
@@ -1618,7 +1633,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  const hh=document.querySelector('.hhero');if(hh)hh.insertAdjacentHTML('afterbegin',wave(3));
  const cnt=s=>document.querySelectorAll(s).length;
  $('#stats').innerHTML=[[lessonsL.length,'שיעורים',GC[0]],[cnt('.fig')+cnt('.ladder')+cnt('.chain'),'הדמיות ואנימציות',GC[1]],[cnt('details')+cnt('#quiz .q'),'שאלות תרגול',GC[2]],[3,'מצגות מקור',GC[3]]].map(([n,l,c])=>`<div class="stat" style="--gc:${c}"><i></i><b>${n}</b><span>${l}</span></div>`).join('');
- const UC=[['#dim-intro','גדלים ויחידות פיזיקליות','מהו גודל פיזיקלי, הגדלים היסודיים, יחידת מידה, סימול ושגיאת מדידה'],['#dim-prefix','יחידות מידה והמרות','קידומות, שיטת מעבר היחידות ורישום אקספוננציאלי'],['#dim-mass','מסה ומשקל','מסה מול משקל, W = m·g ותאוצת הכובד g בכדור הארץ, בירח ובמאדים'],['#dim-volume','נפח וצפיפות','נפח, מצבי צבירה וצפיפות ρ = m/V'],['#force','כוחות ווקטורים','מהו כוח, סימון כוח, שקול כוחות, טריגונומטריה, פירוק וחיבור כוחות']];
+ const UC=[['#dim-intro','גדלים ויחידות פיזיקליות','מהו גודל פיזיקלי, הגדלים היסודיים, יחידת מידה, סימול ושגיאת מדידה'],['#dim-prefix','יחידות מידה והמרות','קידומות, שיטת מעבר היחידות ורישום אקספוננציאלי'],['#dim-mass','מסה ומשקל','מסה מול משקל, W = m·g ותאוצת הכובד g בכדור הארץ, בירח ובמאדים'],['#dim-volume','נפח וצפיפות','נפח, מצבי צבירה וצפיפות ρ = m/V'],['#force','כוחות 1','מהו כוח, סימון כוח, שקול כוחות, טריגונומטריה, פירוק וחיבור כוחות, דוגמאות פתורות'],['#film','כוחות 2 (תוספת)','זיהוי, פירוק וחישוב: סרטון צעד אחר צעד, שיטת הטבלה וארגז הכלים']];
  $('#units').innerHTML=UC.map(([h,t,d],i)=>`<a class="ucard" href="${h}" style="--gc:${GC[i]}"><span class="ubig">${i+1}</span><b>${t}</b><span>${d}</span></a>`).join('');
 }
 
@@ -1629,7 +1644,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   document.querySelectorAll('.page').forEach(pg=>{const els=[...pg.querySelectorAll(SEL)].filter(el=>!el.parentElement.closest('.rv,.glass,.pban,.hhero'));els.forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6)*0.06+'s');el.classList.add('rv');io.observe(el)})});}
  if(!RM){let tk=false;const par=()=>{tk=false;const y=scrollY;const pg=document.querySelector('.page.act');if(!pg)return;const b=pg.querySelector('.pban,.hhero');if(!b)return;const w=b.querySelector('.wave'),t=b.querySelector('.pb-t,.hh-txt'),g=b.querySelector('.glass');if(y>900)return;if(w)w.style.transform=`translate3d(0,${y*.28}px,0) scale(1.08)`;if(t){t.style.transform=`translate3d(0,${y*.12}px,0)`;t.style.opacity=Math.max(0,1-y/520)}if(g)g.style.transform=`translate3d(0,${y*-.06}px,0)`};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});addEventListener('hashchange',()=>setTimeout(par,30));par()}
  const bn=document.createElement('nav');bn.id='bnav';bn.setAttribute('aria-label','ניווט בין נושאים');bn.innerHTML='<a id="bnPrev" href="#">הקודם</a><button id="bnMenu" aria-label="כל הנושאים">☰</button><a id="bnNext" href="#">הבא</a>';document.body.append(bn);
- const pages=[...document.querySelectorAll('.page')],names={};document.querySelectorAll('aside a').forEach(a=>names[a.getAttribute('href').slice(1)]=a.textContent);
+ const pages=[...document.querySelectorAll('.page')],names={};document.querySelectorAll('aside a').forEach(a=>names[a.getAttribute('href').slice(1)]??=a.textContent);
  const upd=()=>{let id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;const set=(el,p,arrow)=>{if(p){el.href='#'+p.id;el.textContent=arrow==='→'?'→ '+names[p.id]:names[p.id]+' ←';el.removeAttribute('aria-disabled')}else{el.href='#';el.textContent=arrow==='→'?'→':'←';el.setAttribute('aria-disabled','true')}};set($('#bnPrev'),pages[i-1],'→');set($('#bnNext'),pages[i+1],'←')};
  $('#bnMenu').onclick=()=>$('#menuBtn').click();addEventListener('hashchange',upd);upd();
 }
@@ -1646,12 +1661,12 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  const fmtD=s=>{const[y,m,d]=s.split('-');return `${+d}.${+m}`};
  const curStreak=()=>(S.st.last===today()||S.st.last===addDays(-1))?S.st.streak:0;
  const lessons=CH.flatMap(c=>c.p);const chOf=pid=>CH.find(c=>c.p.includes(pid));
- const GCOL={1:'#4054d6',2:'#2d9cdb',3:'#7b4bd6',4:'#c73a6b',5:'#234a9e'};
+ const GCOL={1:'#4054d6',2:'#2d9cdb',3:'#7b4bd6',4:'#c73a6b',5:'#234a9e',6:'#0e7490'};
  const pname=id=>document.querySelector(`aside a[href="#${id}"]`)?.textContent.trim()||id;
  /* toast */
  let tt=null;const toast=(msg,warm)=>{const t=$('#toast');t.textContent=msg;t.className='on'+(warm?' warm':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',2600)};
  /* badges */
- const BD=[['first','צעד ראשון','סיימת את השיעור הראשון','star'],['ch1','פרק 1 הושלם','גדלים ויחידות פיזיקליות','book'],['ch2','פרק 2 הושלם','יחידות מידה והמרות','book'],['ch3','פרק 3 הושלם','מסה ומשקל','book'],['ch4','פרק 4 הושלם','נפח וצפיפות','book'],['ch5','פרק 5 הושלם','כוחות ווקטורים','book'],['perfect','ציון מושלם','100% במבחן פרק','trophy'],['match','מתאים מושלם','התאמה מלאה בלי אף טעות','link'],['streak3','רצף 3 ימים','למדת 3 ימים ברצף','flame'],['streak7','שבוע רצוף','למדת 7 ימים ברצף','flame'],['review5','חוזרת מנוסה','5 תשובות נכונות בחזרה מרווחת','repeat'],['pts100','100 נקודות','צברת 100 נקודות','star'],['hl','מדגישה','הדגשה ראשונה בטקסט','pen']];
+ const BD=[['first','צעד ראשון','סיימת את השיעור הראשון','star'],['ch1','פרק 1 הושלם','גדלים ויחידות פיזיקליות','book'],['ch2','פרק 2 הושלם','יחידות מידה והמרות','book'],['ch3','פרק 3 הושלם','מסה ומשקל','book'],['ch4','פרק 4 הושלם','נפח וצפיפות','book'],['ch5','פרק 5 הושלם','כוחות 1','book'],['ch6','פרק 6 הושלם','כוחות 2 (תוספת)','book'],['perfect','ציון מושלם','100% במבחן פרק','trophy'],['match','מתאים מושלם','התאמה מלאה בלי אף טעות','link'],['streak3','רצף 3 ימים','למדת 3 ימים ברצף','flame'],['streak7','שבוע רצוף','למדת 7 ימים ברצף','flame'],['review5','חוזרת מנוסה','5 תשובות נכונות בחזרה מרווחת','repeat'],['pts100','100 נקודות','צברת 100 נקודות','star'],['hl','מדגישה','הדגשה ראשונה בטקסט','pen']];
  const IC={star:'<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-1 .2V20a2 2 0 0 1 2-2h4z"/>',trophy:'<path d="M7 3h10v5a5 5 0 0 1-10 0zM5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M10 14h4v4h3v3H7v-3h3z"/>',link:'<path d="M9 15l6-6M8 11l-3 3a3 3 0 0 0 5 5l3-3M16 13l3-3a3 3 0 0 0-5-5l-3 3"/>',flame:'<path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 7-8 7-13z"/>',repeat:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',check:'<path d="M5 12l4 4 10-10"/>'};
  const svgI=(k,c='')=>`<svg viewBox="0 0 24 24" class="ico ${c}" aria-hidden="true">${IC[k]}</svg>`;
  const badge=id=>{if(S.badges[id])return;S.badges[id]=today();save();const b=BD.find(x=>x[0]===id);if(b)setTimeout(()=>toast('תג חדש: '+b[1],true),900)};
@@ -1710,12 +1725,22 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   ['מהו הרכיב Fx של כוח F הנטוי בזווית α מעל ציר X?',['F·cos α','F·sin α','F·tan α','F / cos α'],0,'Fx = F·cos α ו־Fy = F·sin α.'],
   ['כוח של 200N בזווית 30°. מהו Fy?',['100N','173.2N','200N','30N'],0,'Fy = 200 × sin 30° = 100N (ו־Fx = 173.2N).'],
   ['על גוף פועלים 6N ו־9N. איזה שקול אפשרי?',['12N','2N','16N','20N'],0,'הגדול ביותר 15N (אותו כיוון), הקטן ביותר 3N (כיוונים מנוגדים), לכן רק 12N אפשרי.'],
-  ['במשולש ישר זווית, tan α שווה ל־',['ניצב מול הזווית ÷ ניצב ליד הזווית','ניצב מול ÷ יתר','ניצב ליד ÷ יתר','יתר ÷ ניצב ליד'],0,'tan α = A/B, sin α = A/C, cos α = B/C.']]};
+  ['במשולש ישר זווית, tan α שווה ל־',['ניצב מול הזווית ÷ ניצב ליד הזווית','ניצב מול ÷ יתר','ניצב ליד ÷ יתר','יתר ÷ ניצב ליד'],0,'tan α = A/B, sin α = A/C, cos α = B/C.']],
+ 6:[
+  ['לפי ארגז הכלים, איך מחשבים את הרכיב האופקי של כוח?',['Fx = F × cos(α)','Fx = F × sin(α)','Fx = F × tan(α)','Fx = F ÷ cos(α)'],0,'רכיב אופקי (X): Fx = F × cos(α). רכיב אנכי (Y): Fy = F × sin(α).'],
+  ['כוח של 200N בזווית 30°. מהו Fx?',['173.2N','100N','200N','230N'],0,'Fx = 200 × cos(30°) = 173.2N, ו־Fy = 200 × sin(30°) = 100N.'],
+  ['בשיטת הטבלה, איך מוצאים את Rx?',['מחברים את עמודת X בנפרד: Rx = ΣFx','מחברים את כל הכוחות יחד','מכפילים את עמודת X בעמודת Y','מחסרים את עמודת Y מעמודת X'],0,'לפרק כל כוח לרכיבי X ו־Y, לחבר את עמודת X בנפרד למציאת Rx, ואת עמודת Y בנפרד למציאת Ry.'],
+  ['נתון Fy = 60N ו־Fx = 80N. מהי הזווית α?',['36.87°','53.13°','45°','60°'],0,'α = tan⁻¹(Fy/Fx) = tan⁻¹(60/80). במחשבון: SHIFT, tan, (60÷80), = ומתקבל 36.87°.'],
+  ['A = 10N ב־40° ו־B = 6N ב־0°. מהו גודל השקול?',['15.09N','16N','4N','13.66N'],0,'Rx = 7.66 + 6 = 13.66N, Ry = 6.42 + 0 = 6.42N, ולכן R = √(13.66² + 6.42²) = 15.09N.'],
+  ['איך מחשבים את גודל השקול הסופי?',['R = √(Rx² + Ry²)','R = Rx + Ry','R = Rx × Ry','R = Rx − Ry'],0,'גודל השקול הסופי: R = √(Rx² + Ry²), וכיוונו θ = tan⁻¹(|Ry| / |Rx|).'],
+  ['במשיכת חבל, 100N ימינה ו־100N שמאלה. מה קורה?',['השקול 0N והגוף אינו משנה את תנועתו','השקול 200N','השקול 100N ימינה','הגוף נע שמאלה'],0,'Rx = 100 + (−100) = 0N. הכוח השקול הוא אפס, ולכן הגוף אינו משנה את תנועתו.'],
+  ['מזהים כוחות במבחן: על איזה גוף מסמנים את הכוח?',['אך ורק על הגוף שעליו הוא פועל','על הגוף שמפעיל אותו','על שני הגופים','על הקרקע'],0,'הכוח מסומן אך ורק על הגוף שעליו הוא פועל.']]};
  const M={1:[['גודל פיזיקלי','תכונה של עצם הניתנת למדידה'],['יחידת מידה','גודל מוסכם וקבוע המשמש למדידה'],['שגיאת מדידה','גבול המדידה של מכשיר'],['פיזיקה','חקר מבנה היקום והתהליכים המתרחשים בו'],['מדע','גישה שמחפשת סדר וחוקיות בעולם']],
   2:[['קילו (k)','10³'],['מילי (m)','10⁻³'],['מיקרו (µ)','10⁻⁶'],['ג\'יגה (G)','10⁹'],['סנטי (c)','10⁻²'],['נאנו (n)','10⁻⁹']],
   3:[['מסה','כמות החומר'],['משקל','כוח המשיכה המופעל על מסה'],['g','תאוצת הכובד'],['ניוטון','יחידת המשקל'],['מאזני כפות','מכשיר למדידת מסה'],['מד־כוח','מכשיר למדידת כוח או משקל']],
   4:[['נפח','המקום שהחומר תופס'],['צפיפות','מסה ליחידת נפח'],['1 מ"ל','1 סמ"ק'],['1 ליטר','1000 סמ"ק'],['מצבי צבירה','מוצק, נוזל וגז']],
-  5:[['נקודת הפעלה','מרכז המסה של הגוף'],['שקול כוחות','כוח המבטא את הפעולה המשותפת של כמה כוחות'],['וקטור','גודל פיזיקלי עם גודל וכיוון'],['sin α','ניצב מול הזווית ÷ יתר'],['cos α','ניצב ליד הזווית ÷ יתר'],['ניוטון (N)','יחידת המידה של כוח']]};
+  5:[['נקודת הפעלה','מרכז המסה של הגוף'],['שקול כוחות','כוח המבטא את הפעולה המשותפת של כמה כוחות'],['וקטור','גודל פיזיקלי עם גודל וכיוון'],['sin α','ניצב מול הזווית ÷ יתר'],['cos α','ניצב ליד הזווית ÷ יתר'],['ניוטון (N)','יחידת המידה של כוח']],
+  6:[['Fx','F × cos(α)'],['Fy','F × sin(α)'],['Rx','ΣFx – סכום עמודת X'],['Ry','ΣFy – סכום עמודת Y'],['R','√(Rx² + Ry²)'],['θ','tan⁻¹(|Ry| / |Rx|)']]};
  const qById={};Object.entries(Q).forEach(([c,a])=>a.forEach((q,i)=>qById[`q${c}-${i}`]={id:`q${c}-${i}`,ch:+c,q:q[0],o:q[1],a:q[2],ex:q[3]}));
  let sd=12345;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
  const qCard=(q,mode)=>{const order=shuf(q.o.map((t,i)=>i));return `<div class="card qq" data-q="${q.id}" data-mode="${mode}" style="--gc:${GCOL[q.ch]}"><p class="qt">${esc(q.q)}</p><div class="qo">${order.map(i=>`<button data-o="${i}">${esc(q.o[i])}</button>`).join('')}</div><div class="qfb" aria-live="polite"></div></div>`};
@@ -1815,7 +1840,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  $('#menuBtn').onclick=()=>setOpen(document.body.classList.contains('closed'));$('#scrim').onclick=()=>setOpen(false);
  const name=id=>links.find(a=>a.getAttribute('href')==='#'+id)?.textContent||'';
  const show=()=>{let id=location.hash.slice(1);if(!pages.some(p=>p.id===id))id=pages[0].id;const i=pages.findIndex(p=>p.id===id);
-  pages.forEach(p=>p.classList.toggle('act',p.id===id));links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));$('#curT').textContent=name(id);
+  pages.forEach(p=>p.classList.toggle('act',p.id===id));links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));{const c=links.find(a=>a.classList.contains('cur')&&!a.classList.contains('sh'))||links.find(a=>a.classList.contains('cur'));const sd=$('#side');if(c&&sd&&sd.scrollHeight>sd.clientHeight){const r=c.getBoundingClientRect(),R=sd.getBoundingClientRect();if(r.top<R.top+40||r.bottom>R.bottom-40)sd.scrollTop+=r.top-R.top-R.height/2}}$('#curT').textContent=name(id);
   const pg=pages[i].querySelector('.pager');if(pg){const pv=pages[i-1],nx=pages[i+1];pg.innerHTML=(pv?`<a href="#${pv.id}">→ ${name(pv.id)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${name(nx.id)} ←</a>`:'')}
   if(mob())setOpen(false);window.scrollTo(0,0)};
  addEventListener('hashchange',show);show();
