@@ -670,6 +670,13 @@ aside .catb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3
 aside .catb>div{overflow:hidden;min-height:0}
 aside .cat[aria-expanded=true]+.catb{grid-template-rows:1fr}
 @media(prefers-reduced-motion:reduce){aside .catb,aside .cat .chev{transition:none}}
+.eqq{display:grid;gap:12px}
+.eqi{padding:16px 18px;border-radius:18px}
+.eqi .qt{font-weight:600;margin:0 0 8px}
+.eqi .btns{margin-top:0}
+.eqi button.right{background:light-dark(#e6f4ea,rgba(52,168,83,.16));border-color:#34a853;color:light-dark(#1e6b34,#8ce0a4)}
+.eqi button.wrong{background:light-dark(#fdeaea,rgba(229,72,77,.16));border-color:#e5484d;color:light-dark(#a3262b,#ff9a9d)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -705,16 +712,26 @@ aside .cat[aria-expanded=true]+.catb{grid-template-rows:1fr}
   <a href="#space">חיבור כוחות במרחב</a>
   <a href="#examples">דוגמאות פתורות</a>
  </div>
- <div class="cat"><span>מצגת</span>כוחות 2 (תוספת)</div>
- <div class="unit"><h4>זיהוי, פירוק וחישוב</h4>
-  <a href="#force" class="sh">מהו כוח <small class="shr">גם בכוחות 1</small></a>
-  <a href="#mark" class="sh">מזהים כוחות וסימון <small class="shr">גם בכוחות 1</small></a>
-  <a href="#line" class="sh">שקול על קו אחד <small class="shr">גם בכוחות 1</small></a>
-  <a href="#decomp" class="sh">פירוק כוח לרכיבים <small class="shr">גם בכוחות 1</small></a>
-  <a href="#space" class="sh">שיטת הטבלה במרחב <small class="shr">גם בכוחות 1</small></a>
+ <div class="unit"><h4>מצגת התוספת: זיהוי, פירוק וחישוב</h4>
   <a href="#film">סרטון: צעד אחר צעד</a>
   <a href="#lab">מחשבון שיטת הטבלה</a>
   <a href="#toolbox">ארגז הכלים</a>
+ </div>
+ <div class="cat"><span>מצגת</span>כוחות 2</div>
+ <div class="unit"><h4>חוק ראשון ושלישי</h4>
+  <a href="#nw-intro">חוקי ניוטון: מבוא</a>
+  <a href="#nw-first">החוק הראשון: התמדה</a>
+  <a href="#nw-third">החוק השלישי: פעולה ותגובה</a>
+ </div>
+ <div class="unit"><h4>סוגי כוחות וחיכוך</h4>
+  <a href="#nw-types">סוגי כוחות: W, N, T, f</a>
+  <a href="#nw-combo">שילוב חוק ראשון ושלישי</a>
+  <a href="#nw-friction">כוח החיכוך</a>
+  <a href="#nw-fricprob">בעיות תנועה עם חיכוך</a>
+ </div>
+ <div class="unit"><h4>החוק השני של ניוטון</h4>
+  <a href="#nw-second">החוק השני: ΣF = m·a</a>
+  <a href="#nw-secex">דוגמאות לחוק השני</a>
  </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -1266,11 +1283,312 @@ aside .cat[aria-expanded=true]+.catb{grid-template-rows:1fr}
  </div>
 <div class="wrap pager"></div></section>
 
+<section class="band page" id="nw-intro">
+ <div class="wrap two">
+  <div>
+   <h2>חוקי ניוטון: מבוא</h2>
+   <p>בחיי היום־יום ניתן להשתמש ב<b>מכניקה ניוטונית</b>, המסבירה את תנועת גופים שגודלם משתנה ממאוד קטנים (כמעט בסקלה אטומית) עד גופים אסטרונומיים.</p>
+   <div class="card">
+    <h3>מתי המכניקה הניוטונית אינה תופסת?</h3>
+    <ul class="steps">
+     <li>אם מהירויות הגופים <b>קרובות למהירות האור</b> – יש צורך להשתמש ב<b>תורת היחסות הפרטית</b>.</li>
+     <li>אם הגופים הם <b>בסדר גודל של האטום</b> – יש צורך להשתמש ב<b>מכניקת הקוונטים</b>.</li>
+    </ul>
+    <p class="note">ניתן להראות כי המכניקה הניוטונית היא מקרה פרטי של שתי התיאוריות הללו.</p>
+   </div>
+   <h3 style="margin-top:22px">גוף עשוי להימצא רק באחת משתי האפשרויות</h3>
+   <div class="vs">
+    <div class="card"><h3>חוק ראשון</h3><p>מהירות קבועה או מנוחה</p><p class="m" style="font-size:20px">ΣF = 0</p></div>
+    <div class="card"><h3>חוק שני</h3><p>מהירות משתנה</p><p class="m" style="font-size:20px">ΣF ≠ 0</p></div>
+   </div>
+   <div class="rule" style="margin-top:14px"><b>חוק שלישי</b> יכול להתקיים במקביל לשתי האפשרויות.</div>
+  </div>
+  <div>
+   <div class="fig" id="niFig" style="min-height:360px" aria-label="שלושת חוקי ניוטון: גוף במנוחה, גוף במהירות קבועה וגוף שמהירותו משתנה"><svg id="niSvg"></svg></div>
+   <div class="btns" id="niB"><button data-ni="0" class="on">מנוחה</button><button data-ni="1">מהירות קבועה</button><button data-ni="2">מהירות משתנה</button></div>
+   <div class="card" id="niCap"></div>
+   <h3 style="margin-top:18px">נסכם (מתוך המצגת)</h3>
+   <ul class="steps">
+    <li><b>חוק ראשון</b> – חוק ההתמדה.</li>
+    <li><b>חוק שלישי</b> – חוק פעולה ותגובה. "לכל חתול יש חתול הפוך בכיוון ושווה לו בגודלו".</li>
+    <li><b>חוק שני</b> – <span class="m">ΣF = m·a</span>.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-first">
+ <div class="wrap two">
+  <div>
+   <h2>החוק הראשון של ניוטון</h2>
+   <div class="formula"><div class="fr">ΣF = 0</div></div>
+   <p>כאשר <b>שקול הכוחות</b> הפועלים על גוף <b>שווה לאפס</b> (הכוח השקול = אפס), מתמיד הגוף במצב של <b>מנוחה</b> או <b>תנועה במהירות קבועה בקו ישר</b>.</p>
+   <p>שאלת המצגת: <b>היכן שקול הכוחות על הגוף הוא אפס?</b> בשלוש התמונות: עומדת במנוחה – <b>כאן</b>; רוכב במהירות קבועה בקו ישר – <b>כאן</b>; מתאמנים במנוחה – <b>כאן</b>.</p>
+   <h3 style="margin-top:20px">במציאות שלנו</h3>
+   <p>לכאורה הגופים נעים בהשפעת כוח יחיד: עגלה נמשכת על ידי הסוס, מכונית נגררת על ידי משאית, עגלה נדחפת בכוח השרירים שלנו.</p>
+   <p>ואולם קיים <b>כוח נוסף</b> הפועל במערכת, המנוגד לכיוון הפעלת הכוח שלנו, והוא <b>כוח החיכוך</b>.</p>
+   <div class="rule">על מנת לשמור על <b>תנועה קצובה</b> יש צורך להפעיל כוח <b>השווה לכוח החיכוך</b> משך כל זמן התנועה: <span class="m">ΣF = 0</span>.</div>
+   <h3 style="margin-top:20px">מצבי שיווי משקל</h3>
+   <ul class="steps">
+    <li>כאשר שקול הכוחות הפועל על גוף הוא אפס, הגוף נמצא ב<b>שיווי משקל</b>.</li>
+    <li>אם גוף נמצא בתנועה קצובה, ניתן להסיק ששקול הכוחות הפועל עליו הוא אפס, והגוף בשיווי משקל.</li>
+    <li>ניסוח נוסף: על מנת <b>להוציא גוף ממצב מנוחה</b>, יש להפעיל עליו <b>כוח נוסף</b>, מלבד אלו שכבר פועלים עליו.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="fig" id="n1Fig" style="min-height:300px" aria-label="עגלה: כוח הסוס מול כוח החיכוך"><svg id="n1Svg"></svg></div>
+   <div class="ctl">
+    <label><span>כוח הסוס F</span><input type="range" id="n1F" min="0" max="100" step="1" value="40"><output id="n1Fo"></output></label>
+    <label><span>כוח החיכוך f</span><input type="range" id="n1f" min="0" max="100" step="1" value="40"><output id="n1fo"></output></label>
+   </div>
+   <div class="btns"><button data-n1="0,40,0">מנוחה</button><button data-n1="40,40,1">תנועה קצובה</button><button data-n1="70,40,1">F גדול מ־f</button><button data-n1="10,40,1">F קטן מ־f</button></div>
+   <div class="card" id="n1Out"></div>
+   <p class="note">ההדמיה ממחישה את עקרון השקף: כשהכוח שווה לכוח החיכוך, השקול אפס והמהירות קבועה. כשהשקול שונה מאפס המהירות משתנה (זה כבר החוק השני).</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <h3 class="sec-h">תרגול מהמצגת: באיזה מן המצבים מתקיים שיווי משקל?</h3>
+  <p class="muted">בחרו "כן" או "לא" לכל מצב.</p>
+  <div class="eqq" id="eqQ"></div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-third">
+ <div class="wrap two">
+  <div>
+   <h2>החוק השלישי של ניוטון</h2>
+   <div class="formula"><div class="fr">F₁ = −F₁</div></div>
+   <p><b>איך קמים מהכיסא?</b> נעזרים בחוק השלישי של ניוטון: אם הידיים מפעילות על הכיסא כוח <span class="m">F</span> (<b>כוח פעולה</b>), הכיסא מפעיל על הידיים כוח <b>השווה ל־F ומנוגד לו בכיוונו</b> (<b>כוח תגובה</b>). הכוח שמפעיל הכיסא מסייע ליישר את הידיים.</p>
+   <div class="rule">היד מפעילה על המשענת כוח F כלפי מטה, והמשענת מפעילה על היד כוח F₁ כלפי מעלה. שני הכוחות פועלים על <b>שני גופים שונים</b>, ולכן נפצל לשני שרטוטים.<br><b>לא ניתן לרשום</b> <span class="m">F + (−F₁) = 0</span>, משום שאינם פועלים על אותו הגוף.</div>
+   <h3 style="margin-top:20px">דוגמאות מהמצגת</h3>
+   <ul class="steps">
+    <li><b>איך מנתרים?</b> כאשר דוחפים את המדרכה, המדרכה דוחפת אותנו.</li>
+    <li><b>קפיצה על מזרן:</b> הרגל דוחפת את המזרן, והמזרן דוחף את המתעמלת.</li>
+    <li><b>טרמפולינה:</b> ככל שנדחוף חזק יותר, יופעל עלינו כוח גדול יותר כלפי מעלה, ולכן נגיע גבוה יותר. בסדרה של קפיצות כבר נכנס מרכיב של מהירות – יותר מסובך.</li>
+    <li><b>קפיצה במוט:</b> המוט עובד כמו טרמפולינה. <b>קפיצה לגובה:</b> מי דוחף את הקופצת לגובה?</li>
+    <li><b>הליכה:</b> העקב מפעיל כוח פעולה על המדרכה כלפי מטה, והמדרכה מפעילה כוח תגובה על העקב כלפי מעלה. <b>למה יותר נוח ללכת על המדרכה מאשר על החול?</b> החול אינו מקשה אחת – כל גרגר מפעיל כוח תגובה בזווית קצת שונה.</li>
+   </ul>
+   <h3 style="margin-top:20px">מי מושך את מי?</h3>
+   <p>המתאמנת מושכת עגלה: הכוח שהמתאמנת מפעילה על העגלה מסומן <span class="m">F</span>, והכוח שהעגלה מפעילה על המתאמנת מסומן <span class="m">−F</span>.</p>
+   <div class="warn"><b>שני הכוחות פועלים כל אחד על גוף אחר</b>, ולכן לא ניתן לחשב את הכוח השקול ביניהם, ולכן <b>אינם מאפסים זה את זה!!!</b></div>
+  </div>
+  <div>
+   <div class="fig" id="n3Fig" style="min-height:330px" aria-label="כוח פעולה וכוח תגובה בין שני גופים"><svg id="n3Svg"></svg></div>
+   <div class="btns" id="n3B"><button data-n3="0" class="on">יד ומשענת</button><button data-n3="1">ילדה ומדרכה</button><button data-n3="2">מתאמנת ועגלה</button><button data-n3="3">זבוב ופיל</button></div>
+   <div class="btns"><button id="n3Split" class="pri">פיצול לשני שרטוטים</button></div>
+   <div class="card" id="n3Cap"></div>
+   <details><summary><span class="qno">מהמצגת</span> תאונת דרכים: זבוב מתנגש בפיל. מי מפעיל כוח גדול יותר?</summary><div><b>פתרון מהמצגת:</b><br>לפי החוק השלישי <b>הכוחות שווים</b>: הכוח שמפעיל הפיל שווה בגודלו והפוך בכיוונו לזה שמפעיל הזבוב.<br>הכוח שהפיל מפעיל מעיף את הזבוב, אבל אותו כוח מהווה רק "זבוב" בשביל הפיל...</div></details>
+  </div>
+ </div>
+ <div class="wrap">
+  <h3 class="sec-h">תרגול מהמצגת: עבור כל זוג, סמנו את כוחות הפעולה והתגובה</h3>
+  <p class="muted">לכל כוח פעולה, בחרו מהו כוח התגובה שלו.</p>
+  <div class="eqq" id="prQ"></div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-types">
+ <div class="wrap two">
+  <div>
+   <h2>סוגי כוחות</h2>
+   <ol class="steps">
+    <li><b>גרביטציה – <span class="m">W = mg</span></b>: כוח המשיכה המופעל על גוף על ידי כדה"א. כיוונו כלפי כדה"א.</li>
+    <li><b>הכוח הנורמלי – <span class="m">N</span></b>: כוח שמפעיל משטח על גוף הנמצא על פניו. כיוונו <b>מאונך למשטח</b>.</li>
+    <li><b>מתיחות החוט – <span class="m">T</span></b>: כוח שמועבר על ידי עצם היכול להימתח (חוט, חבל, קפיץ) – כוח שמפעיל חוט על הגוף הקשור אליו.</li>
+    <li><b>כוח החיכוך – <span class="m">f</span></b>: הכוח שפועל בין משטח לגוף הנמצא על פניו ושואף לנוע. כיוונו (בקורס שלנו): <b>מתנגד לכיוון התנועה</b>.</li>
+   </ol>
+   <div class="card" style="margin-top:16px">
+    <h3>הכוח הנורמלי N</h3>
+    <ul class="steps">
+     <li>הכוח המופעל על ידי משטחים, על גופים המוצבים עליהם. לדוגמה: הקרקע מפעילה עלינו N ומונעת מאיתנו להגיע ללב כדה"א.</li>
+     <li><b>N תמיד מאונך לפני המשטח.</b></li>
+     <li>מקורו של N בכוחות בין החלקיקים מהם בנוי המשטח.</li>
+    </ul>
+   </div>
+  </div>
+  <div>
+   <div class="fig" id="ntFig" style="min-height:340px" aria-label="תרשים כוחות: משקל, נורמלי, מתיחות וחיכוך"><svg id="ntSvg"></svg></div>
+   <div class="btns" id="ntS"><button data-nts="0" class="on">גוף נמשך בחבל</button><button data-nts="1">גוף על משטח משופע</button><button data-nts="2">ילד תלוי בחבל</button></div>
+   <div class="btns" id="ntF"><button data-ntf="W" class="on">W</button><button data-ntf="N" class="on">N</button><button data-ntf="T" class="on">T</button><button data-ntf="f" class="on">f</button></div>
+   <div class="card" id="ntCap"></div>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-combo">
+ <div class="wrap two">
+  <div>
+   <h2>שילוב חוק ראשון ושלישי</h2>
+   <p>כשגוף במנוחה, לפי החוק הראשון <span class="m">ΣF = 0</span>: <b>כוחות כלפי מעלה = כוחות כלפי מטה</b>. לפי החוק השלישי, כל כוח שגוף מקבל – הוא מחזיר בכוח שווה והפוך על הגוף השני.</p>
+   <div class="card">
+    <h3>דוגמה 1: מהם הכוחות הפועלים על הילד?</h3>
+    <p>על הילד פועל כוח המשיכה <span class="m">W = mg</span>. הילד כרגע במנוחה: <span class="m">ΣF = 0</span>, ולכן מופעל עליו כוח הפוך ל־mg והשווה לו בגודלו. כוח זה הוא <b>מתיחות החבל</b> (כבל), מסומן <span class="m">T</span>.</p>
+    <details><summary><span class="qno">שאלה</span> לפי איזה חוק ניתן לכתוב T = mg? אם לילד מסה של 50kg, מהו T? מי מפעיל את T?</summary><div><b>פתרון מהמצגת:</b><br>לפי <b>החוק הראשון</b> (הילד במנוחה, ΣF = 0).<br><span class="m">T = mg = 50 × 9.8 = 490N</span><br>את T מפעיל החבל (הכבל).</div></details>
+   </div>
+   <div class="card">
+    <h3>דוגמה 2: מהם הכוחות הפועלים על המתאמנת?</h3>
+    <p>על המתאמנת פועל כוח המשיכה <span class="m">W = mg</span>. לפי החוק הראשון, המתאמנת במנוחה: <span class="m">ΣF = 0</span>. מה מונע ממנה ליפול? השולחן מפעיל עליה כוח הפוך ל־mg והשווה לו בגודלו, מסומן <span class="m">N</span> – הכוח הנורמלי. כל עוד N שווה ל־mg המתאמנת תהיה במנוחה, כלומר השולחן לא מתפרק.</p>
+    <details><summary><span class="qno">המשך</span> חתול בעל מסה של 3 ק"ג יושב על שולחן. מהו הכוח שמפעיל השולחן על החתול?</summary><div><b>פתרון מהמצגת:</b><br>על החתול פועל כוח המשיכה mg, וגם הכוח הנורמלי. מכיוון שהכל במנוחה, לפי החוק הראשון: ΣF = 0, כוחות למעלה = כוחות למטה.<br><span class="m">N = mg = 3kg × 9.8m/s² = 29.4N</span><br>וגם, לפי החוק השלישי: השולחן מפעיל כוח על החתול, והחתול מפעיל כוח שווה בגודל והפוך בכיוון על השולחן – ולכן על השולחן פועל <span class="m">29.4N</span> כלפי מטה.</div></details>
+    <details><summary><span class="qno">שאלה</span> על מי מפעיל החתול כוח?</summary><div><b>פתרון מהמצגת:</b> "חתולים הם לא פראיירים... אם מפעילים עליהם כוח, הם מגיבים!"<br>• <b>על השולחן</b> – כוח התגובה ל־N, כיוונו כלפי מטה.<br>• <b>על כדה"א</b> – כוח תגובה ל־mg, המופעל כלפי מעלה.</div></details>
+   </div>
+  </div>
+  <div>
+   <div class="fig" id="ncFig" style="min-height:340px" aria-label="תרשים כוחות על גוף במנוחה"><svg id="ncSvg"></svg></div>
+   <div class="btns" id="ncB"><button data-nc="0" class="on">ילד בחבל 50kg</button><button data-nc="1">חתול על שולחן 3kg</button><button data-nc="2">משקולת ביד 2kg</button></div>
+   <div class="ctl" id="ncExt" hidden><label><span>כוח נוסף על המשקולת</span><input type="range" id="ncE" min="-12" max="12" step="1" value="0"><output id="ncEo"></output></label></div>
+   <div class="card" id="ncOut"></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <h3 class="sec-h">דוגמה 3 מהמצגת: יד אוחזת במשקולת במנוחה (2 ק"ג)</h3>
+  <details><summary><span class="qno">א</span> מה גודלו של הכוח הנורמלי שמפעילה היד על המשקולת?</summary><div><b>פתרון מהמצגת:</b><br>לפי החוק הראשון: ΣF = 0, כוחות כלפי מעלה = כוחות כלפי מטה<br><span class="m">N = mg = 2kg × 9.8m/s² = 19.6N</span></div></details>
+  <details><summary><span class="qno">ב</span> אם על המשקולת יופעל כוח נוסף של 12N כלפי מטה והמשקולת עדיין תישאר במנוחה, מה יהיה הכוח הנורמלי שמפעילה היד?</summary><div><b>פתרון מהמצגת:</b><br>לפי החוק הראשון ΣF = 0, כוחות למעלה = כוחות למטה<br><span class="m">N = mg + 12N</span><br>במצגת: <span class="m">N = 19.8N + 12N = 31.8N</span><div class="note">בסעיף א' חושב mg = 19.6N, ולכן החישוב המדויק הוא <span class="m">N = 19.6 + 12 = 31.6N</span>. במצגת נכתב 19.8 ולכן התקבל 31.8N.</div></div></details>
+  <details><summary><span class="qno">ג</span> אם על המשקולת יופעל כוח של 12N כלפי מעלה והמשקולת עדיין תישאר במנוחה, מה יהיה הכוח הנורמלי שמפעילה היד?</summary><div><b>פתרון מהמצגת:</b><br>לפי החוק הראשון ΣF = 0, כוחות למעלה = כוחות למטה<br><span class="m">N + 12N = mg</span><br>במצגת: <span class="m">N = 7.8N</span><div class="note">במצגת כתוב "כאשר g = 10m/s²", אבל החישוב נעשה עם 19.8. לפי g = 10: <span class="m">N = 20 − 12 = 8N</span>. לפי g = 9.8: <span class="m">N = 19.6 − 12 = 7.6N</span>.</div></div></details>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-friction">
+ <div class="wrap two">
+  <div>
+   <h2>כוח החיכוך f</h2>
+   <p><b>כוח החיכוך</b> – הכוח המתנגד לתנועה.</p>
+   <div class="vs">
+    <div class="card"><h3>חיכוך סטטי</h3><p>עצם <b>במנוחה</b>. גדל עם הכוח הנגדי.</p></div>
+    <div class="card"><h3>חיכוך דינמי</h3><p>עצם <b>בתנועה</b>. גודלו קבוע.</p></div>
+   </div>
+   <div class="rule" style="margin-top:14px">עבור אותו עצם על אותו משטח, <b>חיכוך סטטי גבוה קצת יותר מדינמי</b>, ולכן לאחר תחילת התנועה יש צורך בהפעלת פחות כוח.</div>
+   <h3 style="margin-top:20px">מה גודלו של כוח החיכוך?</h3>
+   <p>כוח החיכוך תלוי בסוג המשטח, וגודלו נתון על ידי:</p>
+   <div class="formula"><div class="fr">f = µN</div></div>
+   <ul class="steps">
+    <li><span class="m">µ</span> – מקדם החיכוך, ערכו: 0–1</li>
+    <li><span class="m">N</span> – הכוח הנורמלי</li>
+    <li>צמיג–כביש: <span class="m">µ = 0.6–0.8</span> &nbsp;·&nbsp; מחליקיים–קרח: <span class="m">µ = 0.01</span></li>
+   </ul>
+   <h3 style="margin-top:20px">מה משפיע על גודלו של כוח החיכוך?</h3>
+   <ol class="steps"><li>סוג המשטח – <span class="m">µ</span></li><li>גודלו של הכוח הנורמלי – <span class="m">N</span></li></ol>
+   <p>כאשר הגוף במנוחה, או במהירות קבועה על משטח אופקי: <span class="m">N = mg</span>, כלומר <b>כוח החיכוך גדל עם המסה</b>. "ככל שהחתול שמן יותר....."</p>
+  </div>
+  <div>
+   <div class="fig" id="nfFig" style="min-height:300px" aria-label="ילד דוחף עגלה: כוח הדחיפה מול כוח החיכוך"><svg id="nfSvg"></svg></div>
+   <div class="ctl">
+    <label><span>הכוח שמפעיל הילד</span><input type="range" id="nfF" min="0" max="40" step="0.5" value="10"><output id="nfFo"></output></label>
+    <label><span>מסת העגלה</span><input type="range" id="nfM" min="1" max="10" step="0.5" value="3"><output id="nfMo"></output></label>
+   </div>
+   <div class="btns" id="nfU"><button data-mu="0.8" class="on">µ = 0.8</button><button data-mu="0.6">µ = 0.6</button><button data-mu="0.01">מחליקיים–קרח µ = 0.01</button></div>
+   <div class="card" id="nfOut"></div>
+   <div class="fig" id="nfgFig" style="min-height:220px" aria-label="גרף: כוח החיכוך כפונקציה של הכוח המופעל"><svg id="nfgSvg"></svg></div>
+   <p class="note">הערכים 3 ק"ג ו־µ = 0.8 לקוחים מדוגמה 1 של "בעיות תנועה עם חיכוך". המצגת לא נותנת מספר לחיכוך הדינמי, רק ש"הוא קצת נמוך יותר" – לכן בגרף הוא מסומן בלי ערך.</p>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-fricprob">
+ <div class="wrap two">
+  <div>
+   <h2>בעיות תנועה עם חיכוך</h2>
+   <div class="vs">
+    <div class="card"><h3>ציר Y – מנוחה</h3><p class="m">ΣF = 0</p><p>למעלה = למטה</p><p class="m">N = m·g</p></div>
+    <div class="card"><h3>ציר X – תנועה</h3><p class="m">ΣF = 0</p><p>שמאלה = ימינה</p><p class="m">F = f &nbsp; F = µN = µmg</p></div>
+   </div>
+   <ul class="steps" style="margin-top:14px">
+    <li><span class="m">f</span> – כוח חיכוך – כוח שנוצר בין גופים בזמן תנועה.</li>
+    <li><span class="m">N</span> – הכוח הנורמלי – כוח שבו המשטח דוחה את הגוף.</li>
+    <li><span class="m">W = m·g</span> – כוח הכובד שבו נמשך כל גוף על ידי כדור הארץ.</li>
+   </ul>
+   <div class="formula"><div class="fr">F = µ·m·g</div></div>
+  </div>
+  <div>
+   <div class="fig" id="npFig" style="min-height:320px" aria-label="תרשים כוחות על גוף הנמשך על משטח"><svg id="npSvg"></svg></div>
+   <div class="btns" id="npB"><button data-np="0" class="on">דוגמה 1: עגלה 3 ק"ג</button><button data-np="1">דוגמה 2: עגלה בסופר</button><button data-np="2">דוגמה 3: מכונית</button><button data-np="3">מורכבת 1: משיכה בזווית</button><button data-np="4">מורכבת 2: מתאמנת ועגלה</button></div>
+   <div class="ctl">
+    <label><span>מסה m (ק"ג)</span><input type="range" id="npM" min="1" max="400" step="1" value="3"><output id="npMo"></output></label>
+    <label id="npUl"><span>מקדם חיכוך µ</span><input type="range" id="npU" min="0.01" max="1" step="0.01" value="0.8"><output id="npUo"></output></label>
+    <label id="npFl"><span>כוח F (ניוטון)</span><input type="range" id="npF" min="0" max="200" step="1" value="10"><output id="npFo"></output></label>
+    <label id="npAl"><span>זווית F</span><input type="range" id="npA" min="0" max="80" step="1" value="30"><output id="npAo"></output></label>
+   </div>
+   <div class="card" id="npOut"></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <h3 class="sec-h">הדוגמאות מהמצגת – פתרון מלא</h3>
+  <details><summary><span class="qno">דוגמה 1</span> העגלה בת 3 ק"ג. מקדם החיכוך הסטטי בין הגלגלים לרצפה 0.8. מהו הכוח שהילד צריך להפעיל כדי שהעגלה תזוז?</summary><div><b>פתרון מהמצגת:</b><br>ציר Y מנוחה: ΣFy = 0, למעלה = למטה, <span class="m">N = mg = 29.4N</span><br>ציר X תנועה: ΣFx = 0, שמאלה = ימינה, <span class="m">F = f</span>, <span class="m">f = µN = 0.8 × 29.4 = 23.52N</span><br><b>F = 23.52N</b>. הילד צריך להפעיל 23.52 ניוטון כדי להזיז את העגלה. כל עוד הכוח שהילד מפעיל קטן מ־23.52 ניוטון, העגלה לא תזוז.</div></details>
+  <details><summary><span class="qno">דוגמה 2</span> אדם דוחף עגלה בת 9 ק"ג בסופר במהירות קבועה. מקדם החיכוך בין הגלגלים לרצפה הוא 0.6. מהו הכוח הדרוש על מנת לגרום לתנועה של העגלה?</summary><div><b>פתרון מהמצגת:</b><br>ציר Y: <span class="m">N = mg</span> (במצגת נכתב 90N)<br>ציר X: <span class="m">F = f = µN = 0.6 × 9 × 9.8 = 53N</span><br><b>F = 53N</b><div class="note">עם g = 9.8 מתקבל N = 88.2N. הערך 90N במצגת מתאים ל־g = 10, אבל החישוב של f נעשה עם 9.8 ונותן 52.9 ≈ 53N.</div></div></details>
+  <details><summary><span class="qno">דוגמה 3</span> מכונית בעלת מסה 400kg נמצאת בתנועה שוות מהירות. מקדם החיכוך בין גלגלי המכונית והכביש הוא 0.5. מצאו את גודל הכוח הגורם לתנועה של המכונית.</summary><div><b>פתרון מהמצגת:</b><br>ציר Y: <span class="m">N = mg = 400 × 9.8 = 3920N</span><br>ציר X: <span class="m">F = f = µN</span><br>במצגת: <span class="m">0.6 × 3920 = 2352N</span><div class="note">בשאלה נתון µ = 0.5, אבל בפתרון הוצב 0.6. לפי הנתון בשאלה: <span class="m">F = 0.5 × 3920 = 1960N</span>.</div></div></details>
+  <h3 class="sec-h">שאלות מורכבות</h3>
+  <details><summary><span class="qno">מורכבת 1</span> גוף שמסתו 4 ק"ג מונח על שולחן אופקי. מנסים למשוך אותו כלפי מעלה בכוח של 10 ניוטון, היוצר זווית 30° עם הכיוון האופקי, והגוף לא זז. א. מהם הכוחות בכיוון האנכי? ב. מהו N? ג. מהו הכוח שהגוף מפעיל על השולחן?</summary><div><b>פתרון מהמצגת:</b><br>פירוק: <span class="m">Fy = F·sin30°</span>, <span class="m">Fx = F·cos30°</span><br>א. בכיוון האנכי, חוק ראשון: ΣFy = 0, למעלה = למטה: <span class="m">N + F·sin30° = mg</span><br>ב. <span class="m">N = mg − 10·sin30° = 4×10 − 10·sin30° = 35N</span> (g = 10)<br>ג. לפי חוק שלישי, על השולחן מופעל כוח שווה ומנוגד לכוח שהשולחן מפעיל: <span class="m">F₂ = N = 35N</span>, ו־F₂ פועל <b>כלפי מטה</b>.</div></details>
+  <details><summary><span class="qno">מורכבת 2</span> מתאמנת מושכת עגלה בכוח של 140 ניוטון, בזווית של 40° במהירות קבועה. העגלה בת 40 ק"ג. א. מהו כוח החיכוך? ב. מהו מקדם החיכוך?</summary><div><b>פתרון מהמצגת:</b><br>שלב א: נפרק את הכוח לרכיבים: <span class="m">Fy = F·sin40°</span>, <span class="m">Fx = F·cos40°</span><br>ציר Y מנוחה: ΣFy = 0: <span class="m">N + F·sin40° = mg</span> ⇒ <span class="m">N = 392 − 140 × 0.64 = 302.4N</span><br>ציר X תנועה: ΣFx = 0: <span class="m">f = F·cos40° = 140 × 0.77 = 107.8N</span><br><span class="m">f = µN</span> ⇒ <span class="m">107.8 = µ × 302.4</span> ⇒ <b>µ = 0.36</b><div class="note">במצגת עוגלו sin40° ל־0.64 ו־cos40° ל־0.77. בלי עיגול: N ≈ 302.0N, f ≈ 107.2N, µ ≈ 0.355 – כמעט אותה תוצאה.</div></div></details>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-second">
+ <div class="wrap two">
+  <div>
+   <h2>החוק השני של ניוטון</h2>
+   <p><b>סכום הכוחות</b> הפועלים על הגוף שווה ל<b>מכפלת מסת הגוף בתאוצתו</b>.</p>
+   <div class="formula"><div class="fr">ΣF = m·a</div></div>
+   <p>בניגוד לחוקים הקודמים, חוק זה <b>אינו מתייחס למצבים של שיווי משקל</b>.</p>
+   <details><summary><span class="qno">שאלה מהמצגת</span> מדוע המצבים אינם של שיווי משקל?</summary><div><b>מהמצגת:</b><br>לפי החוק ה־I: בהעדר כוח אין שינוי מהירות.<br>לפי החוק ה־II: שינוי מהירות של גוף נעשה בהשפעת כוח עליו.</div></details>
+   <h3 style="margin-top:20px">ניסוחים נוספים</h3>
+   <ul class="steps">
+    <li>כוח <span class="m">F</span> הפועל על גוף מביא לשינוי במהירותו בקצב <span class="m">a</span>: <span class="m">F = ma</span></li>
+    <li>תאוצת גוף נע <b>פרופורציונלית לכוח</b> הפועל עליו, ו<b>פרופורציונלית הפוך למסתו</b>: <span class="m">a = F/m</span></li>
+   </ul>
+   <details><summary><span class="qno">שאלה מהמצגת</span> אם על הגוף פועלים מספר כוחות שונים, מי יהיה F?</summary><div><b>לפי ניסוח החוק במצגת:</b> F הוא <b>סכום הכוחות</b> הפועלים על הגוף – הכוח השקול <span class="m">ΣF</span>.</div></details>
+   <h3 style="margin-top:20px">משוואות תאוצה (מתוך הדוגמאות במצגת)</h3>
+   <p class="m" style="display:block">v = v₀ + at</p>
+   <p class="m" style="display:block">x = v₀t + 0.5at²</p>
+   <p class="m" style="display:block">v² = v₀² + 2ax</p>
+  </div>
+  <div>
+   <div class="fig" id="n2Fig" style="min-height:300px" aria-label="ארגז נמשך בכוח ומאיץ"><svg id="n2Svg"></svg></div>
+   <div class="ctl">
+    <label><span>כוח F</span><input type="range" id="n2F" min="0" max="20" step="0.5" value="8"><output id="n2Fo"></output></label>
+    <label><span>מסה m</span><input type="range" id="n2M" min="0.5" max="10" step="0.5" value="2"><output id="n2Mo"></output></label>
+    <label><span>מקדם חיכוך µ</span><input type="range" id="n2U" min="0" max="0.5" step="0.01" value="0"><output id="n2Uo"></output></label>
+   </div>
+   <div class="btns"><button data-n2="8,2,0">דוגמה 1: 2 ק"ג, 8N, בלי חיכוך</button><button data-n2="8,2,0.1">דוגמה 2: 2 ק"ג, 8N, µ = 0.1</button><button id="n2Go" class="pri">▶ 3 שניות של תנועה</button></div>
+   <div class="card" id="n2Out"></div>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+<section class="band page" id="nw-secex">
+ <div class="wrap two">
+  <div>
+   <h2>דוגמאות לחוק השני</h2>
+   <details open><summary><span class="qno">1</span> עגלה בעלת מסה 2 ק"ג מונחת על משטח אופקי נטול חיכוך. כוח אופקי בן 8 ניוטון מושך את העגלה במשך 3 שניות. חשבו: א. תאוצת העגלה ב. מהירותה כעבור 3 שניות ג. העתק העגלה</summary><div><b>פתרון מהמצגת:</b><br>א. <span class="m">F = ma ⇒ a = F/m = 8N / 2kg = 4 m/s²</span><br>ב. משוואות תאוצה: <span class="m">v = v₀ + at = 0 + 4 × 3 = 12 m/s</span><br>ג. משוואות תאוצה: <span class="m">x = v₀t + 0.5at² = 0 + 0.5 × 4 × 3² = 18m</span></div></details>
+   <details><summary><span class="qno">2</span> ארגז בעל מסה של 2 ק"ג נמשך על ידי כוח אופקי בן 8 ניוטון. מקדם החיכוך בין המשטח לארגז הוא 0.1. מהי תאוצת הארגז?</summary><div><b>פתרון מהמצגת:</b><br>ציר Y: ΣFy = 0, למעלה = למטה: <span class="m">N = mg = 19.6N</span><br>ציר X תנועה: <span class="m">ΣFx = ma</span>, <span class="m">ΣFx = F − f = F − µN = 8 − 0.1 × 19.6 = 6N</span><br><span class="m">a = ΣFx/m = 6N / 2kg = 3 m/s²</span> בכיוון התנועה<div class="note">8 − 1.96 = 6.04N, שעוגל במצגת ל־6N.</div></div></details>
+   <details><summary><span class="qno">3</span> נהג מכונית הנוסעת במהירות 90 קמ"ש לוחץ על הבלם. מקדם החיכוך בין הצמיגים לכביש בזמן העצירה הוא 0.8. א. מצאו את התאוצה ב. מה זמן העצירה? ג. מה מרחק העצירה?</summary><div><b>פתרון מהמצגת:</b><br>מכיוון שהנהג בולם, בציר X (כיוון התנועה) פועל רק כוח החיכוך על המכונית.<br>ציר Y: <span class="m">N = mg</span>. ציר X: <span class="m">ΣFx = ma = −µmg</span> ⇒ <span class="m">a = −µg = −0.8 × 9.8 ≈ −8 m/s²</span><br>נתונים: <span class="m">a = −8 m/s², v₀ = 90km/h = 25m/s, v = 0</span><br>זמן: <span class="m">v = v₀ + at ⇒ t = (v − v₀)/a = (0 − 25)/(−8) = 3.125 sec</span><br>מרחק: <span class="m">v² = v₀² + 2ax ⇒ x = (v² − v₀²)/2a = −25²/(2 × (−8)) ≈ 39m</span><div class="note">במצגת נכתב "−225/−16", אבל 25² = 625, ו־625/16 = 39.06 – כך שהתשובה 39m נכונה. בשאלה הסעיפים הם א. תאוצה ב. זמן ג. מרחק, ובפתרון הם מסומנים א. ו־ב.</div></div></details>
+  </div>
+  <div>
+   <div class="fig" id="nbFig" style="min-height:280px" aria-label="מכונית בולמת עד עצירה"><svg id="nbSvg"></svg></div>
+   <div class="ctl">
+    <label><span>מהירות התחלתית (קמ"ש)</span><input type="range" id="nbV" min="20" max="130" step="5" value="90"><output id="nbVo"></output></label>
+    <label><span>מקדם חיכוך µ</span><input type="range" id="nbU" min="0.1" max="1" step="0.05" value="0.8"><output id="nbUo"></output></label>
+   </div>
+   <div class="btns"><button data-nb="90,0.8">כמו בדוגמה 3</button><button id="nbGo" class="pri">▶ בלימה</button></div>
+   <div class="card" id="nbOut"></div>
+   <p class="note">ההדמיה מחשבת עם <span class="m">a = −µ·9.8</span> בלי עיגול. במצגת עוגל a ל־−8 m/s², ולכן שם יצא t = 3.125s ו־x ≈ 39m.</p>
+  </div>
+ </div>
+ <div class="wrap pager"></div>
+</section>
+
+
 </main>
 </div>
 <footer>
  <div class="wrap">
-  <p><b>מקורות:</b> כל התוכן באתר לקוח אך ורק מהמצגות שהועלו – "מימדים וגדלים" (מבוא למדעים – פיזיקה, ד"ר אסנת רוה), "כוחות 1: מדידת כוחות, וקטורים" (ד"ר אסנת רוה) ו"כוחות ווקטורים: זיהוי, פירוק וחישוב – צעד אחר צעד" (מצגת כוחות תוספת). ההדמיות מחשבות לפי הנוסחאות שבמצגות.</p>
+  <p><b>מקורות:</b> כל התוכן באתר לקוח אך ורק מהמצגות שהועלו – "מימדים וגדלים" (מבוא למדעים – פיזיקה, ד"ר אסנת רוה), "כוחות 1: מדידת כוחות, וקטורים" (ד"ר אסנת רוה) ו"כוחות ווקטורים: זיהוי, פירוק וחישוב – צעד אחר צעד" (מצגת כוחות תוספת) ו"כוחות 2: חוקי ניוטון" (ד"ר אסנת רוה). ההדמיות מחשבות לפי הנוסחאות שבמצגות.</p>
   <p style="margin:0">יחידות נוספות יתווספו עם החומר הבא.</p>
  </div>
 </footer>
@@ -1609,8 +1927,185 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
 }
 }
 
+
+/* ---------- NEWTON (כוחות 2) ---------- */
+{const FC='light-dark(#6b3fc9,#b79bff)',WC=C.r,NC='light-dark(#1f4fb8,#7ea6ff)',TC=C.x,fC=C.y;
+ const ht=(x,y,s,c=C.i,a='middle',sz=14,w=600)=>`<text x="${x}" y="${y}" text-anchor="${a==='start'?'end':a==='end'?'start':a}" style="fill:${c};font-size:${sz}px;font-weight:${w}" direction="rtl">${s}</text>`;
+ const boxS=(x,y,w,h,lab,fill='light-dark(#e9e2d3,#2a3550)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:${fill};stroke:light-dark(#b9ad95,#4a5a80)" stroke-width="1.5"/>`+(lab?ht(x+w/2,y+h/2+5,lab,C.i,'middle',13):'');
+ const ground=(W,y)=>{let o=ln(0,y,W,y,C.m,2);for(let x=8;x<W;x+=16)o+=ln(x,y,x-9,y+9,C.m,1);return o};
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" style="fill:${C.i}"/>`;
+ const fz=(v,n=2)=>r2(v,n);
+ const pageAct=id=>document.getElementById(id)?.classList.contains('act');
+ const seg=(sel,attr,fn)=>{document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset[attr])}))};
+
+ /* intro: three states */
+ {const el=$('#niFig'),s=$('#niSvg');let st=0,t0=performance.now(),raf=null;
+  const CAP=['<b>מנוחה:</b> הגוף לא זז. שקול הכוחות עליו אפס – <span class="m">ΣF = 0</span> (חוק ראשון).','<b>מהירות קבועה בקו ישר:</b> המהירות לא משתנה. שקול הכוחות אפס – <span class="m">ΣF = 0</span> (חוק ראשון).','<b>מהירות משתנה:</b> פועל על הגוף כוח שקול – <span class="m">ΣF ≠ 0</span> (חוק שני). החוק השלישי יכול להתקיים בשני המצבים.'];
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const t=(performance.now()-t0)/1000,gy=H*.68;let x;
+   if(st===0)x=W*.5;else if(st===1)x=((t*90)%(W+160))-80;else{const T=t%4;x=-60+0.5*70*T*T}
+   let o=ground(W,gy)+boxS(x-50,gy-60,100,60,'גוף');
+   if(st>0){for(let k=1;k<=3;k++)o+=ln(x-50-k*16,gy-20-k*8,x-58-k*16-(st===2?k*6:0),gy-20-k*8,C.m,2)}
+   const v=st===0?0:st===1?90:70*(t%4);o+=ht(W/2,34,st===0?'v = 0':st===1?'v קבועה':'v משתנה',C.n,'middle',18,700);
+   o+=txt(W/2,58,st===2?'ΣF ≠ 0':'ΣF = 0',st===2?C.r:C.n,'middle',16);
+   if(st===2)o+=arrow(x+50,gy-30,x+120,gy-30,FC,4)+txt(x+128,gy-36,'ΣF',FC,'start',14);
+   s.innerHTML=o;$('#niCap').innerHTML=CAP[st];if(st>0&&pageAct('nw-intro')&&!reduce)raf=requestAnimationFrame(draw);else raf=null};
+  seg('#niB button','ni',v=>{st=+v;t0=performance.now();cancelAnimationFrame(raf);draw()});watch(el,()=>draw());addEventListener('hashchange',()=>setTimeout(()=>{cancelAnimationFrame(raf);draw()},40));draw()}
+
+ /* first law: horse vs friction */
+ {const el=$('#n1Fig'),s=$('#n1Svg'),F=$('#n1F'),f=$('#n1f');let v=0,x=0,raf=null,last=0;
+  const step=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;const Fv=+F.value,fv=+f.value;let fr,net;
+   if(v<=0.01){if(Fv<=fv){v=0;fr=Fv;net=0}else{fr=fv;net=Fv-fv}}else{fr=fv;net=Fv-fv}
+   v=Math.max(0,v+net*dt*1.2);x+=v*dt;draw(fr,net);if(pageAct('nw-first')&&!reduce)raf=requestAnimationFrame(step);else raf=null};
+  const draw=(fr,net)=>{if(fr===undefined){const Fv=+F.value,fv=+f.value;if(v<=0.01){fr=Math.min(Fv,fv);net=Fv>fv?Fv-fv:0}else{fr=fv;net=Fv-fv}}const W=el.clientWidth,H=el.clientHeight;if(!W)return;const gy=H*.72,cx=W*.5,sc=Math.min(1.8,(W*.36)/100);
+   let o=ground(W,gy);const off=(x*2)%40;for(let k=-1;k<W/40+1;k++)o+=ln(k*40-off,gy+16,k*40-off+18,gy+16,C.l,3);
+   o+=boxS(cx-55,gy-62,110,48,'עגלה')+`<circle cx="${cx-30}" cy="${gy-9}" r="9" style="fill:${C.m}"/><circle cx="${cx+30}" cy="${gy-9}" r="9" style="fill:${C.m}"/>`;
+   const Fv=+F.value;if(Fv>0)o+=arrow(cx+55,gy-38,cx+55+Fv*sc,gy-38,FC,4)+ht(cx+55+Fv*sc/2,gy-50,'כוח הסוס '+Fv+'N',FC,'middle',13);
+   if(fr>0)o+=arrow(cx-55,gy-38,cx-55-fr*sc,gy-38,fC,4)+ht(cx-55-fr*sc/2,gy-50,'כוח החיכוך '+fz(fr,0)+'N',fC,'middle',13);
+   o+=txt(W/2,34,`ΣF = ${fz(net,0)}N`,net?C.r:C.n,'middle',18)+ht(W/2,58,v<=0.01?(net?'יוצאת ממנוחה':'מנוחה'):net>0?'המהירות גדלה':net<0?'המהירות קטנה':'מהירות קבועה בקו ישר',C.i,'middle',15);
+   s.innerHTML=o;
+   $('#n1Out').innerHTML=net===0?`<b>שקול הכוחות אפס</b> – הגוף ${v<=0.01?'נשאר במנוחה':'ממשיך במהירות קבועה'} (החוק הראשון).`:`<b>שקול הכוחות שונה מאפס</b> (<span class="m">ΣF = ${fz(net,0)}N</span>) – המהירות משתנה, ואין שיווי משקל.`};
+  const run=()=>{$('#n1Fo').textContent=F.value+'N';$('#n1fo').textContent=f.value+'N';if(!raf&&pageAct('nw-first')&&!reduce){last=performance.now();raf=requestAnimationFrame(step)}else if(reduce)draw()};
+  F.oninput=f.oninput=run;
+  document.querySelectorAll('[data-n1]').forEach(b=>b.onclick=()=>{const[a,c,m]=b.dataset.n1.split(',').map(Number);F.value=a;f.value=c;v=m?60:0;run()});
+  watch(el,()=>draw());addEventListener('hashchange',()=>setTimeout(()=>{cancelAnimationFrame(raf);raf=null;run();draw()},40));run();draw()}
+
+ /* yes/no + pick-one practice */
+ const pick=(box,items,opts)=>{box.innerHTML=items.map((it,i)=>`<div class="card eqi" data-i="${i}"><p class="qt">${it[0]}</p><div class="btns">${(opts||it[2]).map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="qfb"></div></div>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const card=b.closest('.eqi'),it=items[+card.dataset.i],ok=+b.dataset.k===it[1];card.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');const fb=card.querySelector('.qfb');fb.className='qfb '+(ok?'ok':'no');fb.innerHTML=(ok?'<b>נכון.</b> ':'<b>לא בדיוק.</b> ')+it[3]})};
+ pick($('#eqQ'),[
+  ['מכונית נוסעת 80 קמ"ש',0,null,'מהירות קבועה – שקול הכוחות אפס, ולכן שיווי משקל.'],
+  ['אצן מאט בתחילת עלייה',1,null,'המהירות משתנה, ולכן שקול הכוחות אינו אפס – אין שיווי משקל.'],
+  ['אצן מאט עד לעצירה',1,null,'המהירות משתנה (קטנה), ולכן אין שיווי משקל.'],
+  ['עגלה נשענת על אבן ואינה מידרדרת במדרון',0,null,'העגלה במנוחה – שקול הכוחות אפס, ולכן שיווי משקל.'],
+  ['עגלה מידרדרת במדרון',1,null,'מהירות העגלה משתנה בזמן ההידרדרות, ולכן אין שיווי משקל.']],['כן, שיווי משקל','לא']);
+ const p3=[['הכוח שהמתאמנים מפעילים על המשקולות','הכוח שהמשקולות מפעילות על המתאמנים'],['הכוח שהמתאמן מפעיל על הכדור','הכוח שהכדור מפעיל על המתאמן'],['הכוח שהמתאמנת מפעילה על הבר','הכוח שהבר מפעיל על המתאמנת'],['הכוח שהמתאמנת מפעילה על רגל ימין','הכוח שרגל ימין מפעילה על המתאמנת'],['הכוח שהקבוצה מצד ימין מפעילה על הקבוצה מצד שמאל','הכוח שהקבוצה מצד שמאל מפעילה על הקבוצה מצד ימין'],['הכוח שהאב מפעיל על העגלה','הכוח שהעגלה מפעילה על האב']];
+ pick($('#prQ'),p3.map((p,i)=>{const wrong=p3[(i+2)%p3.length][1];const o=i%2?[wrong,p[1]]:[p[1],wrong];return [p[0],i%2?1:0,o,`כוח התגובה: <b>${p[1]}</b> – שווה בגודלו והפוך בכיוונו, ופועל על הגוף השני.`]}));
+
+ /* third law pairs */
+ {const el=$('#n3Fig'),s=$('#n3Svg');let sc=0,split=false;
+  const SC=[{a:'יד',b:'משענת',fa:'F₁',fb:'F',dir:'v',cap:'היד מפעילה על המשענת כוח <span class="m">F</span> כלפי מטה, והמשענת מפעילה על היד כוח <span class="m">F₁</span> כלפי מעלה. <span class="m">F₁ = −F</span>.'},
+   {a:'ילדה',b:'מדרכה',fa:'כוח המדרכה',fb:'כוח הילדה',dir:'v',cap:'כאשר הילדה דוחפת את המדרכה כלפי מטה, המדרכה דוחפת אותה כלפי מעלה – כך מנתרים.'},
+   {a:'מתאמנת',b:'עגלה',fa:'−F',fb:'F',dir:'h',cap:'הכוח שהמתאמנת מפעילה על העגלה מסומן F, והכוח שהעגלה מפעילה על המתאמנת מסומן −F. הם פועלים על גופים שונים ולכן <b>אינם מאפסים זה את זה</b>.'},
+   {a:'זבוב',b:'פיל',fa:'הכוח של הפיל',fb:'הכוח של הזבוב',dir:'h',sa:.35,sb:1.6,cap:'לפי החוק השלישי הכוחות <b>שווים</b>: הכוח שמפעיל הפיל שווה בגודלו והפוך בכיוונו לזה שמפעיל הזבוב. אותו כוח מעיף את הזבוב, אבל מהווה רק "זבוב" בשביל הפיל.'}];
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const c=SC[sc];let o='';const L=c.dir==='v'?Math.min(64,H*.18):Math.min(90,W*.16),gap=split?(c.dir==='v'?Math.min(60,H*.16):Math.min(150,W*.2)):0;
+   if(c.dir==='v'){const cx=W/2,my=H*.54;const ay=my-36-gap/2,by=my+6+gap/2;
+    o+=boxS(cx-70,ay-40,140,50,c.a,'light-dark(#e6ecfb,#22305a)')+boxS(cx-90,by,180,50,c.b);
+    o+=arrow(cx+30,by+5,cx+30,by+5+L,FC,4)+ht(cx+40,by+5+L,c.fb,FC,'start',13);
+    o+=arrow(cx-30,ay+5,cx-30,ay+5-L,NC,4)+ht(cx-40,ay+5-L+10,c.fa,NC,'end',13);
+    if(split)o+=ln(20,my-8,W-20,my-8,C.l,1.5,'6 6')+ht(W-24,my-16,'שרטוט 1: על '+c.a,C.m,'end',12)+ht(W-24,my+12,'שרטוט 2: על '+c.b,C.m,'end',12)}
+   else{const cy=H*.58;const sa=c.sa||1,sb=c.sb?(W<500?1.25:c.sb):1;const aw=70*sa,bw=90*sb,ah=60*sa,bh=70*sb;const ax=W/2-gap/2-aw,bx=W/2+gap/2;
+    o+=ground(W,cy+Math.max(ah,bh)/2+8);
+    o+=boxS(ax,cy-ah/2,aw,ah,sa<.6?'':c.a,'light-dark(#e6ecfb,#22305a)')+boxS(bx,cy-bh/2,bw,bh,sb>1.2?'':c.b);if(sb>1.2)o+=ht(bx+bw/2,cy-bh/2+22,c.b,C.i,'middle',14);if(sa<.6)o+=ht(ax+aw/2,cy-ah/2-8,c.a,C.i,'middle',13);
+    o+=arrow(bx+bw/2,cy+6,bx+bw/2+L,cy+6,FC,4)+ht(bx+bw/2+L/2,cy+28,c.fb,FC,'middle',12);
+    o+=arrow(ax+aw/2,cy,ax+aw/2-L,cy,NC,4)+ht(ax+aw/2-L/2,cy+24,c.fa,NC,'middle',12);
+    if(split)o+=ln(W/2,30,W/2,H-20,C.l,1.5,'6 6')}
+   o+=ht(W/2,30,split?'כל כוח פועל על גוף אחר – לא מחברים אותם':'כוח פעולה וכוח תגובה: שווים בגודל, הפוכים בכיוון',C.n,'middle',14,700);
+   s.innerHTML=o;$('#n3Cap').innerHTML=c.cap};
+  seg('#n3B button','n3',v=>{sc=+v;draw()});$('#n3Split').onclick=()=>{split=!split;$('#n3Split').textContent=split?'איחוד לשרטוט אחד':'פיצול לשני שרטוטים';draw()};watch(el,draw);draw()}
+
+ /* types of forces */
+ {const el=$('#ntFig'),s=$('#ntSvg');let sc=0;const on={W:1,N:1,T:1,f:1};
+  const DEF={W:'<b>W = mg</b> – כוח המשיכה המופעל על הגוף על ידי כדה"א. כיוונו כלפי כדה"א.',N:'<b>N</b> – הכוח שמפעיל המשטח על הגוף. תמיד מאונך למשטח.',T:'<b>T</b> – מתיחות: כוח שמפעיל חוט (חבל, כבל, קפיץ) על הגוף הקשור אליו.',f:'<b>f</b> – כוח החיכוך: פועל בין המשטח לגוף ששואף לנוע, ומתנגד לכיוון התנועה.'};
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;let o='';const L=Math.min(80,H*.22);
+   if(sc===0){const gy=H*.7,cx=W/2,cy=gy-35;o+=ground(W,gy)+boxS(cx-50,gy-70,100,70,'גוף');
+    if(on.W)o+=arrow(cx,cy,cx,cy+L,WC,4)+txt(cx+8,cy+L,'W=mg',WC,'start',14);if(on.N)o+=arrow(cx,cy,cx,cy-L,NC,4)+txt(cx+8,cy-L+8,'N',NC,'start',15);
+    if(on.T)o+=ln(cx+50,cy,W-10,cy,C.m,2)+arrow(cx,cy,cx+L*1.2,cy,TC,4)+txt(cx+L*1.2,cy-10,'T',TC,'middle',15);if(on.f)o+=arrow(cx,cy+8,cx-L,cy+8,fC,4)+txt(cx-L-6,cy+12,'f',fC,'end',15);o+=dot(cx,cy)}
+   else if(sc===1){const a=rad(22),x0=W*.08,y0=H*.85,x1=W*.92,y1=y0-(x1-x0)*Math.tan(a);o+=`<polygon points="${x0},${y0} ${x1},${y0} ${x1},${y1}" style="fill:light-dark(#efe7d6,#1f2a44);stroke:${C.m}"/>`;
+    const px=W*.55,py=y0-(px-x0)*Math.tan(a);const ux=Math.cos(a),uy=-Math.sin(a),nx=-Math.sin(a),ny=-Math.cos(a);const cx=px+nx*32,cy=py+ny*32;
+    o+=`<g transform="translate(${px},${py}) rotate(${-22})"><rect x="-45" y="-64" width="90" height="64" rx="10" style="fill:light-dark(#e9e2d3,#2a3550);stroke:light-dark(#b9ad95,#4a5a80)" stroke-width="1.5"/></g>`;
+    if(on.W)o+=arrow(cx,cy,cx,cy+L,WC,4)+txt(cx+8,cy+L,'W=mg',WC,'start',14);if(on.N)o+=arrow(cx,cy,cx+nx*L,cy+ny*L,NC,4)+txt(cx+nx*L-8,cy+ny*L,'N',NC,'end',15);
+    if(on.T)o+=ln(cx+ux*45,cy+uy*45,x1,y1-30,C.m,2)+arrow(cx,cy,cx+ux*L*1.1,cy+uy*L*1.1,TC,4)+txt(cx+ux*L*1.1+6,cy+uy*L*1.1-6,'T',TC,'start',15);
+    if(on.f)o+=arrow(cx,cy,cx-ux*L,cy-uy*L,fC,4)+txt(cx-ux*L-6,cy-uy*L+14,'f',fC,'end',15);o+=dot(cx,cy)+ht(W/2,30,'N מאונך למשטח',NC,'middle',14,700)}
+   else{const cx=W/2,top=26,cy=H*.6;o+=ln(cx-60,top,cx+60,top,C.m,3)+ln(cx,top,cx,cy-30,C.m,2)+`<circle cx="${cx}" cy="${cy-14}" r="14" style="fill:light-dark(#e6ecfb,#22305a);stroke:${C.m}"/>`+boxS(cx-22,cy,44,56,'');
+    if(on.T)o+=arrow(cx,cy+20,cx,cy+20-L,TC,4)+txt(cx+10,cy+20-L+10,'T',TC,'start',15);if(on.W)o+=arrow(cx,cy+20,cx,cy+20+L,WC,4)+txt(cx+10,cy+20+L,'W=mg',WC,'start',14);o+=dot(cx,cy+20)}
+   s.innerHTML=o;const show=sc===2?['W','T']:['W','N','T','f'];$('#ntCap').innerHTML=show.filter(k=>on[k]).map(k=>`<p>${DEF[k]}</p>`).join('')||'<p class="muted">בחרו כוח להצגה.</p>';
+   document.querySelectorAll('#ntF button').forEach(b=>{b.hidden=!show.includes(b.dataset.ntf)})};
+  seg('#ntS button','nts',v=>{sc=+v;draw()});document.querySelectorAll('#ntF button').forEach(b=>b.onclick=()=>{on[b.dataset.ntf]^=1;b.classList.toggle('on',!!on[b.dataset.ntf]);draw()});watch(el,draw);draw()}
+
+ /* combo first+third */
+ {const el=$('#ncFig'),s=$('#ncSvg'),E=$('#ncE');let sc=0;
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;let o='';const e=+E.value;$('#ncEo').textContent=e===0?'0':(e>0?e+'N למטה':(-e)+'N למעלה');
+   const m=[50,3,2][sc],mg=m*9.8;const k=Math.min(.42,(H*.3)/Math.max(mg,mg+12));const Lw=sc===0?Math.min(H*.3,110):Math.max(30,mg*(sc===2?4:2.2));
+   const cx=W/2,cy=H*.52;
+   if(sc===0){o+=ln(cx-60,20,cx+60,20,C.m,3)+ln(cx,20,cx,cy-24,C.m,2)+`<circle cx="${cx}" cy="${cy-10}" r="14" style="fill:light-dark(#e6ecfb,#22305a);stroke:${C.m}"/>`+boxS(cx-22,cy+4,44,52,'');
+    o+=arrow(cx,cy+28,cx,cy+28-Lw,TC,4)+txt(cx+10,cy+28-Lw+12,'T = 490N',TC,'start',14)+arrow(cx,cy+28,cx,cy+28+Lw*.95,WC,4)+txt(cx+10,cy+28+Lw*.9,'mg = 490N',WC,'start',14)+dot(cx,cy+28);
+    $('#ncOut').innerHTML='חוק ראשון: הילד במנוחה, <span class="m">ΣF = 0</span> ⇒ <span class="m">T = mg = 50 × 9.8 = 490N</span>. את T מפעיל החבל.'}
+   else if(sc===1){const gy=H*.55;o+=`<rect x="${cx-130}" y="${gy}" width="260" height="14" rx="4" style="fill:light-dark(#c9b99a,#4a5a80)"/>`+ln(cx-110,gy+14,cx-110,H-10,C.m,4)+ln(cx+110,gy+14,cx+110,H-10,C.m,4);
+    o+=boxS(cx-34,gy-48,68,48,'חתול');const L=70;o+=arrow(cx,gy-24,cx,gy-24-L,NC,4)+txt(cx+10,gy-24-L+12,'N = 29.4N',NC,'start',13)+arrow(cx+18,gy-24,cx+18,gy-24+L,WC,4)+txt(cx+28,gy+40,'mg = 29.4N',WC,'start',13)+dot(cx,gy-24);
+    o+=arrow(cx-60,gy+7,cx-60,gy+7+L*.8,FC,3,1)+ht(cx-70,gy+7+L*.8,'על השולחן: 29.4N למטה',FC,'end',12);
+    $('#ncOut').innerHTML='חוק ראשון: <span class="m">N = mg = 3 × 9.8 = 29.4N</span>. חוק שלישי: החתול מפעיל על השולחן 29.4N כלפי מטה (מקווקו).'}
+   else{const by=cy;const N=mg+e;o+=`<path d="M${cx-70},${by+40} q30,-20 70,-14 q40,6 70,14 l0,30 l-140,0z" style="fill:light-dark(#f1d7c2,#5a4636)"/>`+boxS(cx-55,by-6,110,24,'')+ht(cx+62,by+12,'משקולת 2kg',C.i,'start',13);
+    const s1=3.2;o+=arrow(cx,by+6,cx,by+6-N*s1,NC,4)+txt(cx+10,by+6-N*s1+12,'N = '+fz(N,1)+'N',NC,'start',14)+arrow(cx-20,by+6,cx-20,by+6+mg*s1,WC,4)+txt(cx-28,by+6+mg*s1,'mg = 19.6N',WC,'end',13);
+    if(e>0)o+=arrow(cx+30,by-30-e*s1,cx+30,by-6,FC,4)+txt(cx+40,by-24-e*s1/2,e+'N',FC,'start',14);if(e<0)o+=arrow(cx+30,by+6,cx+30,by+6+e*s1,FC,4)+txt(cx+40,by+e*s1,-e+'N',FC,'start',14);o+=dot(cx,by+6);
+    $('#ncOut').innerHTML=e===0?'<span class="m">N = mg = 2 × 9.8 = 19.6N</span>':e>0?`כוח נוסף למטה: <span class="m">N = mg + ${e} = ${fz(N,1)}N</span>`:`כוח נוסף למעלה: <span class="m">N + ${-e} = mg ⇒ N = ${fz(N,1)}N</span>`}
+   o+=ht(W/2,H-12,'כוחות כלפי מעלה = כוחות כלפי מטה',C.n,'middle',13,700);s.innerHTML=o};
+  seg('#ncB button','nc',v=>{sc=+v;$('#ncExt').hidden=sc!==2;draw()});E.oninput=draw;watch(el,draw);draw()}
+
+ /* friction */
+ {const el=$('#nfFig'),s=$('#nfSvg'),g=$('#nfgFig'),gs=$('#nfgSvg'),F=$('#nfF'),Mm=$('#nfM');let mu=.8,v=0,x=0,raf=null,last=0;
+  const st=()=>{const m=+Mm.value,N=m*9.8,fmax=mu*N,fd=fmax*.85,Fv=+F.value;const moving=v>0.01||Fv>fmax;const fr=moving?Math.min(fd,Fv+(v>0.01?fd:0)):Fv;return{m,N,fmax,fd,Fv,moving,fr:moving?fd:Fv}};
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const S=st(),gy=H*.72,cx=W*.58,sc=Math.min(3,(W*.25)/40);let o=ground(W,gy);
+   const off=(x*3)%40;for(let k=-1;k<W/40+1;k++)o+=ln(k*40-off,gy+16,k*40-off+18,gy+16,C.l,3);
+   const bw=60+S.m*6;o+=boxS(cx-bw/2,gy-58,bw,46,S.m+' ק"ג')+`<circle cx="${cx-bw/2+16}" cy="${gy-8}" r="8" style="fill:${C.m}"/><circle cx="${cx+bw/2-16}" cy="${gy-8}" r="8" style="fill:${C.m}"/>`;
+   o+=`<circle cx="${cx-bw/2-34}" cy="${gy-86}" r="12" style="fill:light-dark(#e6ecfb,#22305a);stroke:${C.m}"/>`+ln(cx-bw/2-34,gy-74,cx-bw/2-34,gy-36,C.m,3)+ln(cx-bw/2-34,gy-36,cx-bw/2-44,gy,C.m,3)+ln(cx-bw/2-34,gy-36,cx-bw/2-22,gy,C.m,3)+ln(cx-bw/2-34,gy-62,cx-bw/2,gy-40,C.m,3);
+   if(S.Fv>0)o+=arrow(cx+bw/2,gy-36,cx+bw/2+S.Fv*sc,gy-36,FC,4)+txt(cx+bw/2+S.Fv*sc+6,gy-32,'F = '+S.Fv+'N',FC,'start',13);
+   if(S.fr>0)o+=arrow(cx-bw/2,gy-20,cx-bw/2-S.fr*sc,gy-20,fC,4)+txt(cx-bw/2-S.fr*sc/2,gy+36,'f = '+fz(S.fr,1)+'N',fC,'middle',13);
+   o+=ht(W/2,30,S.moving?'העגלה בתנועה – חיכוך דינמי (קבוע)':'העגלה במנוחה – חיכוך סטטי = הכוח הנגדי',S.moving?C.r:C.n,'middle',14,700);s.innerHTML=o;
+   $('#nfFo').textContent=S.Fv+'N';$('#nfMo').textContent=S.m+' ק"ג';
+   $('#nfOut').innerHTML=`<span class="m">N = mg = ${S.m} × 9.8 = ${fz(S.N)}N</span><br>החיכוך הסטטי המקסימלי: <span class="m">f = µN = ${mu} × ${fz(S.N)} = ${fz(S.fmax)}N</span><br>`+(S.moving?'הכוח גדול מהחיכוך הסטטי – העגלה זזה. אחרי תחילת התנועה יש צורך בפחות כוח.':`הכוח קטן מ־${fz(S.fmax)}N – העגלה לא זזה, והחיכוך הסטטי שווה לכוח שמפעיל הילד (${S.Fv}N).`);
+   const GW=g.clientWidth,GH=g.clientHeight;if(GW){const m0=36,X=v=>m0+v/40*(GW-2*m0),Y=v=>GH-m0-v/Math.max(30,S.fmax*1.3)*(GH-2*m0);let q=ln(m0,GH-m0,GW-12,GH-m0,C.m,1.2)+ln(m0,GH-m0,m0,12,C.m,1.2)+ht(GW-14,GH-m0+22,'הכוח המופעל',C.m,'end',12)+ht(m0+6,22,'f',C.m,'start',13);
+    const xs=Math.min(40,S.fmax);q+=`<path d="M${X(0)},${Y(0)} L${X(xs)},${Y(xs)}" style="stroke:${fC};fill:none" stroke-width="3"/>`;if(S.fmax<40)q+=ln(X(S.fmax),Y(S.fmax),X(S.fmax),Y(S.fd),fC,1.5,'4 4')+`<path d="M${X(S.fmax)},${Y(S.fd)} L${X(40)},${Y(S.fd)}" style="stroke:${fC};fill:none" stroke-width="3"/>`+ht(X(Math.min(39,S.fmax+2)),Y(S.fd)+18,'חיכוך דינמי',fC,'start',12)+txt(X(S.fmax),Y(S.fmax)-8,fz(S.fmax)+'N',fC,'middle',12);
+    q+=ht(X(xs/2)-4,Y(xs/2)-10,'סטטי',fC,'end',12)+`<circle cx="${X(S.Fv)}" cy="${Y(S.fr)}" r="6" style="fill:${FC}"/>`;gs.innerHTML=q}};
+  const step=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;const S=st();if(S.Fv>S.fmax||v>0.01){v=Math.max(0,v+(S.Fv-S.fd)*dt*0.8);if(S.Fv<=S.fd&&v<0.05)v=0}x+=v*dt*8;draw();if(pageAct('nw-friction')&&!reduce&&(v>0.01||S.Fv>S.fmax))raf=requestAnimationFrame(step);else raf=null};
+  const run=()=>{if(!raf&&!reduce&&pageAct('nw-friction')){last=performance.now();raf=requestAnimationFrame(step)}draw()};
+  F.oninput=()=>{if(+F.value===0)v=0;run()};Mm.oninput=()=>{v=0;run()};seg('#nfU button','mu',val=>{mu=+val;v=0;run()});watch(el,draw);watch(g,draw);addEventListener('hashchange',()=>setTimeout(run,40));draw()}
+
+ /* friction problems */
+ {const el=$('#npFig'),s=$('#npSvg'),M=$('#npM'),U=$('#npU'),F=$('#npF'),A=$('#npA');let sc=0;
+  const PR=[{m:3,u:.8,g:9.8,t:'עגלה 3 ק"ג, µ = 0.8 (סטטי). איזה כוח יזיז אותה?'},{m:9,u:.6,g:9.8,t:'עגלה 9 ק"ג במהירות קבועה, µ = 0.6.'},{m:400,u:.5,g:9.8,t:'מכונית 400 ק"ג במהירות קבועה, µ = 0.5.'},{m:4,F:10,a:30,g:10,rest:1,t:'גוף 4 ק"ג, F = 10N בזווית 30°, הגוף לא זז (g = 10).'},{m:40,F:140,a:40,g:9.8,t:'עגלה 40 ק"ג, F = 140N בזווית 40°, מהירות קבועה.'}];
+  const setP=i=>{sc=i;const p=PR[i];M.value=p.m;if(p.u!=null)U.value=p.u;if(p.F!=null){F.value=p.F;A.value=p.a}$('#npUl').hidden=i>=3;$('#npFl').hidden=$('#npAl').hidden=i<3;draw()};
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const p=PR[sc],m=+M.value,u=+U.value,g=p.g;$('#npMo').textContent=m;$('#npUo').textContent=u;$('#npFo').textContent=F.value+'N';$('#npAo').textContent=A.value+'°';
+   const gy=H*.74,cx=W/2,cy=gy-36;let o=ground(W,gy)+boxS(cx-55,gy-72,110,72,m+' ק"ג');const L=Math.min(76,H*.24);let out='';
+   if(sc<3){const N=m*g,f=u*N;o+=arrow(cx,cy,cx,cy-L,NC,4)+txt(cx+8,cy-L+10,'N',NC,'start',15)+arrow(cx,cy,cx,cy+L,WC,4)+txt(cx+8,cy+L,'mg',WC,'start',15)+arrow(cx,cy,cx+L*1.2,cy,FC,4)+txt(cx+L*1.2,cy-10,'F',FC,'middle',15)+arrow(cx,cy+10,cx-L*1.2,cy+10,fC,4)+txt(cx-L*1.2-6,cy+14,'f',fC,'end',15)+dot(cx,cy);
+    out=`<p class="muted">${sc===PR.indexOf(p)&&m===p.m&&u===p.u?p.t:'ערכים שבחרת'}</p>ציר Y מנוחה: <span class="m">N = mg = ${m} × ${g} = ${fz(N)}N</span><br>ציר X: <span class="m">F = f = µN = ${u} × ${fz(N)} = ${fz(f)}N</span><br><b>F = ${fz(f)}N</b>`}
+   else{const Fv=+F.value,a=rad(+A.value),Fy=Fv*Math.sin(a),Fx=Fv*Math.cos(a),N=m*g-Fy;const k=L*1.4/Math.max(Fv,1);
+    o+=arrow(cx,cy,cx+Fx*k*.9+0.01,cy-Fy*k*.9,FC,4)+txt(cx+Fx*k*.9+8,cy-Fy*k*.9,'F',FC,'start',15)+ln(cx,cy,cx+Fx*k*.9,cy,FC,1.5,'5 5')+ln(cx+Fx*k*.9,cy,cx+Fx*k*.9,cy-Fy*k*.9,FC,1.5,'5 5')+txt(cx+30,cy+16,A.value+'°',C.m,'start',12);
+    o+=arrow(cx,cy,cx,cy-L,NC,4)+txt(cx-8,cy-L+10,'N',NC,'end',15)+arrow(cx,cy,cx,cy+L,WC,4)+txt(cx+8,cy+L,'mg',WC,'start',15)+arrow(cx,cy+10,cx-L*1.1,cy+10,fC,4)+txt(cx-L*1.1-6,cy+14,'f',fC,'end',15)+dot(cx,cy);
+    out=`<p class="muted">${p.t}</p>פירוק: <span class="m">Fy = F·sin${A.value}° = ${fz(Fy)}N</span>, <span class="m">Fx = F·cos${A.value}° = ${fz(Fx)}N</span><br>ציר Y: <span class="m">N + Fy = mg ⇒ N = ${fz(m*g)} − ${fz(Fy)} = ${fz(N)}N</span>`+(sc===3?`<br>לפי החוק השלישי, הגוף מפעיל על השולחן <b>${fz(N)}N כלפי מטה</b>.`:`<br>ציר X: <span class="m">f = Fx = ${fz(Fx)}N</span><br><span class="m">µ = f/N = ${fz(Fx)} / ${fz(N)} = ${fz(Fx/N,3)}</span>`)+(N<0?'<br><b>N שלילי – הכוח מרים את הגוף מהשולחן.</b>':'')}
+   s.innerHTML=o;$('#npOut').innerHTML=out};
+  seg('#npB button','np',v=>setP(+v));[M,U,F,A].forEach(i=>i.oninput=draw);watch(el,draw);setP(0)}
+
+ /* second law */
+ {const el=$('#n2Fig'),s=$('#n2Svg'),F=$('#n2F'),M=$('#n2M'),U=$('#n2U');let t=0,raf=null,t0=0;
+  const calc=()=>{const Fv=+F.value,m=+M.value,u=+U.value,N=m*9.8,f=u*N,net=Math.max(0,Fv-f),a=net/m;return{Fv,m,u,N,f,net,a}};
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const c=calc(),gy=H*.68;const xm=.5*c.a*9,scale=Math.min((W-200)/Math.max(18,xm),20);const px=60+.5*c.a*t*t*scale;
+   let o=ground(W,gy);const bw=56+c.m*4;for(let k=0;k<=3;k++){const xx=60+.5*c.a*k*k*scale+bw/2;if(xx<W-10)o+=ln(xx,gy+6,xx,gy+18,C.m,1.5)+txt(xx,gy+34,k+'s',C.m,'middle',11)}
+   o+=boxS(px,gy-50,bw,50,c.m+'kg');const cy=gy-25,cx=px+bw/2;if(c.Fv>0)o+=arrow(px+bw,cy,px+bw+c.Fv*6,cy,FC,4)+txt(px+bw+c.Fv*6+6,cy+5,'F',FC,'start',14);if(c.f>0)o+=arrow(px,cy,px-c.f*6,cy,fC,4)+txt(px-c.f*6-6,cy+5,'f',fC,'end',14);
+   o+=txt(W/2,30,`t = ${fz(t,1)}s   v = ${fz(c.a*t,1)} m/s   x = ${fz(.5*c.a*t*t,1)} m`,C.n,'middle',15);s.innerHTML=o;
+   $('#n2Fo').textContent=c.Fv+'N';$('#n2Mo').textContent=c.m+'kg';$('#n2Uo').textContent=c.u;
+   $('#n2Out').innerHTML=(c.u?`ציר Y: <span class="m">N = mg = ${fz(c.N)}N</span>, <span class="m">f = µN = ${fz(c.f)}N</span><br>ציר X: <span class="m">ΣFx = F − f = ${fz(c.Fv-c.f)}N</span><br>`:'בלי חיכוך: <span class="m">ΣF = F</span><br>')+(c.Fv>c.f?`<span class="m">a = ΣF/m = ${fz(c.net)} / ${c.m} = ${fz(c.a)} m/s²</span><br>אחרי 3 שניות: <span class="m">v = at = ${fz(c.a*3)} m/s</span>, <span class="m">x = 0.5at² = ${fz(.5*c.a*9)} m</span>`:'<b>הכוח לא גדול מהחיכוך – אין תאוצה.</b>')};
+  const step=now=>{t=Math.min(3,(now-t0)/1000);draw();if(t<3&&pageAct('nw-second'))raf=requestAnimationFrame(step);else raf=null};
+  $('#n2Go').onclick=()=>{cancelAnimationFrame(raf);t=0;if(reduce){t=3;draw();return}t0=performance.now();raf=requestAnimationFrame(step)};
+  [F,M,U].forEach(i=>i.oninput=()=>{t=0;draw()});document.querySelectorAll('[data-n2]').forEach(b=>b.onclick=()=>{const[a,c,d]=b.dataset.n2.split(',');F.value=a;M.value=c;U.value=d;t=0;draw()});watch(el,draw);draw()}
+
+ /* braking */
+ {const el=$('#nbFig'),s=$('#nbSvg'),V=$('#nbV'),U=$('#nbU');let t=0,raf=null,t0=0;
+  const calc=()=>{const v0=+V.value/3.6,u=+U.value,a=u*9.8,T=v0/a,X=v0*v0/(2*a);return{v0,u,a,T,X}};
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const c=calc(),gy=H*.66,x0=70,k=(W-170)/Math.max(c.X,40);const tt=Math.min(t,c.T),x=c.v0*tt-.5*c.a*tt*tt,v=c.v0-c.a*tt;
+   let o=`<rect x="0" y="${gy}" width="${W}" height="30" style="fill:light-dark(#d9d3c6,#2a3550)"/>`;for(let d=0;d<=c.X+10;d+=10){const xx=x0+50+d*k;if(xx<W)o+=ln(xx,gy+15,xx+8,gy+15,'light-dark(#fff,#8899bb)',2)}
+   o+=ln(x0+50+c.X*k,gy-50,x0+50+c.X*k,gy+30,C.r,1.5,'5 5')+txt(x0+50+c.X*k,gy+48,fz(c.X,1)+'m',C.r,'middle',13);
+   const cx=x0+x*k;o+=`<rect x="${cx}" y="${gy-34}" width="70" height="24" rx="8" style="fill:${NC}"/><rect x="${cx+14}" y="${gy-50}" width="38" height="18" rx="6" style="fill:${NC};opacity:.8"/><circle cx="${cx+16}" cy="${gy-8}" r="8" style="fill:${C.i}"/><circle cx="${cx+54}" cy="${gy-8}" r="8" style="fill:${C.i}"/>`;
+   if(v>0.01)o+=arrow(cx+35,gy-22,cx+35-50,gy-22,fC,4)+txt(cx-20,gy-30,'f',fC,'end',14);
+   o+=txt(W/2,30,`t = ${fz(tt,2)}s   v = ${fz(v*3.6,0)} km/h   x = ${fz(x,1)}m`,C.n,'middle',15);s.innerHTML=o;
+   $('#nbVo').textContent=V.value+' קמ"ש';$('#nbUo').textContent=U.value;
+   $('#nbOut').innerHTML=`<span class="m">v₀ = ${V.value}km/h = ${fz(c.v0)} m/s</span><br><span class="m">a = −µg = −${c.u} × 9.8 = −${fz(c.a)} m/s²</span><br>זמן עצירה: <span class="m">t = (0 − v₀)/a = ${fz(c.T)} s</span><br>מרחק עצירה: <span class="m">x = −v₀²/2a = ${fz(c.X,1)} m</span>`};
+  const step=now=>{t=(now-t0)/1000;draw();if(t<calc().T&&pageAct('nw-secex'))raf=requestAnimationFrame(step);else raf=null};
+  $('#nbGo').onclick=()=>{cancelAnimationFrame(raf);t=0;if(reduce){t=99;draw();return}t0=performance.now();raf=requestAnimationFrame(step)};
+  [V,U].forEach(i=>i.oninput=()=>{t=0;draw()});document.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.nb.split(',');V.value=a;U.value=c;t=0;draw()});watch(el,draw);draw()}
+}
+
 /* ---------- LEARN (A): chapters, quiz pages, meta pages ---------- */
-{const CH=[{id:1,t:'גדלים ויחידות פיזיקליות',p:['dim-intro','dim-units']},{id:2,t:'יחידות מידה והמרות',p:['dim-prefix','dim-convert','dim-sci']},{id:3,t:'מסה ומשקל',p:['dim-mass','dim-g']},{id:4,t:'נפח וצפיפות',p:['dim-volume','dim-density']},{id:5,t:'מדידת כוחות, וקטורים',p:['force','mark','line','trig','decomp','space','examples']},{id:6,t:'זיהוי, פירוק וחישוב',p:['film','lab','toolbox']}];
+{const CH=[{id:1,t:'גדלים ויחידות פיזיקליות',p:['dim-intro','dim-units']},{id:2,t:'יחידות מידה והמרות',p:['dim-prefix','dim-convert','dim-sci']},{id:3,t:'מסה ומשקל',p:['dim-mass','dim-g']},{id:4,t:'נפח וצפיפות',p:['dim-volume','dim-density']},{id:5,t:'מדידת כוחות, וקטורים',p:['force','mark','line','trig','decomp','space','examples']},{id:6,t:'מצגת התוספת: זיהוי, פירוק וחישוב',p:['film','lab','toolbox']},{id:7,t:'חוק ראשון ושלישי',p:['nw-intro','nw-first','nw-third']},{id:8,t:'סוגי כוחות וחיכוך',p:['nw-types','nw-combo','nw-friction','nw-fricprob']},{id:9,t:'החוק השני של ניוטון',p:['nw-second','nw-secex']}];
  window.ATLAS={CH};
  const units=[...document.querySelectorAll('aside .unit')];
  CH.forEach(c=>{const last=document.getElementById(c.p[c.p.length-1]);const sec=document.createElement('section');sec.className='band page quizpg';sec.id='quiz-'+c.id;sec.dataset.ch=c.id;
@@ -1626,7 +2121,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
 }
 
 /* ---------- SKIN: waves, banners, colour-coding ---------- */
-{const GC=['#4054d6','#2d9cdb','#7b4bd6','#c73a6b','#234a9e','#0e7490'];
+{const GC=['#4054d6','#2d9cdb','#7b4bd6','#c73a6b','#234a9e','#0e7490','#9d2f5f','#5b4fc4','#1f6f9f'];
  const wave=(seed)=>{let sd=seed*9301+49297;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const W=1200,H=420,ph=rnd()*6,amp=50+rnd()*40,base=H*.62;let o=`<svg class="wave" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wg${seed}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#bfe0ff" stop-opacity=".1"/><stop offset=".75" stop-color="#7fd4ff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></linearGradient><linearGradient id="wf${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".35"/><stop offset=".3" stop-color="#0a3a8f" stop-opacity=".5"/><stop offset="1" stop-color="#041434" stop-opacity="0"/></linearGradient><linearGradient id="wm${seed}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs>`;
   const y=(x,k)=>base+amp*Math.sin(x/210+ph+k*.075)+amp*.45*Math.sin(x/97+ph*1.7+k*.05)-k*5.5+(x/W)*-40;
   let top='';for(let x=0;x<=W;x+=16)top+=(x?'L':'M')+x+','+y(x,0).toFixed(1);
@@ -1644,7 +2139,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  const hh=document.querySelector('.hhero');if(hh)hh.insertAdjacentHTML('afterbegin',wave(3));
  const cnt=s=>document.querySelectorAll(s).length;
  $('#stats').innerHTML=[[lessonsL.length,'שיעורים',GC[0]],[cnt('.fig')+cnt('.ladder')+cnt('.chain'),'הדמיות ואנימציות',GC[1]],[cnt('details')+cnt('#quiz .q'),'שאלות תרגול',GC[2]],[3,'מצגות מקור',GC[3]]].map(([n,l,c])=>`<div class="stat" style="--gc:${c}"><i></i><b>${n}</b><span>${l}</span></div>`).join('');
- const UC=[['#dim-intro','גדלים ויחידות פיזיקליות','מהו גודל פיזיקלי, הגדלים היסודיים, יחידת מידה, סימול ושגיאת מדידה'],['#dim-prefix','יחידות מידה והמרות','קידומות, שיטת מעבר היחידות ורישום אקספוננציאלי'],['#dim-mass','מסה ומשקל','מסה מול משקל, W = m·g ותאוצת הכובד g בכדור הארץ, בירח ובמאדים'],['#dim-volume','נפח וצפיפות','נפח, מצבי צבירה וצפיפות ρ = m/V'],['#force','כוחות 1','מהו כוח, סימון כוח, שקול כוחות, טריגונומטריה, פירוק וחיבור כוחות, דוגמאות פתורות'],['#film','כוחות 2 (תוספת)','זיהוי, פירוק וחישוב: סרטון צעד אחר צעד, שיטת הטבלה וארגז הכלים']];
+ const UC=[['#dim-intro','גדלים ויחידות פיזיקליות','מהו גודל פיזיקלי, הגדלים היסודיים, יחידת מידה, סימול ושגיאת מדידה'],['#dim-prefix','יחידות מידה והמרות','קידומות, שיטת מעבר היחידות ורישום אקספוננציאלי'],['#dim-mass','מסה ומשקל','מסה מול משקל, W = m·g ותאוצת הכובד g בכדור הארץ, בירח ובמאדים'],['#dim-volume','נפח וצפיפות','נפח, מצבי צבירה וצפיפות ρ = m/V'],['#force','כוחות 1','מהו כוח, סימון כוח, שקול כוחות, טריגונומטריה, פירוק וחיבור כוחות, דוגמאות פתורות'],['#film','מצגת התוספת לכוחות','זיהוי, פירוק וחישוב: סרטון צעד אחר צעד, שיטת הטבלה וארגז הכלים'],['#nw-intro','כוחות 2: חוקי ניוטון','חוק ראשון ושלישי, סוגי כוחות, חיכוך, בעיות תנועה עם חיכוך והחוק השני ΣF = m·a']];
  $('#units').innerHTML=UC.map(([h,t,d],i)=>`<a class="ucard" href="${h}" style="--gc:${GC[i]}"><span class="ubig">${i+1}</span><b>${t}</b><span>${d}</span></a>`).join('');
 }
 
@@ -1672,12 +2167,12 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  const fmtD=s=>{const[y,m,d]=s.split('-');return `${+d}.${+m}`};
  const curStreak=()=>(S.st.last===today()||S.st.last===addDays(-1))?S.st.streak:0;
  const lessons=CH.flatMap(c=>c.p);const chOf=pid=>CH.find(c=>c.p.includes(pid));
- const GCOL={1:'#4054d6',2:'#2d9cdb',3:'#7b4bd6',4:'#c73a6b',5:'#234a9e',6:'#0e7490'};
+ const GCOL={1:'#4054d6',2:'#2d9cdb',3:'#7b4bd6',4:'#c73a6b',5:'#234a9e',6:'#0e7490',7:'#9d2f5f',8:'#5b4fc4',9:'#1f6f9f'};
  const pname=id=>document.querySelector(`aside a[href="#${id}"]`)?.textContent.trim()||id;
  /* toast */
  let tt=null;const toast=(msg,warm)=>{const t=$('#toast');t.textContent=msg;t.className='on'+(warm?' warm':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',2600)};
  /* badges */
- const BD=[['first','צעד ראשון','סיימת את השיעור הראשון','star'],['ch1','פרק 1 הושלם','גדלים ויחידות פיזיקליות','book'],['ch2','פרק 2 הושלם','יחידות מידה והמרות','book'],['ch3','פרק 3 הושלם','מסה ומשקל','book'],['ch4','פרק 4 הושלם','נפח וצפיפות','book'],['ch5','פרק 5 הושלם','כוחות 1','book'],['ch6','פרק 6 הושלם','כוחות 2 (תוספת)','book'],['perfect','ציון מושלם','100% במבחן פרק','trophy'],['match','מתאים מושלם','התאמה מלאה בלי אף טעות','link'],['streak3','רצף 3 ימים','למדת 3 ימים ברצף','flame'],['streak7','שבוע רצוף','למדת 7 ימים ברצף','flame'],['review5','חוזרת מנוסה','5 תשובות נכונות בחזרה מרווחת','repeat'],['pts100','100 נקודות','צברת 100 נקודות','star'],['hl','מדגישה','הדגשה ראשונה בטקסט','pen']];
+ const BD=[['first','צעד ראשון','סיימת את השיעור הראשון','star'],['ch1','פרק 1 הושלם','גדלים ויחידות פיזיקליות','book'],['ch2','פרק 2 הושלם','יחידות מידה והמרות','book'],['ch3','פרק 3 הושלם','מסה ומשקל','book'],['ch4','פרק 4 הושלם','נפח וצפיפות','book'],['ch5','פרק 5 הושלם','כוחות 1','book'],['ch6','פרק 6 הושלם','מצגת התוספת','book'],['ch7','פרק 7 הושלם','חוק ראשון ושלישי','book'],['ch8','פרק 8 הושלם','סוגי כוחות וחיכוך','book'],['ch9','פרק 9 הושלם','החוק השני של ניוטון','book'],['perfect','ציון מושלם','100% במבחן פרק','trophy'],['match','מתאים מושלם','התאמה מלאה בלי אף טעות','link'],['streak3','רצף 3 ימים','למדת 3 ימים ברצף','flame'],['streak7','שבוע רצוף','למדת 7 ימים ברצף','flame'],['review5','חוזרת מנוסה','5 תשובות נכונות בחזרה מרווחת','repeat'],['pts100','100 נקודות','צברת 100 נקודות','star'],['hl','מדגישה','הדגשה ראשונה בטקסט','pen']];
  const IC={star:'<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-1 .2V20a2 2 0 0 1 2-2h4z"/>',trophy:'<path d="M7 3h10v5a5 5 0 0 1-10 0zM5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M10 14h4v4h3v3H7v-3h3z"/>',link:'<path d="M9 15l6-6M8 11l-3 3a3 3 0 0 0 5 5l3-3M16 13l3-3a3 3 0 0 0-5-5l-3 3"/>',flame:'<path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 7-8 7-13z"/>',repeat:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',check:'<path d="M5 12l4 4 10-10"/>'};
  const svgI=(k,c='')=>`<svg viewBox="0 0 24 24" class="ico ${c}" aria-hidden="true">${IC[k]}</svg>`;
  const badge=id=>{if(S.badges[id])return;S.badges[id]=today();save();const b=BD.find(x=>x[0]===id);if(b)setTimeout(()=>toast('תג חדש: '+b[1],true),900)};
@@ -1745,13 +2240,41 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   ['A = 10N ב־40° ו־B = 6N ב־0°. מהו גודל השקול?',['15.09N','16N','4N','13.66N'],0,'Rx = 7.66 + 6 = 13.66N, Ry = 6.42 + 0 = 6.42N, ולכן R = √(13.66² + 6.42²) = 15.09N.'],
   ['איך מחשבים את גודל השקול הסופי?',['R = √(Rx² + Ry²)','R = Rx + Ry','R = Rx × Ry','R = Rx − Ry'],0,'גודל השקול הסופי: R = √(Rx² + Ry²), וכיוונו θ = tan⁻¹(|Ry| / |Rx|).'],
   ['במשיכת חבל, 100N ימינה ו־100N שמאלה. מה קורה?',['השקול 0N והגוף אינו משנה את תנועתו','השקול 200N','השקול 100N ימינה','הגוף נע שמאלה'],0,'Rx = 100 + (−100) = 0N. הכוח השקול הוא אפס, ולכן הגוף אינו משנה את תנועתו.'],
-  ['מזהים כוחות במבחן: על איזה גוף מסמנים את הכוח?',['אך ורק על הגוף שעליו הוא פועל','על הגוף שמפעיל אותו','על שני הגופים','על הקרקע'],0,'הכוח מסומן אך ורק על הגוף שעליו הוא פועל.']]};
+  ['מזהים כוחות במבחן: על איזה גוף מסמנים את הכוח?',['אך ורק על הגוף שעליו הוא פועל','על הגוף שמפעיל אותו','על שני הגופים','על הקרקע'],0,'הכוח מסומן אך ורק על הגוף שעליו הוא פועל.']],
+ 7:[
+  ['מתי מתמיד גוף במצב של מנוחה או תנועה במהירות קבועה בקו ישר?',['כאשר שקול הכוחות הפועלים עליו שווה לאפס','כאשר פועל עליו כוח יחיד','כאשר כוח החיכוך גדול מהכוח המופעל','כאשר מסתו קטנה'],0,'החוק הראשון: כאשר שקול הכוחות = אפס, הגוף מתמיד במנוחה או בתנועה במהירות קבועה בקו ישר.'],
+  ['מה צריך לעשות כדי לשמור על תנועה קצובה של עגלה?',['להפעיל כוח השווה לכוח החיכוך כל זמן התנועה','להפעיל כוח פעם אחת בהתחלה','להפעיל כוח גדול פי 2 מהחיכוך','לא להפעיל שום כוח'],0,'קיים כוח חיכוך המנוגד לכיוון הכוח שלנו, ולכן יש להפעיל כוח השווה לו משך כל זמן התנועה (ΣF = 0).'],
+  ['באיזה מהמצבים מתקיים שיווי משקל?',['מכונית נוסעת 80 קמ"ש','אצן מאט עד לעצירה','עגלה מידרדרת במדרון','אצן מאט בתחילת עלייה'],0,'מהירות קבועה – שקול הכוחות אפס – שיווי משקל. בשאר המצבים המהירות משתנה.'],
+  ['היד מפעילה על משענת הכיסא כוח F כלפי מטה. מה עושה המשענת?',['מפעילה על היד כוח שווה ל־F ומנוגד לו בכיוונו','לא מפעילה כוח','מפעילה כוח קטן יותר','מפעילה כוח גדול יותר באותו כיוון'],0,'החוק השלישי: כוח פעולה וכוח תגובה שווים בגודלם ומנוגדים בכיוונם.'],
+  ['מדוע לא ניתן לרשום F + (−F₁) = 0 עבור כוח הפעולה וכוח התגובה?',['כי הם פועלים על שני גופים שונים','כי הם לא שווים בגודל','כי הם באותו כיוון','כי אחד מהם הוא כוח חיכוך'],0,'שני הכוחות פועלים כל אחד על גוף אחר, ולכן לא ניתן לחשב ביניהם שקול – ואינם מאפסים זה את זה.'],
+  ['זבוב מתנגש בפיל. מי מפעיל כוח גדול יותר?',['הכוחות שווים בגודלם','הפיל','הזבוב','תלוי במהירות הזבוב'],0,'לפי החוק השלישי הכוח שמפעיל הפיל שווה בגודלו והפוך בכיוונו לזה שמפעיל הזבוב.'],
+  ['מתי המכניקה הניוטונית אינה תופסת?',['במהירויות קרובות למהירות האור ובגופים בסדר גודל של האטום','בגופים אסטרונומיים','בגופים שנעים לאט','בכל תנועה עם חיכוך'],0,'במהירויות קרובות למהירות האור צריך את תורת היחסות הפרטית, ובגופים בסדר גודל האטום את מכניקת הקוונטים.']],
+ 8:[
+  ['מה כיוונו של הכוח הנורמלי N?',['תמיד מאונך לפני המשטח','תמיד כלפי מטה','בכיוון התנועה','מנוגד לתנועה'],0,'N הוא כוח שמפעיל משטח על גוף הנמצא על פניו, וכיוונו מאונך למשטח.'],
+  ['מהו כוח המתיחות T?',['כוח שמועבר על ידי עצם היכול להימתח – חוט, חבל, קפיץ','כוח המשיכה של כדה"א','כוח שמפעיל משטח','הכוח המתנגד לתנועה'],0,'T – מתיחות החוט: כוח שמפעיל חוט (חבל, קפיץ) על הגוף הקשור אליו.'],
+  ['ילד בן 50 ק"ג תלוי בחבל במנוחה. מהו T?',['490N','50N','49N','500N'],0,'לפי החוק הראשון T = mg = 50 × 9.8 = 490N.'],
+  ['חתול בן 3 ק"ג יושב על שולחן. מהו הכוח שהשולחן מפעיל עליו?',['29.4N','3N','30.4N','9.8N'],0,'N = mg = 3 × 9.8 = 29.4N. ולפי החוק השלישי, החתול מפעיל 29.4N כלפי מטה על השולחן.'],
+  ['מהי הנוסחה לגודל כוח החיכוך?',['f = µN','f = mg','f = ma','f = N/µ'],0,'f = µN, כש־µ הוא מקדם החיכוך (0–1) ו־N הכוח הנורמלי.'],
+  ['איזה חיכוך גבוה יותר עבור אותו עצם על אותו משטח?',['החיכוך הסטטי','החיכוך הדינמי','הם תמיד שווים','תלוי במהירות'],0,'חיכוך סטטי גבוה קצת יותר מדינמי, ולכן לאחר תחילת התנועה יש צורך בפחות כוח.'],
+  ['עגלה 3 ק"ג, מקדם חיכוך סטטי 0.8. איזה כוח צריך כדי שתזוז?',['23.52N','29.4N','2.4N','37.5N'],0,'N = mg = 29.4N, F = f = µN = 0.8 × 29.4 = 23.52N.'],
+  ['על משטח אופקי, במנוחה או במהירות קבועה – מה קורה לחיכוך כשהמסה גדלה?',['החיכוך גדל, כי N = mg','החיכוך קטן','החיכוך לא משתנה','החיכוך מתאפס'],0,'על משטח אופקי N = mg, ולכן f = µmg גדל עם המסה.']],
+ 9:[
+  ['מה אומר החוק השני של ניוטון?',['סכום הכוחות על הגוף שווה למכפלת מסתו בתאוצתו','לכל כוח יש כוח תגובה','גוף מתמיד במנוחה','החיכוך מתנגד לתנועה'],0,'ΣF = m·a – סכום הכוחות שווה למכפלת המסה בתאוצה.'],
+  ['איך משתנה התאוצה כשהמסה גדלה והכוח קבוע?',['התאוצה קטנה – היא פרופורציונלית הפוך למסה','התאוצה גדלה','לא משתנה','מתאפסת'],0,'a = F/m: התאוצה פרופורציונלית לכוח ופרופורציונלית הפוך למסה.'],
+  ['עגלה 2 ק"ג ללא חיכוך נמשכת ב־8N. מהי תאוצתה?',['4 m/s²','16 m/s²','0.25 m/s²','10 m/s²'],0,'a = F/m = 8/2 = 4 m/s².'],
+  ['אותה עגלה (a = 4 m/s²) מתחילה ממנוחה. מה מהירותה אחרי 3 שניות?',['12 m/s','7 m/s','36 m/s','18 m/s'],0,'v = v₀ + at = 0 + 4 × 3 = 12 m/s.'],
+  ['ומה העתק העגלה אחרי 3 שניות?',['18m','12m','36m','6m'],0,'x = v₀t + 0.5at² = 0.5 × 4 × 9 = 18m.'],
+  ['ארגז 2 ק"ג נמשך ב־8N, מקדם חיכוך 0.1. מהי התאוצה?',['3 m/s²','4 m/s²','6 m/s²','1 m/s²'],0,'N = 19.6N, f = 1.96N, ΣFx = 8 − 1.96 ≈ 6N, a = 6/2 = 3 m/s².'],
+  ['מכונית בולמת, מקדם חיכוך 0.8. מהי התאוצה (כמו במצגת)?',['בערך −8 m/s²','−0.8 m/s²','+8 m/s²','−80 m/s²'],0,'בציר התנועה פועל רק החיכוך: ma = −µmg ⇒ a = −µg = −0.8 × 9.8 ≈ −8 m/s².']]};
  const M={1:[['גודל פיזיקלי','תכונה של עצם הניתנת למדידה'],['יחידת מידה','גודל מוסכם וקבוע המשמש למדידה'],['שגיאת מדידה','גבול המדידה של מכשיר'],['פיזיקה','חקר מבנה היקום והתהליכים המתרחשים בו'],['מדע','גישה שמחפשת סדר וחוקיות בעולם']],
   2:[['קילו (k)','10³'],['מילי (m)','10⁻³'],['מיקרו (µ)','10⁻⁶'],['ג\'יגה (G)','10⁹'],['סנטי (c)','10⁻²'],['נאנו (n)','10⁻⁹']],
   3:[['מסה','כמות החומר'],['משקל','כוח המשיכה המופעל על מסה'],['g','תאוצת הכובד'],['ניוטון','יחידת המשקל'],['מאזני כפות','מכשיר למדידת מסה'],['מד־כוח','מכשיר למדידת כוח או משקל']],
   4:[['נפח','המקום שהחומר תופס'],['צפיפות','מסה ליחידת נפח'],['1 מ"ל','1 סמ"ק'],['1 ליטר','1000 סמ"ק'],['מצבי צבירה','מוצק, נוזל וגז']],
   5:[['נקודת הפעלה','מרכז המסה של הגוף'],['שקול כוחות','כוח המבטא את הפעולה המשותפת של כמה כוחות'],['וקטור','גודל פיזיקלי עם גודל וכיוון'],['sin α','ניצב מול הזווית ÷ יתר'],['cos α','ניצב ליד הזווית ÷ יתר'],['ניוטון (N)','יחידת המידה של כוח']],
-  6:[['Fx','F × cos(α)'],['Fy','F × sin(α)'],['Rx','ΣFx – סכום עמודת X'],['Ry','ΣFy – סכום עמודת Y'],['R','√(Rx² + Ry²)'],['θ','tan⁻¹(|Ry| / |Rx|)']]};
+  6:[['Fx','F × cos(α)'],['Fy','F × sin(α)'],['Rx','ΣFx – סכום עמודת X'],['Ry','ΣFy – סכום עמודת Y'],['R','√(Rx² + Ry²)'],['θ','tan⁻¹(|Ry| / |Rx|)']],
+  7:[['חוק ראשון','חוק ההתמדה: ΣF = 0'],['חוק שלישי','חוק פעולה ותגובה'],['שיווי משקל','שקול הכוחות על הגוף הוא אפס'],['כוח תגובה','שווה לכוח הפעולה ומנוגד לו בכיוונו'],['תורת היחסות הפרטית','מהירויות קרובות למהירות האור'],['מכניקת הקוונטים','גופים בסדר גודל של האטום']],
+  8:[['W = mg','כוח המשיכה של כדה"א, כיוונו כלפי כדה"א'],['N','כוח שמפעיל משטח על גוף, מאונך למשטח'],['T','מתיחות: כוח שמפעיל חוט על הגוף הקשור אליו'],['f','כוח החיכוך, מתנגד לכיוון התנועה'],['µ','מקדם החיכוך, ערכו 0–1'],['חיכוך סטטי','עצם במנוחה, גדל עם הכוח הנגדי']],
+  9:[['ΣF = m·a','החוק השני של ניוטון'],['a = F/m','התאוצה פרופורציונלית לכוח והפוך למסה'],['v = v₀ + at','המהירות אחרי זמן t'],['x = v₀t + 0.5at²','ההעתק אחרי זמן t'],['a = −µg','תאוצת מכונית בבלימה'],['v² = v₀² + 2ax','קשר בין מהירות להעתק']]};
  const qById={};Object.entries(Q).forEach(([c,a])=>a.forEach((q,i)=>qById[`q${c}-${i}`]={id:`q${c}-${i}`,ch:+c,q:q[0],o:q[1],a:q[2],ex:q[3]}));
  let sd=12345;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
  const qCard=(q,mode)=>{const order=shuf(q.o.map((t,i)=>i));return `<div class="card qq" data-q="${q.id}" data-mode="${mode}" style="--gc:${GCOL[q.ch]}"><p class="qt">${esc(q.q)}</p><div class="qo">${order.map(i=>`<button data-o="${i}">${esc(q.o[i])}</button>`).join('')}</div><div class="qfb" aria-live="polite"></div></div>`};
