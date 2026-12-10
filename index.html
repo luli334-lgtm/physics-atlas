@@ -664,6 +664,7 @@ aside button.cat{width:calc(100% - 12px);border:0;cursor:pointer;text-align:star
 aside button.cat:hover{background:var(--tint)}
 aside button.cat[aria-expanded=true]{background:var(--head);color:light-dark(#fff,#0b1220)}
 aside .cat .chev{width:18px;height:18px;margin-inline-start:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+aside button.cat.hascur:not([aria-expanded=true])::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--warm);order:2}
 aside .cat[aria-expanded=true] .chev{transform:rotate(180deg)}
 aside .catb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
 aside .catb>div{overflow:hidden;min-height:0}
@@ -1851,7 +1852,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   let n=c.nextElementSibling;const mv=[];while(n&&!n.classList.contains('cat')){mv.push(n);n=n.nextElementSibling}
   c.replaceWith(g);g.append(btn,body);const inner=document.createElement('div');body.append(inner);mv.forEach(x=>inner.append(x));
   btn.onclick=()=>{const o=btn.getAttribute('aria-expanded')!=='true';side.querySelectorAll('.catg>.cat').forEach(b=>b.setAttribute('aria-expanded','false'));btn.setAttribute('aria-expanded',o)}});
- const openCur=()=>{const id=location.hash.slice(1)||'home';const a=[...side.querySelectorAll('.catb a')].find(a=>a.getAttribute('href')==='#'+id&&!a.classList.contains('sh'))||side.querySelector(`.catb a[href="#${id}"]`);if(!a)return;const b=a.closest('.catg').querySelector('.cat');side.querySelectorAll('.catg>.cat').forEach(x=>x.setAttribute('aria-expanded',x===b?'true':'false'))};
+ const openCur=()=>{const id=location.hash.slice(1)||'home';const a=[...side.querySelectorAll('.catb a')].find(a=>a.getAttribute('href')==='#'+id&&!a.classList.contains('sh'))||side.querySelector(`.catb a[href="#${id}"]`);if(!a){side.querySelectorAll('.catg>.cat').forEach(x=>x.classList.remove('hascur'));return}const b=a.closest('.catg').querySelector('.cat');side.querySelectorAll('.catg>.cat').forEach(x=>x.classList.toggle('hascur',x===b))};
  addEventListener('hashchange',openCur);openCur();}
 /* ---------- ROUTER + SIDEBAR ---------- */
 {const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('aside a')];const mob=()=>matchMedia('(max-width:1000px)').matches;
