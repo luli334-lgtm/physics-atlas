@@ -711,6 +711,13 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;fo
 .utf .card{display:grid;gap:6px;padding:16px 18px}
 .utf b.m{font-size:20px;color:var(--head);unicode-bidi:plaintext;text-align:right}
 .utf span{color:var(--mute);font-size:14.5px}
+.utf details.card{display:block;cursor:pointer}
+.utf summary{list-style:none;display:grid;gap:6px}
+.utf summary::-webkit-details-marker{display:none}
+.utf .tap{font-style:normal;font-size:12.5px;color:var(--acc)}
+.utf details[open] .tap{display:none}
+.utf .vars{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:4px;font-size:15px}
+.utf .vars b.m{font-size:16px;display:inline-block;min-width:44px}
 </style>
 </head>
 <body>
@@ -1671,12 +1678,12 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;fo
 
   <h3 class="sec-h">הנוסחאות</h3>
   <div class="utf">
-   <div class="card"><b class="m">ρ = m / V</b><span>ומכאן גם <span class="m">m = ρ·V</span> ו־<span class="m">V = m/ρ</span></span></div>
-   <div class="card"><b class="m">W = m × g</b><span>המסה תמיד ב־kg, המשקל יוצא בניוטון</span></div>
-   <div class="card"><b class="m">ΣF = m·a</b><span>החוק השני: <span class="m">a = ΣF/m</span></span></div>
-   <div class="card"><b class="m">f = µN</b><span>על משטח אופקי <span class="m">N = mg</span></span></div>
-   <div class="card"><b class="m">Fx = F·cos α &nbsp; Fy = F·sin α</b><span>פירוק כוח לרכיבים</span></div>
-   <div class="card"><b class="m">v = v₀ + at &nbsp; x = v₀t + 0.5at²</b><span>משוואות תאוצה מהדוגמאות</span></div>
+   <details class="card"><summary><b class="m">ρ = m / V</b><span>ומכאן גם <span class="m">m = ρ·V</span> ו־<span class="m">V = m/ρ</span></span><i class="tap">לחצו להסבר המשתנים</i></summary><ul class="vars"><li><b class="m">ρ</b> צפיפות</li><li><b class="m">m</b> מסה</li><li><b class="m">V</b> נפח</li></ul></details>
+   <details class="card"><summary><b class="m">W = m × g</b><span>המסה תמיד ב־kg, המשקל יוצא בניוטון</span><i class="tap">לחצו להסבר המשתנים</i></summary><ul class="vars"><li><b class="m">W</b> משקל (N)</li><li><b class="m">m</b> מסה (kg)</li><li><b class="m">g</b> תאוצת הכובד</li></ul></details>
+   <details class="card"><summary><b class="m">ΣF = m·a</b><span>החוק השני: <span class="m">a = ΣF/m</span></span><i class="tap">לחצו להסבר המשתנים</i></summary><ul class="vars"><li><b class="m">ΣF</b> הכוח השקול</li><li><b class="m">m</b> מסה</li><li><b class="m">a</b> תאוצה</li></ul></details>
+   <details class="card"><summary><b class="m">f = µN</b><span>על משטח אופקי <span class="m">N = mg</span></span><i class="tap">לחצו להסבר המשתנים</i></summary><ul class="vars"><li><b class="m">f</b> כוח חיכוך</li><li><b class="m">µ</b> מקדם חיכוך</li><li><b class="m">N</b> הכוח הנורמלי</li></ul></details>
+   <details class="card"><summary><b class="m">Fx = F·cos α &nbsp; Fy = F·sin α</b><span>פירוק כוח לרכיבים</span><i class="tap">לחצו להסבר המשתנים</i></summary><ul class="vars"><li><b class="m">F</b> הכוח</li><li><b class="m">α</b> הזווית</li><li><b class="m">Fx, Fy</b> רכיבי הכוח בצירים</li></ul></details>
+   <details class="card"><summary><b class="m">v = v₀ + at &nbsp; x = v₀t + 0.5at²</b><span>משוואות תאוצה מהדוגמאות</span><i class="tap">לחצו להסבר המשתנים</i></summary><ul class="vars"><li><b class="m">v₀</b> מהירות התחלתית</li><li><b class="m">v</b> מהירות</li><li><b class="m">a</b> תאוצה</li><li><b class="m">t</b> זמן</li><li><b class="m">x</b> מיקום</li></ul></details>
   </div>
   <p class="note">כל הערכים לקוחים מהמצגות "מימדים וגדלים", "כוחות 1" ו"כוחות 2". ההמרות 1m = 100cm, 1m = 1,000mm ו־1cm = 10mm נגזרות מטבלת הקידומות, והיחס 3.6 מהדוגמה 90 קמ"ש = 25m/s. במצגת "מימדים וגדלים" יש טעות: בתרגיל 3 כתוב m = 0.085g, וצריך להיות 0.085kg.</p>
  </div>
