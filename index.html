@@ -684,6 +684,33 @@ aside .cat[aria-expanded=true]+.catb{grid-template-rows:1fr}
 .eqi button.wrong{background:light-dark(#fdeaea,rgba(229,72,77,.16));border-color:#e5484d;color:light-dark(#a3262b,#ff9a9d)}
 [hidden]{display:none!important}
 .topbar b::before{background:url(icon.svg) center/cover,linear-gradient(135deg,#0d2b5e,#1f4fb8)!important}
+.utabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);margin:8px 0 14px}
+.utabs button{border:0;background:transparent;border-radius:10px;min-height:40px;padding:6px 16px;font-weight:600;color:var(--mute)}
+.utabs button.on{background:var(--bg);color:var(--head);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.utscroll{overflow-x:auto;border-radius:20px;background:var(--glass);border:1px solid var(--gb);box-shadow:var(--sh);-webkit-overflow-scrolling:touch}
+table.ut{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;font-size:15.5px}
+.ut th,.ut td{padding:13px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.45}
+.ut tr:last-child>*{border-bottom:0}
+.ut thead th{font:600 16px var(--hf);color:var(--gc,var(--head));border-bottom:3px solid var(--gc,var(--line));background:color-mix(in srgb,var(--gc,transparent) 7%,transparent);white-space:nowrap}
+.ut tbody th{font:600 15px var(--hf);color:var(--head);white-space:nowrap;position:sticky;right:0;background:var(--bg);z-index:1}
+.ut thead th:first-child{position:sticky;right:0;background:var(--bg);z-index:2}
+.ut td.m{text-align:right}
+.ut b.m{font-size:18px;color:var(--head)}
+.ut2{min-width:0}
+.ut2 thead th{color:var(--head);border-bottom-color:var(--head)}
+.utc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.utc .card{border-top:4px solid var(--gc);padding:14px 16px}
+.utc h4{margin:0 0 8px;color:var(--gc)}
+.utc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.utc li .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.utc .ex{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.utc li{unicode-bidi:plaintext;text-align:right}
+.utc .ex{text-align:right;display:block!important}
+.utc .ex .m{display:inline;font-size:inherit;color:inherit}
+.utf{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.utf .card{display:grid;gap:6px;padding:16px 18px}
+.utf b.m{font-size:20px;color:var(--head);unicode-bidi:plaintext;text-align:right}
+.utf span{color:var(--mute);font-size:14.5px}
 </style>
 </head>
 <body>
@@ -1591,6 +1618,69 @@ aside .cat[aria-expanded=true]+.catb{grid-template-rows:1fr}
 </section>
 
 
+<section class="band page meta" id="units-table" data-chip="סיכום לכל הקורס">
+ <div class="wrap">
+  <h2>טבלת יחידות והמרות</h2>
+  <p class="lead2">כל הגדלים והיחידות שמופיעים במצגות, במקום אחד. בפיזיקה למדידה יש משמעות רק עם ציון יחידת המידה, ובנוסחאות מציבים <b>מסה תמיד בק"ג</b>.</p>
+  <div class="utabs" id="utTabs"><button data-ut="0" class="on">מימדים וגדלים</button><button data-ut="1">כוחות</button></div>
+  <div class="utw" data-utp="0"><div class="utscroll"><table class="ut">
+   <thead><tr><th></th><th style="--gc:#4054d6">זמן</th><th style="--gc:#2d9cdb">אורך</th><th style="--gc:#7b4bd6">מסה</th><th style="--gc:#c73a6b">נפח</th><th style="--gc:#9d2f5f">צפיפות</th><th style="--gc:#0e7490">טמפרטורה</th></tr></thead>
+   <tbody>
+    <tr><th>סימן</th><td><b class="m">t</b></td><td><b class="m">L</b> (גובה: h)</td><td><b class="m">m</b></td><td><b class="m">V</b></td><td><b class="m">ρ</b> (רו)</td><td><b class="m">T</b></td></tr>
+    <tr><th>מה זה?</th><td>גודל יסודי</td><td>גודל יסודי</td><td>כמות החומר, לא תלויה במקום (גודל יסודי)</td><td>המקום שהחומר תופס</td><td>כמה מסה יש בכל יחידת נפח (מסה סגולית)</td><td>חום הגוף או החומר</td></tr>
+    <tr><th>יחידה בנוסחאות</th><td class="m">sec (s)</td><td class="m">m</td><td class="m">kg</td><td class="m">cm³</td><td class="m">g/cm³</td><td class="m">K</td></tr>
+    <tr><th>יחידות נוספות</th><td><bdi>ms, min, hr</bdi>, יום</td><td class="m">mm, cm, km</td><td><bdi>mg, g</bdi>, טון</td><td class="m">mL, L</td><td>–</td><td class="m">°C</td></tr>
+    <tr><th>איך מזהים</th><td><bdi>sec / min / hr / ms</bdi></td><td><bdi>m, cm, mm, km</bdi> – בלי חזקה</td><td><bdi>g / kg</bdi> / טון</td><td>יש "מעוקב" (³) או ליטר / mL</td><td>יש "חלקי" ( / ) בין מסה לנפח</td><td><bdi>°C</bdi> או <bdi>K</bdi></td></tr>
+   </tbody></table></div></div>
+  <div class="utw" data-utp="1" hidden><div class="utscroll"><table class="ut">
+   <thead><tr><th></th><th style="--gc:#234a9e">כוח / משקל</th><th style="--gc:#2d9cdb">תאוצת הכובד</th><th style="--gc:#5b4fc4">מהירות</th><th style="--gc:#1f6f9f">תאוצה</th><th style="--gc:#7b4bd6">זווית</th><th style="--gc:#c73a6b">מקדם חיכוך</th></tr></thead>
+   <tbody>
+    <tr><th>סימן</th><td><b class="m">F</b> / <b class="m">W</b> (וגם N, T, f)</td><td><b class="m">g</b></td><td><b class="m">v</b></td><td><b class="m">a</b></td><td><b class="m">α</b></td><td><b class="m">µ</b></td></tr>
+    <tr><th>מה זה?</th><td>דחיפה או משיכה בין גופים; משקל = כוח המשיכה על מסה</td><td>כדה"א 9.8, ירח 1.6–1.62, מאדים 3.7</td><td>כמה דרך עוברים בכל יחידת זמן</td><td>קצב שינוי המהירות</td><td>הזווית בין הכוח לציר X</td><td>תלוי בסוג המשטח, בין 0 ל־1</td></tr>
+    <tr><th>יחידה בנוסחאות</th><td class="m">N</td><td class="m">m/s²</td><td class="m">m/s</td><td class="m">m/s²</td><td class="m">°</td><td>ללא יחידות</td></tr>
+    <tr><th>יחידות נוספות</th><td class="m">N = kg·m/s²</td><td>–</td><td class="m">km/h (קמ"ש)</td><td>–</td><td>–</td><td>–</td></tr>
+    <tr><th>איך מזהים</th><td>N (ניוטון)</td><td>m/s² והערך 9.8</td><td>אורך חלקי זמן</td><td>חלקי זמן <b>בריבוע</b> (s²)</td><td>° ליד הכוח בשרטוט</td><td>מספר בלי יחידה</td></tr>
+   </tbody></table></div></div>
+  <p class="muted">בטלפון אפשר לגלול את הטבלה הצידה.</p>
+
+  <h3 class="sec-h">המרות חשובות</h3>
+  <p class="muted">מיחידה גדולה לקטנה <b>מכפילים</b>, מיחידה קטנה לגדולה <b>מחלקים</b>.</p>
+  <div class="utc">
+   <div class="card" style="--gc:#4054d6"><h4>זמן</h4><ul><li>1 יום = 24 שעות</li><li><span class="m">1hr = 60min</span></li><li><span class="m">1min = 60sec</span></li><li><span class="m">1hr = 3,600sec</span></li><li><span class="m">1sec = 1,000ms</span></li></ul><p class="ex">שעה וחצי = <span class="m">5,400sec</span></p></div>
+   <div class="card" style="--gc:#2d9cdb"><h4>אורך</h4><ul><li><span class="m">1km = 1,000m</span></li><li><span class="m">1m = 100cm</span></li><li><span class="m">1m = 1,000mm</span></li><li><span class="m">1cm = 10mm</span></li><li><span class="m">1km = 100,000cm</span></li></ul><p class="ex"><span class="m">2.4km = 2,400m</span></p></div>
+   <div class="card" style="--gc:#7b4bd6"><h4>מסה</h4><ul><li>1 טון = <span class="m">1,000kg</span></li><li><span class="m">1kg = 1,000g</span></li><li><span class="m">1g = 1,000mg</span></li><li><span class="m">1kg = 10⁶mg</span></li></ul><p class="ex"><span class="m">500g = 0.5kg</span></p></div>
+   <div class="card" style="--gc:#c73a6b"><h4>נפח</h4><ul><li><span class="m">1L = 1,000cm³</span></li><li><span class="m">1L = 1,000mL</span></li><li><span class="m">1mL = 1cm³</span></li></ul><p class="ex"><span class="m">234cm³ = 0.234L</span></p></div>
+   <div class="card" style="--gc:#5b4fc4"><h4>מהירות</h4><ul><li><span class="m">1 m/s = 3.6 km/h</span></li><li>מ־<bdi>km/h</bdi> ל־<bdi>m/s</bdi>: מחלקים ב־3.6</li><li>מ־<bdi>m/s</bdi> ל־<bdi>km/h</bdi>: מכפילים ב־3.6</li></ul><p class="ex"><span class="m">90km/h = 25m/s</span></p></div>
+   <div class="card" style="--gc:#0e7490"><h4>טמפרטורה</h4><ul><li><span class="m">T(K) = T(°C) + 273</span></li><li>מ־<bdi>°C</bdi> ל־<bdi>K</bdi>: מוסיפים 273</li><li>מ־<bdi>K</bdi> ל־<bdi>°C</bdi>: מחסירים 273</li></ul><p class="ex"><span class="m">36.8°C = 309.8K</span></p></div>
+  </div>
+
+  <h3 class="sec-h">קידומות</h3>
+  <div class="utscroll"><table class="ut ut2">
+   <thead><tr><th>קידומת</th><th>סימון</th><th>חזקה של 10</th><th>פירוש</th></tr></thead>
+   <tbody>
+    <tr><td>ג'יגה</td><td class="m">G</td><td class="m">10⁹</td><td class="m">1,000,000,000</td></tr>
+    <tr><td>מגה</td><td class="m">M</td><td class="m">10⁶</td><td class="m">1,000,000</td></tr>
+    <tr><td>קילו</td><td class="m">k</td><td class="m">10³</td><td class="m">1,000</td></tr>
+    <tr><td>סנטי</td><td class="m">c</td><td class="m">10⁻²</td><td class="m">0.01</td></tr>
+    <tr><td>מילי</td><td class="m">m</td><td class="m">10⁻³</td><td class="m">0.001</td></tr>
+    <tr><td>מיקרו</td><td class="m">µ</td><td class="m">10⁻⁶</td><td class="m">0.000001</td></tr>
+    <tr><td>ננו</td><td class="m">n</td><td class="m">10⁻⁹</td><td class="m">0.000000001</td></tr>
+    <tr><td>פיקו</td><td class="m">p</td><td class="m">10⁻¹²</td><td class="m">0.000000000001</td></tr>
+   </tbody></table></div>
+  <div class="warn" style="margin-top:12px"><b>שימו לב:</b> m קטנה לבד היא <b>מטר</b>, אבל m לפני יחידה היא <b>מילי</b> (mg, mL, ms). ו־µ לפני יחידה היא מיקרו (µg), אבל µ לבד היא מקדם החיכוך.</div>
+
+  <h3 class="sec-h">הנוסחאות</h3>
+  <div class="utf">
+   <div class="card"><b class="m">ρ = m / V</b><span>ומכאן גם <span class="m">m = ρ·V</span> ו־<span class="m">V = m/ρ</span></span></div>
+   <div class="card"><b class="m">W = m × g</b><span>המסה תמיד ב־kg, המשקל יוצא בניוטון</span></div>
+   <div class="card"><b class="m">ΣF = m·a</b><span>החוק השני: <span class="m">a = ΣF/m</span></span></div>
+   <div class="card"><b class="m">f = µN</b><span>על משטח אופקי <span class="m">N = mg</span></span></div>
+   <div class="card"><b class="m">Fx = F·cos α &nbsp; Fy = F·sin α</b><span>פירוק כוח לרכיבים</span></div>
+   <div class="card"><b class="m">v = v₀ + at &nbsp; x = v₀t + 0.5at²</b><span>משוואות תאוצה מהדוגמאות</span></div>
+  </div>
+  <p class="note">כל הערכים לקוחים מהמצגות "מימדים וגדלים", "כוחות 1" ו"כוחות 2". ההמרות 1m = 100cm, 1m = 1,000mm ו־1cm = 10mm נגזרות מטבלת הקידומות, והיחס 3.6 מהדוגמה 90 קמ"ש = 25m/s. במצגת "מימדים וגדלים" יש שתי טעויות: בתרגיל 5 כתוב 309.95K, אבל לפי הנוסחה שבמצגת (+273) יוצא 309.8K; ובתרגיל 3 כתוב m = 0.085g, וצריך להיות 0.085kg.</p>
+ </div>
+</section>
 </main>
 </div>
 <footer>
@@ -2111,6 +2201,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   [V,U].forEach(i=>i.oninput=()=>{t=0;draw()});document.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.nb.split(',');V.value=a;U.value=c;t=0;draw()});watch(el,draw);draw()}
 }
 
+{const tabs=document.querySelectorAll('#utTabs button');tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#units-table [data-utp]').forEach(w=>w.hidden=w.dataset.utp!==b.dataset.ut)})}
 /* ---------- LEARN (A): chapters, quiz pages, meta pages ---------- */
 {const CH=[{id:1,t:'גדלים ויחידות פיזיקליות',p:['dim-intro','dim-units']},{id:2,t:'יחידות מידה והמרות',p:['dim-prefix','dim-convert','dim-sci']},{id:3,t:'מסה ומשקל',p:['dim-mass','dim-g']},{id:4,t:'נפח וצפיפות',p:['dim-volume','dim-density']},{id:5,t:'מדידת כוחות, וקטורים',p:['force','mark','line','trig','decomp','space','examples']},{id:6,t:'מצגת התוספת: זיהוי, פירוק וחישוב',p:['film','lab','toolbox']},{id:7,t:'חוק ראשון ושלישי',p:['nw-intro','nw-first','nw-third']},{id:8,t:'סוגי כוחות וחיכוך',p:['nw-types','nw-combo','nw-friction','nw-fricprob']},{id:9,t:'החוק השני של ניוטון',p:['nw-second','nw-secex']}];
  window.ATLAS={CH};
@@ -2122,7 +2213,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  main.insertAdjacentHTML('beforeend',`<section class="band page meta" id="map" data-chip="מסלול הלמידה"><div class="wrap"><h2>מפת הקורס</h2><p class="lead2">כל הפרקים כמסלול אחד. תחנה מלאה היא שיעור שהושלם, הטבעת המודגשת היא השיעור הבא שלך, והכוכבים הם מבחני הפרקים.</p><div class="mapbox" id="mapBox"></div></div></section>
 <section class="band page meta" id="review" data-chip="חזרה מרווחת"><div class="wrap"><h2>חזרה מרווחת</h2><p class="lead2">שאלות שטעית בהן חוזרות אלייך אחרי יום, ואם עונים נכון – אחרי 3 ימים, 7 ימים ו־14 ימים. ככה החומר נשמר בזיכרון לטווח ארוך.</p><div id="revBox"></div></div></section>
 <section class="band page meta" id="me" data-chip="נקודות, תגים ורצף"><div class="wrap"><h2>ההתקדמות שלי</h2><div id="meBox"></div></div></section>`);
- const home=document.querySelector('aside>a[href="#home"]');home.insertAdjacentHTML('afterend',`<div class="unit meta-u"><h4>הלמידה שלי</h4><a href="#map">מפת הקורס</a><a href="#review">חזרה מרווחת <span class="due" id="dueN" hidden></span></a><a href="#me">ההתקדמות שלי</a></div>`);
+ const home=document.querySelector('aside>a[href="#home"]');home.insertAdjacentHTML('afterend',`<div class="unit meta-u"><h4>הלמידה שלי</h4><a href="#map">מפת הקורס</a><a href="#units-table">טבלת יחידות והמרות</a><a href="#review">חזרה מרווחת <span class="due" id="dueN" hidden></span></a><a href="#me">ההתקדמות שלי</a></div>`);
  const tb=document.querySelector('.topbar');tb.insertAdjacentHTML('beforeend',`<div class="hud"><a href="#me" class="hchip warm" id="hStreak" title="רצף ימים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 7-8 7-13z"/></svg><b>0</b></a><a href="#me" class="hchip" id="hPts" title="נקודות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><b>0</b></a><button id="focusBtn" class="ib" aria-label="מצב פוקוס" title="מצב פוקוס"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="setBtn" class="ib" aria-label="הגדרות תצוגה" title="תצוגה" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button><div class="pop" id="setPop" hidden><div class="pl">גודל טקסט</div><div class="seg" id="fsSeg"><button data-fs="1">א</button><button data-fs="1.12" style="font-size:18px">א</button><button data-fs="1.25" style="font-size:21px">א</button></div><div class="pl">מצב תצוגה</div><div class="seg" id="thSeg"><button data-th="">אוטומטי</button><button data-th="light">בהיר</button><button data-th="dark">כהה ללילה</button></div></div></div>`);
  document.body.insertAdjacentHTML('beforeend',`<div id="rprog" aria-hidden="true"><i></i></div><nav id="toc" aria-label="בעמוד הזה" hidden></nav><div id="toast" role="status" aria-live="polite"></div><button id="hlBtn" hidden>הדגשה</button><button id="focusExit" hidden>יציאה ממצב פוקוס</button>`);
 }
