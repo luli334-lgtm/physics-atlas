@@ -2,31 +2,31 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#faf7f0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fbf6ea">
 <title>אטלס פיזיקה</title>
 <meta name="claude:search" content="אתר לימוד בעברית לפיזיקה ברקע שמנת עם כותרות בכחול עמוק, מפת קורס, מבחני פרק עם משוב מיידי, התאמת מושגים בגרירה, חזרה מרווחת, נקודות, תגים ורצף ימים, מצב כהה, מצב פוקוס, הדגשות. נושאים: גדלים ויחידות, קידומות, מעבר יחידות, רישום מדעי, מסה ומשקל, תאוצת הכובד, נפח וצפיפות, כוחות ווקטורים.">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#faf7f0">
+<meta name="theme-color" content="#fbf6ea">
 <meta name="apple-mobile-web-app-title" content="אטלס פיזיקה">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Amatic+SC:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700;800&family=Playpen+Sans+Hebrew:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <style>
 /* VOICE everyday study: clear, calm, one visual language from top to bottom
    IDEA the teacher's force diagram: navy force arrows, cyan X-components, orange Y-components, red resultant
    PICTURE a draggable force arrow on a block, then every topic shows its mechanism live (sliders, drag, step-by-step film)
    COLOUR white / deep night ground, navy lead, cyan + orange for components, red for the resultant R
-   TYPE Calibri,Carlito,Assistant throughout, 700 for headings, light weights for large numbers
+   TYPE Heebo,Calibri,Carlito throughout, 700 for headings, light weights for large numbers
    LAYOUT sticky topic bar; each topic a full band: text beside its live figure; stacks below 760px */
 :root{color-scheme:light dark;--page:light-dark(#e9ecf0,#0f1115);--bg:light-dark(#ffffff,#181b21);--ink:light-dark(#171b21,#e8eaee);--mute:light-dark(#5c6470,#9aa1ac);--navy:light-dark(#3346c8,#93a3ff);--acc:light-dark(#3346c8,#93a3ff);--panel:light-dark(#f3f5f8,#20242c);--line:light-dark(#e0e4ea,#2c313a);--x:light-dark(#1d7fc0,#5db6ee);--y:light-dark(#d2741c,#f1a55c);--r:light-dark(#c93a52,#ff7d91);--band:light-dark(#171b21,#0b0d10);--xbg:light-dark(#e6f2fa,#14283a);--ybg:light-dark(#fcf0e3,#35261a);--tint:light-dark(#eceefc,#262b45);--sh:0 1px 2px rgba(20,25,35,.05),0 18px 50px -12px rgba(20,25,35,.12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Calibri,Carlito,Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Calibri,Carlito,Assistant,Calibri,Carlito,Assistant,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Heebo,Calibri,Carlito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Heebo,Calibri,Carlito,Heebo,Calibri,Carlito,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,52px);font-weight:800}
 h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--navy)}
 h3{font-size:20px;font-weight:700}
@@ -34,35 +34,35 @@ p{margin:0 0 .8em;max-width:68ch}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
 .band.alt{background:var(--panel)}
-.m{direction:ltr;unicode-bidi:isolate;font-family:Calibri,Carlito,Assistant,sans-serif;font-size:1.08em;white-space:nowrap}
+.m{direction:ltr;unicode-bidi:isolate;font-family:Heebo,Calibri,Carlito,sans-serif;font-size:1.08em;white-space:nowrap}
 .x{color:var(--x);font-weight:700}.y{color:var(--y);font-weight:700}.rr{color:var(--r);font-weight:700}.nv{color:var(--navy);font-weight:700}
 .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
 .ucard{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:22px;border-radius:16px;background:var(--band);color:#fff;text-decoration:none}
-.ucard .ubig{grid-row:span 2;font:800 56px/1 Calibri,Carlito,Assistant;color:#3fd0f0}
-.ucard b{font:800 24px Calibri,Carlito,Assistant}.ucard span:last-child{color:#c8d8f6;font-size:15px}
+.ucard .ubig{grid-row:span 2;font:800 56px/1 Heebo,Calibri,Carlito;color:#3fd0f0}
+.ucard b{font:800 24px Heebo,Calibri,Carlito}.ucard span:last-child{color:#c8d8f6;font-size:15px}
 .ucard:hover{outline:3px solid var(--x)}
 .tree{display:grid;gap:14px;justify-items:center}
-.tnode{padding:12px 18px;border-radius:12px;text-align:center;font:700 18px Calibri,Carlito,Assistant;background:var(--panel);border:2px solid var(--navy)}
-.tnode small{display:block;font:400 14.5px Calibri,Carlito,Assistant;color:var(--mute)}
+.tnode{padding:12px 18px;border-radius:12px;text-align:center;font:700 18px Heebo,Calibri,Carlito;background:var(--panel);border:2px solid var(--navy)}
+.tnode small{display:block;font:400 14.5px Heebo,Calibri,Carlito;color:var(--mute)}
 .tnode.ok{border-color:light-dark(#0a7a3c,#5be08f)}.tnode.no{border-color:var(--r)}
 .tsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;position:relative;padding-top:18px}
 .tsplit:before{content:"";position:absolute;top:0;left:25%;right:25%;height:18px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
 .fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .fund div{background:var(--band);color:#fff;border-radius:12px;padding:14px;text-align:center}
-.fund .m{display:block;font-size:30px;color:#3fd0f0}.fund b{font:700 18px Calibri,Carlito,Assistant;display:block}.fund small{color:#c8d8f6}
+.fund .m{display:block;font-size:30px;color:#3fd0f0}.fund b{font:700 18px Heebo,Calibri,Carlito;display:block}.fund small{color:#c8d8f6}
 .fund2{margin-top:10px;color:var(--mute);font-size:15px}
-.eqbox{display:flex;gap:10px;align-items:center;justify-content:center;font:700 26px Calibri,Carlito,Assistant,sans-serif;margin-top:10px}
+.eqbox{display:flex;gap:10px;align-items:center;justify-content:center;font:700 26px Heebo,Calibri,Carlito,sans-serif;margin-top:10px}
 .eb{border:2px solid;border-radius:10px;padding:6px 16px}.eb.q{color:var(--navy)}.eb.n{color:var(--x)}.eb.u{color:var(--y)}
 .eqlab{display:flex;justify-content:center;gap:18px;font-size:14px;color:var(--mute);flex-direction:row-reverse}
 .eqrow{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:20px;margin:6px 0}
 .clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
-.clocks b{display:block;font-family:Calibri,Carlito,Assistant}.clocks span{color:var(--mute);font-size:15px}
+.clocks b{display:block;font-family:Heebo,Calibri,Carlito}.clocks span{color:var(--mute);font-size:15px}
 tr.hl td{background:light-dark(#fff4c2,#3a3208)}
 .ladder{display:grid;gap:4px;margin-top:8px}
 .lr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
 .lr .m{font-size:17px}.lr .pw{color:var(--mute);font-size:14px}
 .lr.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}.lr.on .pw{color:inherit}
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:90px;margin:14px 0;font:20px Calibri,Carlito,Assistant,sans-serif;padding:14px;background:var(--panel);border-radius:12px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:90px;margin:14px 0;font:20px Heebo,Calibri,Carlito,sans-serif;padding:14px;background:var(--panel);border-radius:12px}
 .frac{display:inline-grid;text-align:center;animation:pop .5s}
 .frac span:first-child{border-bottom:2px solid var(--ink);padding:0 6px}
 .chain u{text-decoration:none}.chain u.x{text-decoration:line-through;text-decoration-color:var(--r);text-decoration-thickness:3px;color:var(--mute)}
@@ -70,7 +70,7 @@ tr.hl td{background:light-dark(#fff4c2,#3a3208)}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 .pow{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
 .pow div{display:flex;gap:8px;justify-content:center;padding:8px;border-radius:8px;background:var(--panel)}
-.digits{display:flex;flex-wrap:wrap;gap:3px;margin:16px 0 8px;font:700 24px Calibri,Carlito,Assistant,sans-serif}
+.digits{display:flex;flex-wrap:wrap;gap:3px;margin:16px 0 8px;font:700 24px Heebo,Calibri,Carlito,sans-serif}
 .digits span{border:1px solid var(--line);border-radius:6px;padding:2px 8px}.digits span.ld{border-color:var(--navy);background:var(--panel)}
 .digits i{font-style:normal;align-self:end;padding:0 2px}.digits .nd{color:var(--r);font-size:30px}.digits .od{color:var(--mute);text-decoration:line-through}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -83,13 +83,13 @@ tr.hl td{background:light-dark(#fff4c2,#3a3208)}
 @media(prefers-reduced-motion:reduce){.frac,.cres{animation:none}}
 .topbar{position:sticky;top:0;z-index:20;background:var(--band);color:#fff;display:flex;align-items:center;gap:12px;padding:6px max(2vw,12px);min-height:56px}
 .topbar button{background:transparent;color:#fff;border-color:#ffffff40;font-size:20px;min-width:44px}
-.topbar b{font-family:Calibri,Carlito,Assistant;font-weight:800;font-size:18px;white-space:nowrap}
+.topbar b{font-family:Heebo,Calibri,Carlito;font-weight:800;font-size:18px;white-space:nowrap}
 .topbar span{color:#c8d8f6;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 56px)}
 body.closed .shell{grid-template-columns:0 minmax(0,1fr)}
 aside{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow-y:auto;background:var(--panel);border-inline-end:1px solid var(--line);padding:14px 10px}
 body.closed aside{visibility:hidden;padding:0;border:0}
-aside h4{font-family:Calibri,Carlito,Assistant;font-size:14px;color:var(--mute);margin:12px 10px 6px;font-weight:700}
+aside h4{font-family:Heebo,Calibri,Carlito;font-size:14px;color:var(--mute);margin:12px 10px 6px;font-weight:700}
 aside a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15.5px;min-height:44px}
 aside a:hover{background:var(--bg)}
 aside a.cur{background:var(--navy);color:var(--bg);font-weight:700}
@@ -102,7 +102,7 @@ aside a.cur{background:var(--navy);color:var(--bg);font-weight:700}
 .pr h3{margin-top:30px}
 @media(max-width:1000px){.shell,body.closed .shell{grid-template-columns:minmax(0,1fr)}aside{position:fixed;top:56px;inset-inline-start:0;width:min(300px,85vw);z-index:15;transition:transform .25s;box-shadow:0 0 30px #0004}body.closed aside{visibility:hidden;transform:translateX(100%)}body:not(.closed) .scrim{display:block;position:fixed;inset:56px 0 0;background:#0006;z-index:14}}
 nav.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
-nav.top b{font-family:Calibri,Carlito,Assistant;font-weight:800;margin-inline-end:14px;white-space:nowrap;font-size:17px}
+nav.top b{font-family:Heebo,Calibri,Carlito;font-weight:800;margin-inline-end:14px;white-space:nowrap;font-size:17px}
 nav.top a{color:#dbe7ff;text-decoration:none;padding:8px 11px;border-radius:8px;white-space:nowrap;font-size:15px;flex:none}
 nav.top a:hover,nav.top a:focus-visible{background:#ffffff22;color:#fff}
 .hero{background:var(--band);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,4vw,56px)}
@@ -115,11 +115,11 @@ nav.top a:hover,nav.top a:focus-visible{background:#ffffff22;color:#fff}
 .hero .fig{min-height:400px;background:#fff;border:0}
 :root[data-theme=dark] .hero .fig{background:#0f1d36}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .fig{background:#0f1d36}}
-svg text{font:600 14px Calibri,Carlito,Assistant,Arial,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text{font:600 14px Heebo,Calibri,Carlito,Arial,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .hero svg text{stroke:light-dark(#fff,#0f1d36)}
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0}
 .parts div{background:#ffffff14;border-radius:10px;padding:10px 12px}
-.parts b{display:block;color:#fff;font-family:Calibri,Carlito,Assistant}
+.parts b{display:block;color:#fff;font-family:Heebo,Calibri,Carlito}
 .parts span{color:#c8d8f6;font-size:15px}
 .read{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:18px;margin-top:14px;color:#fff}
 .read .m{font-size:20px}
@@ -131,23 +131,23 @@ ol.rules{margin:6px 0 0;padding-inline-start:22px}ol.rules li{margin:4px 0}
 .warn{background:light-dark(#fff4d6,#3a2d08);border:1px solid light-dark(#f2c94c,#8a6a12);padding:12px 16px;border-radius:10px;margin:12px 0;font-weight:500}
 .ctl{display:grid;gap:12px;margin:14px 0}
 .ctl label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;font-weight:500}
-.ctl output{font-family:Calibri,Carlito,Assistant,sans-serif;direction:ltr;min-width:4.5em;text-align:left;font-size:18px;font-weight:700}
+.ctl output{font-family:Heebo,Calibri,Carlito,sans-serif;direction:ltr;min-width:4.5em;text-align:left;font-size:18px;font-weight:700}
 input[type=range]{width:100%;height:44px;accent-color:var(--navy);margin:0}
-input[type=number]{font:16px Calibri,Carlito,Assistant,sans-serif;width:5.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr;text-align:center}
-button{font:500 15px Calibri,Carlito,Assistant,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+input[type=number]{font:16px Heebo,Calibri,Carlito,sans-serif;width:5.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr;text-align:center}
+button{font:500 15px Heebo,Calibri,Carlito,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--navy)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--x);outline-offset:2px}
 button.pri{background:var(--navy);color:var(--bg);border-color:var(--navy);font-weight:700}
 button.on{background:var(--navy);color:var(--bg)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.big{font-family:Calibri,Carlito,Assistant;font-weight:800;font-size:clamp(26px,3vw,34px);color:var(--r)}
+.big{font-family:Heebo,Calibri,Carlito;font-weight:800;font-size:clamp(26px,3vw,34px);color:var(--r)}
 .formula{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.formula div{padding:10px 16px;border-radius:10px;font-family:Calibri,Carlito,Assistant,sans-serif;font-size:21px;direction:ltr}
+.formula div{padding:10px 16px;border-radius:10px;font-family:Heebo,Calibri,Carlito,sans-serif;font-size:21px;direction:ltr}
 .fx{background:var(--xbg)}.fy{background:var(--ybg)}.fr{background:light-dark(#fde3e6,#3d1218)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15.5px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
-th{font-family:Calibri,Carlito,Assistant;font-weight:700}
+th{font-family:Heebo,Calibri,Carlito;font-weight:700}
 th.cx,td.cx{background:var(--xbg)}th.cy,td.cy{background:var(--ybg)}
 tr.sum td{font-weight:700;border-top:2px solid var(--navy)}
 td .m{font-size:1em}
@@ -158,8 +158,8 @@ td .m{font-size:1em}
 .prog i{flex:1;height:6px;border-radius:3px;background:var(--line);cursor:pointer}
 .prog i.done{background:var(--navy)}
 .cap{padding:14px 18px;min-height:96px;font-size:17px;border-top:1px solid var(--line)}
-.cap b{font-family:Calibri,Carlito,Assistant}
-select{font:16px Calibri,Carlito,Assistant,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.cap b{font-family:Heebo,Calibri,Carlito}
+select{font:16px Heebo,Calibri,Carlito,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .q{display:flex;flex-direction:column;gap:10px}
 .q p{margin:0;font-weight:500}
@@ -180,7 +180,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10
 details[open]{padding-bottom:14px}
 summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;gap:8px}
 summary::marker{color:var(--navy)}
-.qno{font-family:Calibri,Carlito,Assistant;font-weight:800;color:var(--navy)}
+.qno{font-family:Heebo,Calibri,Carlito;font-weight:800;color:var(--navy)}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:16px;overflow:hidden;background:#0a1426;color:#e9f0ff}
 .tool>div{padding:26px 28px}
 .tool>div+div{border-inline-start:1px solid #2c3d60}
@@ -188,7 +188,7 @@ summary::marker{color:var(--navy)}
 .tool .m{font-size:20px;display:inline-block;margin:6px 0}
 .tool .tx{color:#3fd0f0}.tool .ty{color:#ffa850}.tool .tr{color:#ff8a95}
 @media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.tool>div+div{border-inline-start:0;border-top:1px solid #2c3d60}}
-.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;font:600 14px Calibri,Carlito,Assistant,sans-serif;direction:ltr;background:var(--panel)}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;font:600 14px Heebo,Calibri,Carlito,sans-serif;direction:ltr;background:var(--panel)}
 .tool .kbd{background:#16264a;border-color:#3a4f7a;color:#fff}
 footer{background:var(--band);color:#c8d8f6;padding:28px max(5vw,16px);font-size:15px}
 footer b{color:#fff}
@@ -492,7 +492,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;fo
  --page:var(--paper);--bg:var(--paper);--panel:var(--surface);--tint:var(--accbg);--line:var(--rule2);
  --head:var(--ink);--navy:var(--acc);--warm:var(--amb);--warmbg:var(--ambbg);--glass:var(--surface);--gb:var(--rule2);--band:var(--surface);
  --x:var(--acc);--y:var(--acc);--r:light-dark(#24477a,#b9d0f0);--xbg:var(--accbg);--ybg:var(--accbg);
- --sh:none;--hf:"Assistant",sans-serif;--bf:"Assistant",sans-serif;--lat:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --sh:none;--hf:"Frank Ruhl Libre",serif;--bf:"Heebo",sans-serif;--lat:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
  --g1:#7a6a9a;--g2:#3f7f77;--g3:#9a6b3f;--g4:#5f6670;--rad:10px;--top:60px
 }
 html{background:var(--paper)}
@@ -605,7 +605,7 @@ input[type=range]{accent-color:var(--acc)}
 .srsn{color:var(--mute)!important}
 mark.hl{background:linear-gradient(transparent 52%,var(--marker) 52%)!important;box-shadow:none!important}
 .must{background:linear-gradient(transparent 52%,var(--marker) 52%);padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.mnote{font:700 22px/1 "Amatic SC",var(--hf);color:var(--mute);margin-inline-start:8px;white-space:nowrap}
+.mnote{margin:0}
 footer{background:none!important;color:var(--mute)!important;border-top:1px solid var(--rule2);max-width:1100px;margin:0 auto;padding:22px 0!important;font-size:14px}
 footer b{color:var(--ink)!important}
 #toast{background:var(--ink)!important;color:var(--paper)!important;box-shadow:none!important;bottom:24px!important}
@@ -798,14 +798,290 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
  #labT tr.sum{grid-template-columns:repeat(2,minmax(0,1fr))}
  #labT tr.sum td:first-child{grid-column:1/-1}
 }
+
+/* ===== STUDENT NOTEBOOK v3: the look of Shahar's sample file ("דוגמת עיצוב מחברת לאטלס") =====
+   desk + one notebook sheet, dot grid, punched holes and red margin line on the binding side,
+   unit tabs out of the fore-edge, ruled cards with tape, hand-drawn circles, marker, stickies, stamp. */
+:root{
+ --paper:light-dark(#fdfaf0,#27231e);--paper2:light-dark(#fffdf6,#2f2a24);--desk:light-dark(#e9e2d2,#171410);
+ --ink:light-dark(#232838,#efe8da);--ink-soft:light-dark(#4c5266,#c9bfae);--pencil:light-dark(#676c7e,#a59c8c);
+ --pen-blue:light-dark(#2b5ea7,#8fb4ea);--pen-red:light-dark(#c23b34,#f08a80);
+ --marker:#ffe45e;--marker-soft:#fff0a3;
+ --teal:light-dark(#2e7d6b,#6cc3ac);--teal-soft:light-dark(#dcefe7,#22392f);
+ --terra:light-dark(#a9532f,#eb9a76);--terra-soft:light-dark(#f7e3d8,#3d2a20);
+ --plum:light-dark(#7766a8,#ab9ce0);--plum-soft:light-dark(#e7e2f4,#2f2a40);
+ --amber:light-dark(#d99a26,#ebb558);--amber-soft:light-dark(#f9ecd2,#3a2f19);
+ --line:light-dark(#e3dcc8,#4a4237);--card-b:light-dark(#e0d7bf,#4d453a);--dotc:light-dark(#d8d0ba,#3d362e);
+ --serif:"Frank Ruhl Libre",serif;--sans:"Heebo",system-ui,sans-serif;--hand:"Playpen Sans Hebrew","Heebo",cursive;
+ --force:light-dark(#2b5ea7,#8fb4ea);
+ --t1:var(--teal);--t2:var(--terra);--t3:var(--plum);
+ --surface:var(--paper2);--rule2:var(--line);--mute:var(--ink-soft);--panel:var(--paper2);--glass:var(--paper2);--band:var(--paper);--page:var(--paper);--bg:var(--paper);
+ --acc:var(--pen-blue);--accbg:light-dark(#e6edf7,#26303f);--ok:var(--teal);--oktx:var(--teal);--okbg:var(--teal-soft);--err:var(--pen-red);--errbg:light-dark(#f9e2de,#40211d);
+ --x:var(--force);--y:var(--force);--navy:var(--force);--r:var(--force);
+ --hf:var(--serif);--bf:var(--sans);--lat:var(--sans);--rad:12px;
+ --hdr:255px 16px 225px 16px/16px 225px 16px 255px
+}
+::selection{background:var(--marker);color:#232838}
+:focus-visible{outline:3px solid var(--pen-blue)!important;outline-offset:3px;border-radius:4px}
+
+/* ---------- desk and sheet ---------- */
+html{background:var(--desk)}
+body{background:var(--desk)!important;background-image:none!important;color:var(--ink)!important;font:17px/1.65 var(--sans)!important}
+body::before,body::after{content:none!important}
+.topbar{position:sticky;top:0;z-index:50;background:var(--desk)!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;padding:10px 18px!important;max-width:1156px;margin:0 auto;display:flex!important;align-items:center;gap:10px}
+.topbar b{font:900 22px var(--serif)!important;color:var(--ink)!important}
+.topbar button,.topbar .ib{background:var(--paper2)!important;border:2px solid var(--ink-soft)!important;border-radius:var(--hdr)!important;color:var(--ink)!important;min-width:44px;min-height:44px}
+#menuBtn{display:inline-grid!important;order:-1}
+.topbar .srch{display:flex!important;flex:0 1 330px!important;width:auto!important;margin-inline-start:auto!important;background:var(--paper2)!important;border:2px solid var(--ink-soft)!important;border-radius:var(--hdr)!important;color:var(--ink-soft)!important;padding:0 14px!important;min-height:44px}
+.topbar .srch span{display:inline!important;color:var(--ink-soft)}
+.topbar .srch kbd{display:inline!important;background:var(--paper)!important;border-color:var(--line)!important;color:var(--ink-soft)!important}
+.hud{margin-inline-start:0!important}
+.shell{display:block!important;min-height:0}
+main#main{position:relative;max-width:1120px;margin:14px auto 40px!important;background-color:var(--paper)!important;
+ background-image:radial-gradient(circle,var(--dotc) 1.15px,transparent 1.3px)!important;background-size:26px 26px!important;
+ border:1px solid light-dark(#ddd4bd,#3a342c);border-radius:6px 14px 14px 6px;
+ box-shadow:0 1px 0 light-dark(#fff,transparent) inset,0 24px 50px rgba(60,50,25,.20),0 4px 14px rgba(60,50,25,.14);
+ padding:44px 72px 56px 52px!important;min-width:0}
+main#main::before{content:"";position:absolute;top:0;bottom:0;right:46px;width:2px;background:rgba(194,59,52,.35);pointer-events:none}
+.holes{position:absolute;top:0;bottom:0;right:13px;width:20px;display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;z-index:1}
+.holes i{display:block;width:19px;height:19px;border-radius:50%;background:var(--desk);box-shadow:inset 0 2px 5px rgba(60,50,25,.45),0 1px 0 light-dark(#fff,transparent)}
+.tabs{position:absolute;left:-14px;top:210px;display:flex;flex-direction:column;gap:14px;z-index:3}
+.tabs a{writing-mode:vertical-rl;text-decoration:none;color:#fff;font:700 14px var(--sans);padding:16px 7px;border-radius:8px 0 0 8px;box-shadow:-3px 3px 8px rgba(60,50,25,.22);min-height:44px;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.tabs a:nth-child(1){background:#2e7d6b;transform:rotate(.6deg)}
+.tabs a:nth-child(2){background:#a9532f;transform:rotate(-.8deg)}
+.tabs a:nth-child(3){background:#7766a8;transform:rotate(.5deg)}
+.tabs a:nth-child(4){background:#9a6a12;transform:rotate(-.5deg)}
+.tabs a:hover{filter:brightness(1.08)}
+.tabs a.on{margin-left:-6px;box-shadow:-5px 4px 10px rgba(60,50,25,.3)}
+.page{max-width:none!important}
+
+/* ---------- navigation drawer (all widths; the sheet has no sidebar) ---------- */
+aside#side{position:fixed!important;inset:0 0 0 auto!important;top:0!important;height:auto!important;width:min(340px,88vw)!important;z-index:60!important;transform:translateX(105%);transition:transform .25s ease;background:var(--paper)!important;border-inline-end:0!important;border-inline-start:2px solid var(--line)!important;box-shadow:-10px 0 30px rgba(60,50,25,.25)!important;padding:18px 14px 40px!important;overflow-y:auto;visibility:visible!important}
+body.closed aside#side{visibility:hidden!important}
+body:not(.closed) aside#side{transform:none}
+body:not(.closed) .scrim{display:block!important;position:fixed;inset:0;background:rgba(40,32,20,.35);z-index:55}
+aside a{min-height:44px!important;color:var(--ink)!important;font:16px/1.35 var(--sans)!important}
+aside button.cat{font:700 18px var(--serif)!important;color:var(--ink)!important}
+aside button.cat i.gt{width:13px;height:13px;border-radius:50%;background:var(--gc)!important}
+aside .catg .unit{--gc:unset}
+aside .catg a.cur{background:color-mix(in srgb,var(--gc) 22%,transparent)!important;color:var(--ink)!important;font-weight:700!important}
+aside .catb a.cur::before{border-color:var(--gc)!important;background:var(--gc)!important}
+aside .catb a.dn::before{background:var(--teal)!important;border-color:var(--teal)!important}
+aside .unit h4{font:500 14px var(--hand)!important;color:var(--pencil)!important}
+aside .tunit a.tlink{font-weight:700!important}aside .tunit a.tlink::before{content:none!important}
+
+/* ---------- type and shared notebook bits ---------- */
+h1,h2,h3,h4{font-family:var(--serif)!important;color:var(--ink)!important;letter-spacing:0}
+p,li,dd,td,th{color:var(--ink)}
+.muted{color:var(--ink-soft)!important}
+a{color:var(--pen-blue)}
+.m,.tex,.ltr{direction:ltr;unicode-bidi:isolate}
+.m{font-family:var(--sans)!important;font-weight:600}
+button,input,select,textarea{font-family:var(--sans)!important}
+button,.btns button{min-height:44px}
+.hand{font-family:var(--hand)}
+.hl,.marker{background:var(--marker);color:#232838;padding:.02em .28em;margin:0 -.05em;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl *,.marker *{color:#232838!important}
+.hl.teal{background:#bfe6d8}.hl.rose{background:#f6cfc4}
+.must.marker{display:inline;border:0!important;padding:.02em .28em!important;background:var(--marker)!important}
+.tape{position:absolute;width:104px;height:28px;z-index:4;pointer-events:none;opacity:.82;mix-blend-mode:multiply;clip-path:polygon(2% 12%,5% 0,95% 4%,98% 18%,100% 82%,96% 100%,4% 96%,0 84%)}
+.tape.t-teal{background:#a8d8c6}.tape.t-amber{background:#f2d492}.tape.t-rose{background:#f0bda9}.tape.t-plum{background:#c9bfe6}
+.stamp{position:absolute;z-index:5;font:800 15px var(--sans);letter-spacing:.14em;color:var(--teal);border:3px double var(--teal);border-radius:6px;padding:3px 14px 5px;transform:rotate(-9deg);opacity:.88;background:light-dark(rgba(253,250,240,.55),rgba(39,35,30,.55));white-space:nowrap}
+.circled{position:relative;white-space:nowrap;padding:0 .18em;display:inline-block}
+.circled>svg{position:absolute;inset:-.45em -.35em;width:calc(100% + .7em);height:calc(100% + .9em);overflow:visible;pointer-events:none}
+.circled>svg path{fill:none;stroke:var(--pen-red);stroke-width:2.4;stroke-linecap:round;opacity:.85;vector-effect:non-scaling-stroke}
+.margin-note{font:400 19px/1.45 var(--hand);color:var(--pen-blue);transform:rotate(-1.6deg);margin:0}
+.margin-note.red{color:var(--pen-red);transform:rotate(1.4deg)}
+.note-wrap{position:relative}
+svg.arrow{position:absolute;width:56px;height:44px;overflow:visible}
+svg.arrow path{fill:none;stroke:var(--pen-blue);stroke-width:2.2;stroke-linecap:round}
+svg.arrow.red path{stroke:var(--pen-red)}
+.stickyn{position:relative;background:#ffe9a8!important;color:#232838!important;padding:26px 20px 18px!important;transform:rotate(-2.4deg);box-shadow:0 10px 20px rgba(60,50,25,.18);border-radius:2px 2px 16px 2px!important;font:400 19px/1.5 var(--hand)!important;border:0!important;margin:0}
+.stickyn *{color:#232838!important}
+.stickyn .tape{top:-12px;right:50%;margin-right:-46px;width:92px;transform:rotate(2deg)}
+.doodle{opacity:.6;max-width:100%}
+.doodle path,.doodle circle,.doodle rect,.doodle line{fill:none;stroke:var(--ink-soft);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn,.cta{display:inline-flex;align-items:center;gap:9px;min-height:48px;background:var(--ink)!important;color:var(--paper2)!important;text-decoration:none!important;font:700 16.5px var(--sans);padding:11px 22px;border-radius:var(--hdr);border:2px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover,.cta:hover{background:#2e7d6b!important;border-color:#2e7d6b;color:#fff!important;transform:rotate(-.6deg)}
+.btn .arr{font-size:19px;line-height:1}
+.open-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:8px;font-weight:700;color:var(--teal)!important;text-decoration:none;font-size:16px}
+.open-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* existing components restyled as notebook pieces */
+.card,.qq,.wex,.simres,.pr details,.exq{background:var(--paper2)!important;border:1.5px solid var(--card-b)!important;border-radius:4px 12px 12px 4px!important;box-shadow:0 6px 16px rgba(60,50,25,.10)!important;color:var(--ink)!important}
+.fig{background:var(--paper2)!important;border:1.5px solid var(--card-b)!important;border-radius:6px 14px 14px 6px!important;box-shadow:0 8px 20px rgba(60,50,25,.10)!important}
+.btns button,.qo button,.q .btns button,.exsteps button,.expart button,.extimer button,.mreset,.tdone button,#resetAsk,#resetYes,#resetNo{min-height:48px;padding:8px 20px!important;font:700 16.5px var(--sans)!important;background:var(--paper2)!important;color:var(--ink)!important;border:2px solid var(--ink-soft)!important;border-radius:var(--hdr)!important;box-shadow:none!important;cursor:pointer;transition:transform .12s ease}
+.btns button:hover:not(:disabled),.qo button:hover,.q .btns button:hover{transform:rotate(-1deg) translateY(-2px)}
+.qo button.right,.q button.right,.btns button.right{background:var(--teal-soft)!important;border-color:var(--teal)!important;color:var(--teal)!important}
+.qo button.wrong,.q button.wrong,.btns button.wrong{background:var(--errbg)!important;border-color:var(--pen-red)!important;color:var(--pen-red)!important}
+.qfb,.fb{font:400 18px/1.5 var(--hand)!important}
+.qfb.ok,.fb.ok{color:var(--teal)!important}.qfb.no,.fb.no{color:var(--pen-red)!important}
+button.pri,.extimer .pri,.tdone .pri{background:var(--ink)!important;color:var(--paper2)!important;border-color:var(--ink)!important}
+input[type=range]{accent-color:#2e7d6b;min-height:44px}
+input[type=number],input[type=text],textarea{background:var(--paper2)!important;border:2px solid var(--ink-soft)!important;border-radius:10px!important;color:var(--ink)!important;min-height:44px;font-size:16px!important}
+table th,table td{border-color:var(--card-b)!important}
+.kbd{background:var(--paper)!important;border:1.5px solid var(--ink-soft)!important;border-radius:6px!important;color:var(--ink)!important}
+svg text{--x:var(--force);--y:var(--force);--navy:var(--force);--r:var(--force)}
+
+/* ---------- home (index) ---------- */
+.home .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.course-line{font:400 20px var(--hand);color:var(--teal);transform:rotate(-.7deg);display:inline-block}
+.home h1{font:900 clamp(44px,7.2vw,78px)/1.08 var(--serif)!important;margin:6px 0 4px;letter-spacing:-.01em}
+.stroke{position:relative;display:inline-block}
+.stroke svg{position:absolute;right:-2%;left:-2%;bottom:-.14em;width:104%;height:.22em;overflow:visible}
+.stroke path{fill:none;stroke:var(--marker);stroke-width:9;stroke-linecap:round;opacity:.9}
+.lede{font-size:clamp(18px,2.4vw,21px);color:var(--ink-soft);max-width:34em;margin:18px 0 0}
+.lede b{color:var(--ink)}
+.resume{position:relative;flex:0 1 300px;margin-top:18px;background:#fff3a6;color:#232838;padding:30px 22px 20px;transform:rotate(2.2deg);box-shadow:0 10px 22px rgba(60,50,25,.20);border-radius:2px 2px 14px 2px}
+.resume .tape{top:-13px;right:50%;margin-right:-52px;transform:rotate(-3deg)}
+.resume .hand{font-size:21px;line-height:1.4;display:block;color:#232838}
+.resume small{display:block;color:#4c5266;margin:6px 0 14px;font-size:14.5px}
+.resume small a{color:#2b5ea7}
+.resume .btn{background:#232838!important;color:#fffdf6!important;border-color:#232838}
+.unit-head{display:flex;align-items:baseline;gap:16px;margin:58px 0 6px;flex-wrap:wrap}
+.unit-tab{color:#fff;font-weight:800;font-size:15px;padding:5px 18px 7px;border-radius:4px 14px 14px 4px;transform:rotate(-.8deg);box-shadow:2px 3px 0 rgba(60,50,25,.18)}
+.unit-head h2{font:700 clamp(27px,4vw,36px) var(--serif)!important;margin:0}
+.unit-head .hand{color:var(--pencil);font-size:18px}
+.unit-rule{height:3px;margin:10px 0 26px;border-radius:3px;opacity:.5;background:repeating-linear-gradient(to left,var(--ink-soft) 0 14px,transparent 14px 22px)}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}
+.span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}.span6{grid-column:span 6}
+.home .card{align-self:start;position:relative;background-color:var(--paper2)!important;background-image:repeating-linear-gradient(to bottom,transparent 0 30px,light-dark(rgba(43,94,167,.10),rgba(143,180,234,.10)) 30px 31px)!important;border:1.5px solid var(--card-b)!important;border-radius:4px 12px 12px 4px!important;padding:30px 24px 22px!important;box-shadow:0 6px 16px rgba(60,50,25,.10)!important;display:flex;flex-direction:column;gap:8px;transition:transform .18s ease}
+.cards>.card:nth-child(odd){transform:rotate(-.45deg)}
+.cards>.card:nth-child(even){transform:rotate(.5deg)}
+.cards>.card:hover{transform:rotate(0) translateY(-3px)}
+.home .card .tape{top:-13px;right:34px;transform:rotate(-4deg)}
+.num{font:700 19px var(--hand);width:40px;height:40px;display:grid;place-items:center;border:2.2px solid currentColor;border-radius:52% 48% 55% 45%/48% 55% 45% 52%;transform:rotate(-4deg)}
+.home .card h3{font:700 26px/1.25 var(--serif)!important;margin:2px 0 0}
+.home .card h3 a{color:var(--ink);text-decoration:none}
+.home .card .topics{color:var(--ink-soft);font-size:15.5px;margin:0}
+.diagram{align-self:center;margin:8px 0 2px;max-width:100%;height:auto}
+.dcap{font:400 15px/1.4 var(--hand);color:var(--ink-soft);text-align:center;margin:0}
+.card .foot{margin-top:auto;padding-top:12px}
+.progress-label{font:400 16.5px var(--hand);color:var(--ink-soft);display:flex;justify-content:space-between;gap:8px}
+.marker-track{height:12px;margin-top:3px;position:relative}
+.marker-track svg{width:100%;height:12px;display:block;overflow:visible}
+.marker-track .base{stroke:light-dark(#e6dec9,#4a4237);stroke-width:9;stroke-linecap:round;fill:none}
+.marker-track .fill{stroke:var(--marker);stroke-width:9;stroke-linecap:round;fill:none}
+.marker-track .fill.teal{stroke:#8fd0b8}.marker-track .fill.terra{stroke:#f0b28e}.marker-track .fill.plum{stroke:#c9bfe6}
+.bookmark{position:absolute;top:-4px;left:26px;z-index:5;width:34px;height:64px;background:#c23b34;color:#fff;display:grid;place-items:start center;padding-top:8px;font:700 15px var(--hand);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 4px 8px rgba(60,50,25,.25)}
+.subtopics{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
+.subtopics li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink-soft)}
+.subtopics li a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:40px;flex:1}
+.subtopics li a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.subtopics .mark{flex:none;width:24px;height:24px;display:grid;place-items:center;font:700 15px var(--hand);border:2px solid light-dark(#cfc4a6,#5d5446);border-radius:52% 48% 55% 45%/48% 55% 45% 52%;color:transparent}
+.subtopics li.done{color:var(--ink)}
+.subtopics li.done .mark{color:var(--teal);border-color:var(--teal)}
+.subtopics li.now{color:var(--ink);font-weight:700}
+.subtopics li.now .mark{color:#fff;background:#c23b34;border-color:#c23b34}
+.subtopics .now-tag{font:400 16px var(--hand);color:var(--pen-red);transform:rotate(-2deg);white-space:nowrap}
+.home .card.stickc{background:#fff3a6!important;background-image:none!important;transform:rotate(1.6deg)!important;border:0!important;box-shadow:0 10px 22px rgba(60,50,25,.20)!important}
+.home .card.stickc *{color:#232838}
+.minis .card{padding:22px 20px 16px!important}
+.minis .card h3{font-size:22px!important}
+.habout{margin-top:40px}
+
+/* ---------- topic page (one presentation = one page) ---------- */
+.crumb{font:400 19px var(--hand);color:var(--tc);transform:rotate(-.6deg);display:inline-block}
+.tpage .ttl{font:900 clamp(40px,6.4vw,64px)/1.12 var(--serif)!important;margin:8px 0 10px}
+.goal{font-size:19.5px;color:var(--ink-soft);max-width:36em;margin:0}
+.tmeta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px;align-items:center}
+.tmeta>span{font-size:14.5px;font-weight:600;padding:6px 14px;min-height:36px;display:inline-flex;align-items:center;border:1.8px solid var(--ink-soft);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:light-dark(rgba(255,253,246,.7),rgba(47,42,36,.7))}
+.tmeta>span:nth-of-type(2){transform:rotate(-1deg)}
+.sub-index{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 6px;align-items:center}
+.sub-index .lbl{font:400 18px var(--hand);color:var(--pencil)}
+.sub-index .pt{flex-basis:100%;font:400 16px var(--hand);color:var(--pencil);margin-top:6px}
+.sub-index a{text-decoration:none;color:var(--ink-soft);font-weight:600;font-size:14.5px;padding:7px 14px;min-height:44px;display:inline-flex;align-items:center;gap:7px;border:1.8px solid light-dark(#cfc4a6,#5d5446);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:light-dark(rgba(255,253,246,.7),rgba(47,42,36,.7))}
+.sub-index a.done{color:var(--teal);border-color:light-dark(#a8d8c6,#3f7a6a)}
+.sub-index a.now{color:#fff;background:var(--tcs);border-color:var(--tcs);transform:rotate(-1deg)}
+.tsec{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) 205px;gap:38px;align-items:start;margin:0!important;padding:34px 0 26px!important;border-top:2px dashed light-dark(#ddd2b4,#4d453a);background:none!important;min-height:0!important;max-width:none!important;color:var(--ink)!important}
+.tsec>.tbody{min-width:0}
+.tsec>.side{display:grid;gap:30px;padding-top:58px;align-content:start}
+.tsec .wrap{max-width:none!important;padding:0!important}
+.sec-title{font:700 30px/1.25 var(--serif)!important;margin:0 0 14px!important;display:flex;align-items:center;gap:14px;border:0!important;padding:0!important}
+.sec-title .n{font:700 19px var(--hand);color:var(--tc);border:2.2px solid var(--tc);width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:48% 52% 45% 55%/55% 45% 52% 48%;transform:rotate(3deg)}
+.sec-title .done-mark{font:700 18px var(--hand);color:var(--teal)}
+.tsec .stamp{top:26px;left:250px}
+.tsec .topic h2,.tsec h2.sub,.tsec h3.sub{font:700 24px var(--serif)!important;border-top:0!important;padding-top:0!important;margin-top:28px!important}
+.tsec .topic i{display:none}
+.tsec .read span{color:var(--ink-soft)!important}
+.tsec .hgrid{padding:0!important}
+.tsec .lbl{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.tsec .lbl li{display:grid!important;grid-template-columns:152px minmax(0,1fr);gap:16px;align-items:baseline;border:0!important;padding:0!important}
+.tsec .lbl .k{font-weight:800!important;color:var(--teal)!important;font-family:var(--sans)!important}
+.tsec .fbox{background:none!important;border:0!important;padding:4px 0!important}
+.tsec .task{background:none!important;border:0!important;color:var(--ink-soft)!important;padding:0!important;margin:0 0 14px!important;font-size:16.5px}
+.tsec .task b.tk{color:var(--terra)}
+.tsec .task.ok{color:var(--teal)!important}
+.tsec .simblk{position:relative;background:var(--paper2);border:1.5px solid var(--card-b);border-radius:6px 14px 14px 6px;padding:34px 24px 22px;box-shadow:0 8px 20px rgba(60,50,25,.10);gap:24px!important}
+.tsec .simblk .fig{box-shadow:none!important;border-radius:8px!important}
+.tsec .simblk>.tape{top:-13px;right:60px;transform:rotate(3deg)}
+.figwrap{position:relative}
+.figwrap>.tape{top:-13px;right:40px;transform:rotate(-3deg)}
+.legendl{color:var(--ink-soft)!important}
+.tdone{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 24px}
+.tnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tnav a{display:flex;flex-direction:column;min-height:56px;justify-content:center;padding:8px 20px;border:2px solid var(--ink-soft);border-radius:var(--hdr);color:var(--ink);text-decoration:none;font:700 19px var(--serif);background:var(--paper2)}
+.tnav a small{font:400 15px var(--hand);color:var(--pencil)}
+.srcl{color:var(--pencil);font-size:14.5px;margin-top:18px}
+.tend{position:relative;padding-top:30px;border-top:2px dashed light-dark(#ddd2b4,#4d453a)}
+.tdone .stamp{position:relative;display:inline-block}
+.tpart{margin:40px -10px 10px;text-align:center;position:relative}
+.tpart::before{content:"";position:absolute;right:0;left:0;top:50%;height:2px;background:repeating-linear-gradient(to left,light-dark(#c9bfa2,#5d5446) 0 10px,transparent 10px 18px)}
+.tpart span{position:relative;background:var(--paper);padding:0 18px;font:400 18px var(--hand);color:var(--pencil)}
+
+/* ---------- me page ---------- */
+.meT{display:grid;gap:14px}
+.meRow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,2fr) auto;align-items:center;gap:14px;padding:16px 20px!important;color:var(--ink);text-decoration:none;min-height:56px}
+.meRow b{font:700 20px var(--serif)}
+.meRow .v{font:400 16px var(--hand);color:var(--ink-soft)}
+
+/* ---------- responsive (as in the sample) ---------- */
+@media (max-width:900px){
+ .tsec{grid-template-columns:minmax(0,1fr);gap:8px}
+ .tsec>.side{grid-template-columns:1fr 1fr;gap:22px;margin-top:14px;padding-top:0}
+ .tsec>.side:empty{display:none}
+ .span2,.span3,.span4{grid-column:span 3}
+ .tsec .stamp{left:10px}
+}
+@media (max-width:640px){
+ .topbar{padding:8px 8px!important}
+ .topbar .srch span,.topbar .srch kbd{display:none!important}
+ .topbar .srch{flex:0 0 48px!important;justify-content:center;padding:0!important}
+ main#main{margin:6px 8px 28px!important;padding:34px 34px 44px 50px!important;border-radius:6px 10px 10px 6px;font-size:16.5px}
+ main#main::before{right:24px}
+ .holes{display:none}
+ .tabs{left:-4px;top:150px;gap:10px}
+ .tabs a{font-size:12.5px;padding:12px 5px}
+ .cards{gap:22px}
+ .span2,.span3,.span4{grid-column:span 6}
+ .resume{flex-basis:100%}
+ .unit-head{margin-top:38px}
+ .tsec .lbl li{grid-template-columns:minmax(0,1fr);gap:0}
+ .tsec .lbl .k{font-size:15px}
+ .tsec>.side{grid-template-columns:minmax(0,1fr)}
+ .tsec .simblk{padding:30px 14px 18px}
+ .tsec .stamp{top:6px;left:0}
+ .meRow{grid-template-columns:auto minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.home a.card.exc{text-decoration:none;color:var(--ink)}.home a.card.exc h3{color:var(--ink)!important}
+.vl{fill:var(--force);font:700 13px var(--hand)}.vt{fill:var(--ink);font:600 13px var(--sans)}.vbox{fill:var(--paper2);stroke:var(--ink-soft);stroke-width:1.6}
+.tsec .topic{border:0!important;padding:0!important;margin:0 0 10px!important}
+@media (max-width:900px){.tsec svg.arrow{display:none}}
+@media (max-width:640px){.tabs a.on{margin-left:0}}
+@media (max-width:860px){.tsec .simblk .fig{height:232px!important}.tsec .simblk{gap:12px!important}}
+.subtopics li a{min-height:44px}.topbar a.brand{min-height:44px;display:flex;align-items:center}
+.home .card h3 a{display:inline-flex;align-items:center;min-height:44px}
+body.focus main#main{width:auto!important;max-width:1120px!important;margin:14px auto 40px!important;padding:44px 72px 56px 52px!important}
+@media (max-width:640px){body.focus main#main{margin:6px 8px 28px!important;padding:34px 34px 44px 50px!important}}
 </style>
 </head>
 <body>
 <div class="topbar"><button id="menuBtn" aria-label="פתיחת תפריט הנושאים" aria-expanded="true">☰</button><a class="brand" href="#home" aria-label="אטלס פיזיקה: מעבר לדף הבית"><b>אטלס פיזיקה</b></a><span id="curT"></span></div>
 <div class="shell">
 <aside id="side" aria-label="ניווט">
- <a href="#home">דף הבית</a>
- <div class="cat" data-g="1">גדלים ויחידות</div>
+ <a href="#home">המחברת שלי</a>
+ <div class="cat" data-g="1">מימדים וגדלים</div>
  <div class="unit"><h4>גדלים ויחידות פיזיקליות</h4>
   <a href="#dim-intro">פיזיקה וגדלים פיזיקליים</a>
   <a href="#dim-units">יחידת מידה וסימול</a>
@@ -823,8 +1099,9 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
   <a href="#dim-volume">נפח ומצבי צבירה</a>
   <a href="#dim-density">צפיפות</a>
  </div>
- <div class="cat" data-g="2">כוחות ווקטורים</div>
- <div class="unit"><h4>מדידת כוחות, וקטורים</h4>
+ <div class="cat" data-g="2">כוחות 1</div>
+ <div class="unit tunit"><a href="#forces-1" class="tlink">כל הנושא בעמוד אחד</a></div>
+ <div class="unit"><h4>מצגת כוחות 1: מדידת כוחות, וקטורים</h4>
   <a href="#force">מהו כוח</a>
   <a href="#mark">סימון כוח</a>
   <a href="#line">שקול על קו אחד</a>
@@ -832,13 +1109,15 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
   <a href="#decomp">פירוק כוח לרכיבים</a>
   <a href="#space">חיבור כוחות במרחב</a>
   <a href="#examples">דוגמאות פתורות</a>
+  <a href="#quiz-5">בוחן: מדידת כוחות, וקטורים</a>
  </div>
- <div class="unit"><h4>זיהוי, פירוק וחישוב</h4>
+ <div class="unit"><h4>מצגת התוספת: זיהוי, פירוק וחישוב</h4>
   <a href="#film">סרטון: צעד אחר צעד</a>
   <a href="#lab">מחשבון שיטת הטבלה</a>
   <a href="#toolbox">ארגז הכלים</a>
+  <a href="#quiz-6">בוחן: זיהוי, פירוק וחישוב</a>
  </div>
- <div class="cat" data-g="3">חוקי ניוטון</div>
+ <div class="cat" data-g="3">כוחות 2</div>
  <div class="unit"><h4>חוק ראשון ושלישי</h4>
   <a href="#nw-intro">חוקי ניוטון: מבוא</a>
   <a href="#nw-first">החוק הראשון: התמדה</a>
@@ -854,7 +1133,7 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
   <a href="#nw-second">החוק השני: ΣF = m·a</a>
   <a href="#nw-secex">דוגמאות לחוק השני</a>
  </div>
- <div class="cat" data-g="4">מבחנים</div>
+ <div class="cat" data-g="4">מבחנים לדוגמה</div>
  <div class="unit"><h4>נושאים: מימדים וגדלים, כוחות 1</h4>
   <a href="#exam-1">מבחן לדוגמה 1</a>
   <a href="#exam-2">מבחן לדוגמה 2</a>
@@ -869,35 +1148,53 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
   <a href="#map">מפת הקורס</a>
  </div>
 </aside>
+
 <div class="scrim" id="scrim"></div>
 <main id="main">
+<div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<nav class="tabs" aria-label="הנושאים"><a href="#dim-intro" data-t="dims">מימדים וגדלים</a><a href="#forces-1" data-t="forces-1">כוחות 1</a><a href="#nw-intro" data-t="forces-2">כוחות 2</a><a href="#exam-1" data-t="exams">מבחנים</a></nav>
 <section class="page home" id="home">
- <div class="htop">
-  <div>
-   <p class="course">מבוא למדעים מדויקים · פיזיקה</p>
-   <h1>אטלס פיזיקה</h1>
-   <p class="desc">המחברת שלי לקורס: החומר מהמצגות "מימדים וגדלים", "כוחות 1" ו"כוחות 2", עם הדמיות, תרגול ומבחנים לדוגמה.</p>
-   <a class="cta1" id="hCta" href="#dim-intro">להתחיל: שיעור 1<small>פיזיקה וגדלים פיזיקליים</small></a>
-   <p class="hprog" id="hProg" hidden></p>
+ <div class="top-row">
+  <div style="flex:1 1 420px;position:relative">
+   <span class="course-line">מבוא למדעים מדויקים · פיזיקה</span>
+   <h1>המחברת שלי<br>ל<span class="stroke">פיזיקה<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 60 6, 140 16, 196 9"/></svg></span></h1>
+   <p class="lede">החומר מהמצגות, במקום אחד: <b>מימדים וגדלים, כוחות 1 וכוחות 2</b>. עם הדמיות שאפשר להזיז, דוגמאות פתורות צעד אחר צעד, ותרגול בסוף כל נושא.</p>
   </div>
-  <figure class="hdiag" id="hDiag">
-   <svg viewBox="0 0 420 290" role="img" aria-labelledby="hDiagT">
-    <title id="hDiagT">שרטוט בקנה מידה: כוח F של 15 ניוטון בזווית 40 מעלות מעל ציר X, ורכיביו: רכיב אופקי Fx של 11.49 ניוטון ורכיב אנכי Fy של 9.64 ניוטון. שני הרכיבים קצרים מהכוח עצמו.</title>
-   </svg>
-   <ol>
-    <li><b>1</b><span><span class="m">F = 15 N</span> · הכוח שהמתאמנת מפעילה על המריצה, 40° מעל האופק</span></li>
-    <li><b>2</b><span><span class="m">Fx = F·cos α = 11.49 N</span> · הרכיב האופקי</span></li>
-    <li><b>3</b><span><span class="m">Fy = F·sin α = 9.64 N</span> · הרכיב האנכי</span></li>
-    <li><b>4</b><span><span class="m">α = 40°</span> · זווית הכוח ביחס לציר X</span></li>
-   </ol>
-   <figcaption>מתוך "כוחות 1", שאלה 6. השרטוט בקנה מידה (הסרגל בפינה = <span class="m">5 N</span>), ולכן שני הרכיבים קצרים מ־F.</figcaption>
-  </figure>
+  <div class="resume" id="hResume" role="region" aria-label="המקום שעצרתי בו"></div>
  </div>
- <div class="hidx">
-  <h2>כל השיעורים</h2>
-  <p class="hint">● ירוק = סיימתי · כחול = כאן עצרתי</p>
-  <div id="hIdx"></div>
+
+ <div class="unit-head" id="home--topics">
+  <span class="unit-tab" style="background:#2e7d6b">הנושאים שלי</span>
+  <h2>שלושה נושאים</h2>
+  <span class="hand">כל מצגת = נושא אחד, ותתי־הנושאים בפנים ↓</span>
  </div>
+ <div class="unit-rule" aria-hidden="true"></div>
+ <div class="cards" id="hCards"></div>
+
+ <div class="unit-head">
+  <span class="unit-tab" style="background:#9a6a12">מבחנים לדוגמה</span>
+  <h2>מבחנים</h2>
+  <span class="hand">נושאים: מימדים וגדלים, כוחות 1</span>
+ </div>
+ <div class="unit-rule" aria-hidden="true"></div>
+ <div class="cards minis">
+  <a class="card span3 exc" href="#exam-1"><span class="tape t-amber" aria-hidden="true"></span><h3>מבחן לדוגמה 1</h3><span class="open-link">לפתוח את המבחן ←</span></a>
+  <a class="card span3 exc" href="#exam-2"><span class="tape t-rose" aria-hidden="true"></span><h3>מבחן לדוגמה 2</h3><span class="open-link">לפתוח את המבחן ←</span></a>
+  <a class="card span3 exc" href="#exam-3"><span class="tape t-teal" aria-hidden="true"></span><h3>מבחן לדוגמה 3</h3><span class="open-link">לפתוח את המבחן ←</span></a>
+  <a class="card span3 exc" href="#exam-lect"><span class="tape t-plum" aria-hidden="true"></span><h3>מבחן שאלות המרצה</h3><span class="open-link">לפתוח את המבחן ←</span></a>
+ </div>
+
+ <div class="unit-head">
+  <span class="unit-tab" style="background:#4c5266">הכלים שלי</span>
+  <h2>כלים</h2>
+ </div>
+ <div class="unit-rule" aria-hidden="true"></div>
+ <div class="cards minis">
+  <a class="card span2 exc" href="#units-table"><h3>טבלת יחידות והמרות</h3><span class="open-link">לפתוח ←</span></a>
+  <a class="card span2 exc" href="#review"><h3>הטעויות שלי</h3><span class="open-link">לפתוח ←</span></a>
+  <a class="card span2 exc" href="#me"><h3>ההתקדמות שלי</h3><span class="open-link">לפתוח ←</span></a>
+ </div>
+
  <details class="habout">
   <summary>על הקורס (מתוך שקף הפתיחה, ד"ר אסנת רוה)</summary>
   <ul>
@@ -1262,15 +1559,7 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
 <div class="wrap pager"></div></section>
 
 <section class="page nb" id="decomp" data-g="2">
- <header class="lhead">
-  <div class="ltag"><i></i><span>כוחות ווקטורים</span><span>·</span><span>מדידת כוחות, וקטורים</span><span>·</span><span>שיעור 14 מתוך 32</span></div>
-  <h1>פירוק כוח לרכיבים</h1>
-  <dl class="lmeta">
-   <div><dt>המטרה</dt><dd>בסוף השיעור אני יודע/ת לפרק כוח לרכיב X ולרכיב Y, ולהרכיב שני רכיבים חזרה לכוח אחד.</dd></div>
-   <div><dt>צריך לדעת</dt><dd><a href="#trig">טריגונומטריה</a> (sin, cos, tan)</dd></div>
-   <div><dt>זמן משוער</dt><dd>כ־20 דקות</dd></div>
-  </dl>
- </header>
+
 
  <div class="topic" id="decomp--idea" data-nav="מכוח לרכיבים"><i></i><h2>מכוח לרכיבים</h2></div>
  <ul class="lbl">
@@ -1278,7 +1567,7 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
   <li><b class="k">הבחירה הנוחה</b><span>בוחרים את דרך הפירוק הנוחה: כוח אחד <b>מקביל לציר X</b> והשני <b>מקביל לציר Y</b>. נוצר משולש ישר זווית.</span></li>
   <li><b class="k">הנוסחאות</b><span>
    <span class="fbox"><span class="tex" data-tex="\cos\alpha=\dfrac{F_x}{F}\;\Rightarrow\;F_x=F\cos\alpha">cos α = Fx/F ⇒ Fx = F·cos α</span><span class="tex" data-tex="\sin\alpha=\dfrac{F_y}{F}\;\Rightarrow\;F_y=F\sin\alpha">sin α = Fy/F ⇒ Fy = F·sin α</span></span>
-   <span class="must">רכיב X הוא <span class="tex" data-tex="F_x=F\cos\alpha">Fx = F·cos α</span>, ורכיב Y הוא <span class="tex" data-tex="F_y=F\sin\alpha">Fy = F·sin α</span>.</span><span class="mnote">לזכור!</span>
+   <span class="must">רכיב X הוא <span class="tex" data-tex="F_x=F\cos\alpha">Fx = F·cos α</span>, ורכיב Y הוא <span class="tex" data-tex="F_y=F\sin\alpha">Fy = F·sin α</span>.</span>
   </span></li>
   <li><b class="k">סימונים</b><span><span class="tex" data-tex="F">F</span> = גודל הכוח המקורי, <span class="tex" data-tex="\alpha">α</span> = זווית הכוח (ביחס לציר X).</span></li>
  </ul>
@@ -1290,17 +1579,17 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
    <div class="legendl"><span><i></i>הכוח F</span><span><i class="c"></i>הרכיבים Fx, Fy</span><span><i class="d"></i>קווי היטל</span></div>
   </div>
   <div class="simctl">
-   <p class="task" id="decTask">המשימה: להגיע ל־<span class="m">Fx = 100 N</span> בזווית <span class="m">α = 60°</span>.</p>
+   <p class="task" id="decTask"></p>
    <div class="ctl">
-    <label><span>גודל F</span><span class="rng"><small>1 N</small><input type="range" id="dF" min="1" max="250" step="0.5" value="200" aria-label="גודל הכוח F בניוטון"><small>250 N</small></span><output id="dFo"></output></label>
-    <label><span>זווית α</span><span class="rng"><small>0°</small><input type="range" id="dA" min="0" max="90" step="1" value="30" aria-label="זווית α במעלות"><small>90°</small></span><output id="dAo"></output></label>
+    <label><span>גודל F</span><span class="rng"><small>1 N</small><input type="range" id="dF" min="1" max="250" step="0.5" value="5" aria-label="גודל הכוח F בניוטון"><small>250 N</small></span><output id="dFo"></output></label>
+    <label><span>זווית α</span><span class="rng"><small>0°</small><input type="range" id="dA" min="0" max="90" step="1" value="60" aria-label="זווית α במעלות"><small>90°</small></span><output id="dAo"></output></label>
    </div>
    <div class="btns">
     <button id="dPlay" aria-pressed="false">▶ הנפשת הזווית</button>
     <button id="dReset">איפוס</button>
    </div>
    <div class="btns" aria-label="ערכים מהמצגת">
-    <button data-dp="200,30">200N, 30°</button><button data-dp="2.5,30">2.5N, 30°</button><button data-dp="12,30">12N, 30°</button><button data-dp="10,60">10N, 60°</button>
+    <button data-dp="5,60">5N, 60°</button><button data-dp="200,30">200N, 30°</button><button data-dp="2.5,30">2.5N, 30°</button><button data-dp="12,30">12N, 30°</button><button data-dp="10,60">10N, 60°</button>
    </div>
    <div class="simres" id="decOut" aria-live="polite"></div>
   </div>
@@ -1332,12 +1621,12 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
  </div>
  <div class="pr" data-set="decomp"></div>
 
- <h2 class="sub" id="decomp--chk" data-nav="בדיקה בסוף השיעור" style="font-size:22px;border-top:1px solid var(--rule2);padding-top:14px">בדיקה בסוף השיעור</h2>
- <p class="muted">שלוש שאלות. השיעור מסומן כ"סיימתי" אחרי שאני עונה נכון על כולן. שאלה שטעיתי בה נכנסת ל<a href="#review">הטעויות שלי</a>.</p>
+ <h2 class="sub" id="decomp--chk" data-nav="בדיקה בסוף הסעיף" style="font-size:22px;border-top:1px solid var(--rule2);padding-top:14px">בדיקה בסוף הסעיף</h2>
+ <p class="muted">שלוש שאלות. הסעיף מסומן כ"סיימתי" אחרי שאני עונה נכון על כולן. שאלה שטעיתי בה נכנסת ל<a href="#review">הטעויות שלי</a>.</p>
  <div class="chk" id="decChk"></div>
  <div class="chkst" id="decChkSt" aria-live="polite"></div>
 
- <nav class="lnav" aria-label="מעבר בין שיעורים"><a href="#trig">→ טריגונומטריה</a><a href="#space">חיבור כוחות במרחב ←</a></nav>
+
  <details class="srcs"><summary>מקורות</summary>
   <p>ההסבר, הנוסחאות, הדוגמה הפתורה (שאלה 4) והתרגול: מצגת "כוחות 1: מדידת כוחות, וקטורים" (ד"ר אסנת רוה). שאלות הבדיקה: מתוך מאגר השאלות של האתר לפרקי הכוחות, שנבנה מאותן מצגות.</p>
  </details>
@@ -2452,7 +2741,7 @@ function axes(t,W,H){return ln(12,t.oy,W-12,t.oy,C.m,1.2)+ln(t.ox,H-12,t.ox,12,C
 }
 
 /* ---------- DECOMPOSE (notebook lesson) ---------- */
-{const el=$('#decFig'),s=$('#decSvg');const st={F:200,a:30};let anim=null;
+{const el=$('#decFig'),s=$('#decSvg');const st={F:5,a:60};let anim=null;
  const nice=v=>{const p=10**Math.floor(Math.log10(v));for(const m of [1,2,2.5,5,10])if(m*p>=v)return m*p;return 10*p};
  const rd=watch(el,(W,H)=>{
   const fx=st.F*Math.cos(rad(st.a)),fy=st.F*Math.sin(rad(st.a));
@@ -2474,11 +2763,11 @@ function axes(t,W,H){return ln(12,t.oy,W-12,t.oy,C.m,1.2)+ln(t.ox,H-12,t.ox,12,C
  const upd=()=>{$('#dF').value=st.F;$('#dA').value=st.a;$('#dFo').textContent=st.F+' N';$('#dAo').textContent=st.a+'°';
   const fx=st.F*Math.cos(rad(st.a)),fy=st.F*Math.sin(rad(st.a));
   $('#decOut').innerHTML=`<div><b>נתונים:</b> <span class="m">F = ${st.F} N, α = ${st.a}°</span></div><div><b>הצבה:</b> <span class="m x">Fx = ${st.F} × cos(${st.a}°) = ${r2(fx)} N</span></div><div><b>&nbsp;</b> <span class="m y">Fy = ${st.F} × sin(${st.a}°) = ${r2(fy)} N</span></div><div class="note" style="margin:4px 0 0">במחשבון: <span dir="ltr" style="display:inline-block"><span class="kbd">${st.F}</span> <span class="kbd">×</span> <span class="kbd">cos</span> <span class="kbd">${st.a}</span> <span class="kbd">=</span></span></div>`;
-  const hit=st.a===60&&Math.abs(fx-100)<0.3;task.classList.toggle('ok',hit);task.innerHTML=hit?'✓ הגעתי: <span class="m">F = 200 N, α = 60° ⇒ Fx = 100 N</span>.':'המשימה: להגיע ל־<span class="m">Fx = 100 N</span> בזווית <span class="m">α = 60°</span>.';rd()};
+  const hit=st.F===200&&st.a===30;task.classList.toggle('ok',hit);task.innerHTML=hit?'✓ יצא כמו במצגת: <span class="m">Fx = 173.21 N, Fy = 100 N</span>.':'המשימה (מתוך "דוגמה חישובית" במצגת התוספת): לכוון <span class="m">F = 200 N</span> ו־<span class="m">α = 30°</span>, ולבדוק שיוצא <span class="m">Fx = 173.2 N, Fy = 100 N</span>.';rd()};
  const stop=()=>{if(anim){cancelAnimationFrame(anim);anim=null}$('#dPlay').textContent='▶ הנפשת הזווית';$('#dPlay').setAttribute('aria-pressed','false')};
  $('#dF').oninput=e=>{st.F=+e.target.value;upd()};$('#dA').oninput=e=>{stop();st.a=+e.target.value;upd()};
  document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{stop();const[F,a]=b.dataset.dp.split(',').map(Number);st.F=F;st.a=a;upd()});
- $('#dReset').onclick=()=>{stop();st.F=200;st.a=30;upd()};
+ $('#dReset').onclick=()=>{stop();st.F=5;st.a=60;upd()};
  $('#dPlay').onclick=()=>{if(anim){stop();return}if(reduce){st.a=45;upd();return}let t0=null,a0=st.a;$('#dPlay').textContent='⏸ עצירה';$('#dPlay').setAttribute('aria-pressed','true');const step=ts=>{t0??=ts;const p=((ts-t0)/6000+a0/180)%1;st.a=Math.round(90*(p<.5?p*2:2-p*2));upd();anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
  const inv=()=>{const x=+$('#ix').value,y=+$('#iy').value;if(!x&&!y){$('#invOut').textContent='צריך להזין ערכים';return}const F=Math.hypot(x,y),a=deg(Math.atan(Math.abs(y)/Math.abs(x||1e-9)));
   $('#invOut').innerHTML=`<div><span class="m">F = √(${x}² + ${y}²) = <b class="rr">${r2(F)} N</b></span></div><div><span class="m">α = tan⁻¹(${y}/${x}) = <b class="rr">${r2(a)}°</b></span></div><div class="note">רצף הלחיצות במחשבון: <span dir="ltr" style="display:inline-block"><span class="kbd">SHIFT</span> → <span class="kbd">tan</span> → <span class="kbd">(${y}÷${x})</span> → <span class="kbd">=</span></span></div>`};
@@ -2679,7 +2968,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   const pw=W/3;P=[0,1,2].map(k=>Array.from({length:N},(_,i)=>{const x0=k*pw+pw/2-50+(i%6)*20,y0=H-40-Math.floor(i/6)*20;return{k,hx:x0,hy:y0,x:k===2?k*pw+20+Math.random()*(pw-40):x0,y:k===2?30+Math.random()*(H-80):(k===1?H-40-Math.floor(i/9)*16:y0),vx:(Math.random()-.5)*(k===2?3:k===1?1:0),vy:(Math.random()-.5)*(k===2?3:k===1?1:0)}}))};
  const ro=new ResizeObserver(()=>{init();frame(true)});ro.observe(el);
  const frame=(once)=>{if(!P)return;const c=cv.getContext('2d'),cs=getComputedStyle(document.body),ink=cs.getPropertyValue('--navy'),mu=cs.getPropertyValue('--line'),tx=cs.color;c.clearRect(0,0,W,H);const pw=W/3;
-  ['מוצק','נוזל','גז'].forEach((t,k)=>{c.strokeStyle=mu;c.lineWidth=2;c.strokeRect(k*pw+10,14,pw-20,H-40);c.fillStyle=tx;c.font='500 15px Calibri,Carlito,Assistant, Arial';c.textAlign='center';c.fillText(t,k*pw+pw/2,H-8)});
+  ['מוצק','נוזל','גז'].forEach((t,k)=>{c.strokeStyle=mu;c.lineWidth=2;c.strokeRect(k*pw+10,14,pw-20,H-40);c.fillStyle=tx;c.font='500 15px Heebo,Calibri,Carlito, Arial';c.textAlign='center';c.fillText(t,k*pw+pw/2,H-8)});
   c.fillStyle=ink;for(const arr of P)for(const p of arr){if(!once&&!reduce){if(p.k===0){p.x=p.hx+(Math.random()-.5)*3;p.y=p.hy+(Math.random()-.5)*3}else{p.x+=p.vx;p.y+=p.vy;const x0=p.k*pw+16,x1=(p.k+1)*pw-16,y0=p.k===1?H*.45:20,y1=H-32;if(p.x<x0||p.x>x1)p.vx*=-1;if(p.y<y0||p.y>y1)p.vy*=-1;p.x=Math.max(x0,Math.min(x1,p.x));p.y=Math.max(y0,Math.min(y1,p.y))}}c.beginPath();c.arc(p.x,p.y,6,0,7);c.fill()}};
  const loop=()=>{if(cv.offsetParent)frame(false);requestAnimationFrame(loop)};if(!reduce)requestAnimationFrame(loop);
 }
@@ -2881,11 +3170,11 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  const units=[...document.querySelectorAll('aside .unit')];
  CH.forEach(c=>{const last=document.getElementById(c.p[c.p.length-1]);const sec=document.createElement('section');sec.className='band page quizpg';sec.id='quiz-'+c.id;sec.dataset.ch=c.id;
   sec.innerHTML=`<div class="wrap"><h2>מבחן פרק: ${c.t}</h2><p class="lead2">שאלות קצרות מתוך החומר של הפרק. אחרי כל תשובה מקבלים משוב מיידי והסבר. שאלה שטעית בה תחזור אלייך בעמוד "חזרה מרווחת" אחרי יום, ואחר כך במרווחים הולכים וגדלים.</p><div class="qz" id="qz-${c.id}"></div><h3 class="sec-h">התאמת מושג להגדרה</h3><p class="muted">גררו כל מושג אל ההגדרה שלו, או הקישו על מושג ואז על ההגדרה.</p><div class="mt" id="mt-${c.id}"></div></div><div class="wrap pager"></div>`;
-  last.after(sec);const u=units.find(u=>u.querySelector('h4').textContent.trim()===c.t);if(u)u.insertAdjacentHTML('beforeend',`<a href="#quiz-${c.id}" class="qlink">מבחן הפרק</a>`)});
+  last.after(sec);const u=units.find(u=>u.querySelector('h4')?.textContent.trim()===c.t);if(u)u.insertAdjacentHTML('beforeend',`<a href="#quiz-${c.id}" class="qlink">מבחן הפרק</a>`)});
  const main=document.getElementById('main');
  main.insertAdjacentHTML('beforeend',`<section class="band page meta" id="map" data-chip="מסלול הלמידה"><div class="wrap"><h2>מפת הקורס</h2><p class="lead2">כל הפרקים כמסלול אחד. תחנה מלאה היא שיעור שהושלם, הטבעת המודגשת היא השיעור הבא שלך, והכוכבים הם מבחני הפרקים.</p><div class="mapbox" id="mapBox"></div></div></section>
 <section class="band page meta" id="review" data-chip="חזרה מרווחת"><div class="wrap"><h2>הטעויות שלי</h2><p class="lead2">שאלות שטעית בהן חוזרות אלייך אחרי יום, ואם עונים נכון – אחרי 3 ימים, 7 ימים ו־14 ימים. ככה החומר נשמר בזיכרון לטווח ארוך.</p><div id="revBox"></div></div></section>
-<section class="band page meta" id="me" data-chip="נקודות, תגים ורצף"><div class="wrap"><h2>ההתקדמות שלי</h2><div id="meBox"></div></div></section>`);
+<section class="band page meta" id="me" data-chip="ההתקדמות שלי"><div class="wrap"><h2>ההתקדמות שלי</h2><div id="meBox"></div></div></section>`);
  const tb=document.querySelector('.topbar');tb.insertAdjacentHTML('beforeend',`<div class="hud"><a href="#me" class="hchip warm" id="hStreak" title="רצף ימים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 7-8 7-13z"/></svg><b>0</b></a><a href="#me" class="hchip" id="hPts" title="נקודות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><b>0</b></a><button id="focusBtn" class="ib" aria-label="מצב פוקוס" title="מצב פוקוס"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="setBtn" class="ib" aria-label="הגדרות תצוגה" title="תצוגה" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button><div class="pop" id="setPop" hidden><div class="pl">גודל טקסט</div><div class="seg" id="fsSeg"><button data-fs="1">א</button><button data-fs="1.12" style="font-size:18px">א</button><button data-fs="1.25" style="font-size:21px">א</button></div><div class="pl">מצב תצוגה</div><div class="seg" id="thSeg"><button data-th="">אוטומטי</button><button data-th="light">בהיר</button><button data-th="dark">כהה ללילה</button></div></div></div>`);
  document.body.insertAdjacentHTML('beforeend',`<div id="rprog" aria-hidden="true"><i></i></div><nav id="toc" aria-label="בעמוד הזה" hidden></nav><div id="toast" role="status" aria-live="polite"></div><button id="hlBtn" hidden>הדגשה</button><button id="focusExit" hidden>יציאה ממצב פוקוס</button>`);
 }
@@ -2910,9 +3199,9 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  const BD=[['first','צעד ראשון','סיימת את השיעור הראשון','star'],['ch1','פרק 1 הושלם','גדלים ויחידות פיזיקליות','book'],['ch2','פרק 2 הושלם','יחידות מידה והמרות','book'],['ch3','פרק 3 הושלם','מסה ומשקל','book'],['ch4','פרק 4 הושלם','נפח וצפיפות','book'],['ch5','פרק 5 הושלם','כוחות 1','book'],['ch6','פרק 6 הושלם','מצגת התוספת','book'],['ch7','פרק 7 הושלם','חוק ראשון ושלישי','book'],['ch8','פרק 8 הושלם','סוגי כוחות וחיכוך','book'],['ch9','פרק 9 הושלם','החוק השני של ניוטון','book'],['perfect','ציון מושלם','100% במבחן פרק','trophy'],['match','מתאים מושלם','התאמה מלאה בלי אף טעות','link'],['streak3','רצף 3 ימים','למדת 3 ימים ברצף','flame'],['streak7','שבוע רצוף','למדת 7 ימים ברצף','flame'],['review5','חוזרת מנוסה','5 תשובות נכונות בחזרה מרווחת','repeat'],['pts100','100 נקודות','צברת 100 נקודות','star'],['hl','מדגישה','הדגשה ראשונה בטקסט','pen']];
  const IC={star:'<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-1 .2V20a2 2 0 0 1 2-2h4z"/>',trophy:'<path d="M7 3h10v5a5 5 0 0 1-10 0zM5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M10 14h4v4h3v3H7v-3h3z"/>',link:'<path d="M9 15l6-6M8 11l-3 3a3 3 0 0 0 5 5l3-3M16 13l3-3a3 3 0 0 0-5-5l-3 3"/>',flame:'<path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 7-8 7-13z"/>',repeat:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',check:'<path d="M5 12l4 4 10-10"/>'};
  const svgI=(k,c='')=>`<svg viewBox="0 0 24 24" class="ico ${c}" aria-hidden="true">${IC[k]}</svg>`;
- const badge=id=>{if(S.badges[id])return;S.badges[id]=today();save();const b=BD.find(x=>x[0]===id);if(b)setTimeout(()=>toast('תג חדש: '+b[1],true),900)};
+ const badge=id=>{if(S.badges[id])return;S.badges[id]=today();save();const b=BD.find(x=>x[0]===id);};
  const activity=()=>{const t=today();if(S.st.last!==t){S.st.streak=(S.st.last===addDays(-1))?S.st.streak+1:1;S.st.last=t}if(S.st.streak>=3)badge('streak3');if(S.st.streak>=7)badge('streak7')};
- const award=(n,msg)=>{S.pts+=n;activity();if(S.pts>=100)badge('pts100');save();toast(`+${n} נקודות · ${msg}`);hud()};
+ const award=(n,msg)=>{S.pts+=n;activity();if(S.pts>=100)badge('pts100');save();hud()};
  const hud=()=>{$('#hStreak b').textContent=curStreak();$('#hPts b').textContent=S.pts;const due=dueList().length,dn=$('#dueN');dn.hidden=!due;dn.textContent=due};
  /* lessons */
  const chPct=c=>Math.round(c.p.filter(p=>S.done[p]).length/c.p.length*100);
@@ -3058,16 +3347,16 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   svg.innerHTML=`<path d="${d}" class="mp0"/><path d="${dd}" class="mp1"/>`};
  const roM=new ResizeObserver(()=>drawPath());roM.observe(mapBox);
  /* me */
- const renderMe=()=>{const n=Object.keys(S.done).filter(p=>lessons.includes(p)).length;$('#meBox').innerHTML=`<div class="mestats"><div class="stat"><b>${S.pts}</b><span>נקודות</span></div><div class="stat warm">${svgI('flame','sm')}<b>${curStreak()}</b><span>ימי רצף</span></div><div class="stat"><b>${n}/${lessons.length}</b><span>שיעורים הושלמו</span></div><div class="stat"><b>${Object.keys(S.badges).length}/${BD.length}</b><span>תגים</span></div></div>
-  <h3 class="sec-h">התקדמות לפי פרק</h3><div class="chbars">${CH.map(c=>`<a href="#${c.p.find(p=>!S.done[p])||'quiz-'+c.id}" style="--gc:${GCOL[c.id]}"><span>${c.t}</span><i><b style="width:${chPct(c)}%"></b></i><em>${chPct(c)}%</em></a>`).join('')}</div>
-  <h3 class="sec-h">תגים</h3><div class="badges">${BD.map(([id,t,d,ic])=>`<div class="bdg${S.badges[id]?' got':''}">${svgI(ic)}<b>${t}</b><span>${d}</span></div>`).join('')}</div>
-  <p class="muted" style="margin-top:22px">ההתקדמות וההדגשות נשמרות בדפדפן במכשיר הזה.</p><div class="btns"><button id="resetAsk">איפוס ההתקדמות</button><span id="resetConf" hidden>בטוחה? <button id="resetYes" class="warnb">כן, לאפס הכל</button> <button id="resetNo">ביטול</button></span></div>`;
+ const renderMe=()=>{const A=window.ATLAS,TT=A.TOPICS||[];const pg=$('#me');const h=pg?.querySelector('h1,h2');if(h)h.textContent='ההתקדמות שלי';
+  $('#meBox').innerHTML=`<div class="meT">${TT.map(T=>{const d=A.tPct(T),t=T.les.length;return `<a class="meRow" href="${T.home}" style="--tc:var(--topic-${T.n})"><span class="n">${T.n}</span><b>${esc(T.t)}</b><span class="bar"><i style="width:${Math.round(d/t*100)}%"></i></span><span class="v">${d} מתוך ${t} סעיפים</span>${A.tDone(T)?A.stampHTML():''}</a>`}).join('')}</div>
+  <p class="muted" style="margin-top:22px">ההתקדמות נשמרת בדפדפן במכשיר הזה.</p><div class="btns"><button id="resetAsk">איפוס ההתקדמות</button><span id="resetConf" hidden>בטוחה? <button id="resetYes" class="warnb">כן, לאפס הכל</button> <button id="resetNo">ביטול</button></span></div>`;
   $('#resetAsk').onclick=()=>{$('#resetConf').hidden=false};$('#resetNo').onclick=()=>{$('#resetConf').hidden=true};$('#resetYes').onclick=()=>{S={done:{},pts:0,badges:{},srs:{},notes:{},hl:{},set:S.set,st:{streak:0,last:''},cnt:{rev:0},qok:{}};save();location.reload()}};
+
  /* home dashboard */
  const renderHome=()=>{window.ATLAS.home&&window.ATLAS.home()};
  /* TOC + reading progress */
  const toc=$('#toc'),rp=$('#rprog i');let heads=[];
- const buildToc=()=>{const pg=document.querySelector('.page.act');heads=[];if(!pg||pg.id==='home'||pg.classList.contains('meta')){toc.hidden=true;document.body.classList.remove('hastoc');return}
+ const buildToc=()=>{const pg=document.querySelector('.page.act');heads=[];if(!pg||pg.id==='home'||pg.matches('.meta,.tpage')){toc.hidden=true;document.body.classList.remove('hastoc');return}
   heads=[...pg.querySelectorAll('h3')].filter(h=>!h.closest('.glass,.pban,.lcard,.qq,details,.tool')&&h.offsetParent);heads.forEach((h,i)=>{if(!h.id)h.id=pg.id+'-h'+i});
   if(heads.length<2){toc.hidden=true;document.body.classList.remove('hastoc');return}toc.hidden=false;document.body.classList.add('hastoc');toc.innerHTML=`<b>בעמוד הזה</b>`+heads.map(h=>`<a href="#${pg.id}" data-h="${h.id}">${esc(h.textContent)}</a>`).join('');spy()};
  toc.addEventListener('click',e=>{const a=e.target.closest('a[data-h]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.h).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
@@ -3103,9 +3392,98 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
 }
 
 
+/* ---------- TOPICS: one presentation = one topic = one page ---------- */
+{const A=window.ATLAS,{S,save,esc,lessons}=A;
+ const TOPICS=[
+  {id:'dims',n:1,t:'מימדים וגדלים',sub:'גדלים ויחידות, מסה ומשקל, נפח וצפיפות',src:'מצגת "מימדים וגדלים"',
+   parts:[{ids:['dim-intro','dim-units','quiz-1','dim-prefix','dim-convert','dim-sci','quiz-2','dim-mass','dim-g','quiz-3','dim-volume','dim-density','quiz-4']}]},
+  {id:'forces-1',n:2,t:'כוחות 1',sub:'מדידת כוחות, וקטורים · זיהוי, פירוק וחישוב',src:'מצגת "כוחות 1" ומצגת התוספת',built:true,
+   parts:[{h:'מצגת "כוחות 1": מדידת כוחות, וקטורים',ids:['force','mark','line','trig','decomp','space','examples','quiz-5']},
+          {h:'מצגת התוספת: כוחות ווקטורים, זיהוי, פירוק וחישוב צעד אחר צעד',ids:['film','lab','toolbox','quiz-6']}]},
+  {id:'forces-2',n:3,t:'כוחות 2',sub:'חוקי ניוטון',src:'מצגת "כוחות 2"',
+   parts:[{ids:['nw-intro','nw-first','nw-third','quiz-7','nw-types','nw-combo','nw-friction','nw-fricprob','quiz-8','nw-second','nw-secex','quiz-9']}]}];
+ const NAME={force:'מהו כוח',mark:'סימון כוח',line:'שקול כוחות על קו אחד',trig:'מבוא לטריגונומטריה',decomp:'פירוק כוח לרכיבים',space:'חיבור כוחות במרחב',examples:'דוגמאות פתורות מהמצגות','quiz-5':'בוחן: מדידת כוחות, וקטורים',film:'סרטון: חיבור כוחות צעד אחר צעד',lab:'מחשבון שיטת הטבלה',toolbox:'ארגז הכלים השלם: גזרו ושמרו','quiz-6':'בוחן: זיהוי, פירוק וחישוב'};
+ TOPICS.forEach(T=>{T.ids=T.parts.flatMap(p=>p.ids);T.les=T.ids.filter(i=>lessons.includes(i));T.home=T.built?'#'+T.id:'#'+T.ids[0]});
+ const topicOf=id=>TOPICS.find(T=>T.ids.includes(id));
+ const tPct=T=>T.les.filter(i=>S.done[i]).length;
+ const tDone=T=>T.les.every(i=>S.done[i]);
+ Object.assign(A,{TOPICS,topicOf,tPct,tDone,NAME});
+ /* hand-drawn bits (inline SVG, decorative) */
+ const HAND={
+  under:'<svg class="hund" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 60 4, 120 12, 180 7 S 270 5, 297 8"/><path d="M40 12 C 110 8, 200 12, 260 10" opacity=".55"/></svg>',
+  circ:'<svg class="hcirc" viewBox="0 0 60 60" aria-hidden="true"><path d="M31 5 C 48 4, 57 17, 55 32 C 53 48, 38 57, 25 55 C 11 53, 4 41, 6 27 C 8 14, 19 6, 34 7"/></svg>',
+  oval:'<svg class="hoval" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M104 6 C 160 4, 196 16, 195 31 C 193 47, 150 56, 98 55 C 45 54, 5 46, 5 30 C 6 15, 45 5, 112 8"/></svg>',
+  arrow:'<svg class="harr" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 8 C 26 4, 52 12, 72 30"/><path d="M60 29 L 73 31 L 70 18"/></svg>',
+  check:'<svg class="hchk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 C 6 15, 8 17, 10 19 C 13 13, 17 8, 21 4"/></svg>',
+  spring:'<svg class="doodle" viewBox="0 0 120 170" aria-hidden="true"><path d="M20 10 H100"/><path d="M60 10 V28 C 90 32, 90 40, 60 44 C 30 48, 30 56, 60 60 C 90 64, 90 72, 60 76 C 30 80, 30 88, 60 92 C 90 96, 90 104, 60 108 V120"/><rect x="40" y="120" width="40" height="30" rx="3"/><path d="M60 150 V166"/><path d="M54 159 L60 167 L66 159"/></svg>',
+  push:'<svg class="doodle" viewBox="0 0 150 110" aria-hidden="true"><path d="M5 95 H145"/><rect x="70" y="50" width="50" height="45" rx="3"/><path d="M14 72 H64"/><path d="M54 64 L66 72 L54 80"/><path d="M95 50 V12"/><path d="M88 22 L95 10 L102 22"/></svg>',
+  pend:'<svg class="doodle" viewBox="0 0 120 160" aria-hidden="true"><path d="M15 10 H105"/><path d="M60 10 L88 118"/><circle cx="91" cy="130" r="13"/><path d="M60 10 V120" stroke-dasharray="4 6"/><path d="M60 40 C 66 40, 70 38, 68 32"/></svg>'};
+ A.HAND=HAND;
+ const stampHTML=()=>`<span class="stamp">${HAND.check}סיימתי</span>`;
+ A.stampHTML=stampHTML;
+ /* ---- build the topic page for every built topic ---- */
+ const TC=['#2e7d6b','#a9532f','#7766a8'];
+ A.TC=TC;
+ const ARROW='<svg class="arrow" style="right:-58px;top:16px" viewBox="0 0 56 44" aria-hidden="true"><path d="M4 6 C 26 2, 44 10, 50 30 M40 24 L50 32 L52 18"/></svg>';
+ const ARROWR='<svg class="arrow red" style="right:-54px;top:8px" viewBox="0 0 56 44" aria-hidden="true"><path d="M6 38 C 24 40, 42 32, 50 14 M40 20 L51 12 L53 26"/></svg>';
+ const OVAL='<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M100 4 C 160 2, 196 12, 194 30 C 192 50, 140 58, 92 56 C 40 54, 6 46, 8 28 C 10 10, 70 3, 128 6"/></svg>';
+ TOPICS.filter(T=>T.built).forEach(T=>{
+  const first=document.getElementById(T.ids[0]);if(!first)return;
+  const pg=document.createElement('section');pg.className='page tpage';pg.id=T.id;pg.dataset.t=T.n;pg.style.setProperty('--tc',`var(--t${T.n})`);pg.style.setProperty('--tcs',TC[T.n-1]);
+  let k=0;
+  const idx=T.parts.map(p=>(p.h?`<span class="pt">${esc(p.h)}</span>`:'')+p.ids.map(id=>`<a href="#${id}" data-si="${id}">${++k} · ${esc(NAME[id]||id)}</a>`).join('')).join('');
+  pg.innerHTML=`<header class="thead">
+    <span class="crumb">נושא ${T.n} מתוך ${TOPICS.length} · ${esc(T.src)} · כל תתי־הנושאים כאן בעמוד אחד</span>
+    <h1 class="ttl">${esc(T.t)}</h1>
+    <p class="goal">${esc(T.sub)}</p>
+    <div class="tmeta"><a class="btn" id="tCont" href="#${T.ids[0]}"></a><span id="tProgM"></span><span>${T.ids.length} תתי־נושאים</span></div>
+    <nav class="sub-index" aria-label="תתי־הנושאים בעמוד הזה"><span class="lbl">בעמוד הזה:</span>${idx}</nav>
+   </header>`;
+  first.before(pg);
+  let n=0;
+  T.parts.forEach((p,pi)=>{
+   if(pi>0){const d=document.createElement('div');d.className='tpart';d.innerHTML=`<span>חלק ב׳ · ${esc(p.h)}</span>`;pg.append(d)}
+   p.ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;n++;
+    el.classList.remove('page','act','band','alt','hero');el.classList.add('tsec');el.dataset.sec=n;
+    el.querySelectorAll(':scope .pager,:scope .lend,:scope>header.lhead,:scope nav.lnav').forEach(x=>x.remove());
+    if(id!=='decomp'){const h=el.querySelector('h1,h2');if(h)h.remove()}
+    const body=document.createElement('div');body.className='tbody';body.append(...el.childNodes);
+    body.insertAdjacentHTML('afterbegin',`<h2 class="sec-title"><span class="n">${n}</span><span>${esc(NAME[id]||id)}</span><span class="done-mark" hidden>· סיימתי ✓</span></h2>`);
+    const side=document.createElement('div');side.className='side';side.setAttribute('role','complementary');side.setAttribute('aria-label','הערות שוליים');
+    el.append(body,side);
+    pg.append(el)})});
+  const end=document.createElement('footer');end.className='tend';
+  const nT=TOPICS[T.n],pT=TOPICS[T.n-2];
+  end.innerHTML=`<div class="tdone"><button type="button" id="tDoneBtn" class="pri"></button><span id="tDoneSt" aria-live="polite"></span></div>
+   <nav class="tnav" aria-label="מעבר בין נושאים">${pT?`<a href="${pT.home}"><small>הנושא הקודם</small>→ ${esc(pT.t)}</a>`:'<span></span>'}${nT?`<a href="${nT.home}"><small>הנושא הבא</small>${esc(nT.t)} ←</a>`:''}</nav>
+   <p class="srcl">מקורות: מצגת "כוחות 1: מדידת כוחות, וקטורים" (ד"ר אסנת רוה) ומצגת "כוחות ווקטורים: זיהוי, פירוק וחישוב – צעד אחר צעד" (מצגת התוספת).</p>`;
+  pg.append(end);
+  /* ---- notebook layer, only on existing text ---- */
+  const q=s=>pg.querySelector(s);
+  const side=id=>q('#'+id+'>.side');
+  /* marker on one key sentence */
+  const mk=(root,needle)=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const i=t.data.indexOf(needle);if(i<0)continue;const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+needle.length);const m=document.createElement('span');m.className='hl';r.surroundContents(m);return}};
+  mk(q('#force'),'תיאור שלם של כוח המופעל על גוף כולל שני נתונים:');
+  const must=q('#decomp .must');if(must)must.classList.add('marker');
+  /* one hand-circled key formula */
+  const fx=q('#decomp .fbox .tex');if(fx){const w=document.createElement('span');w.className='circled';fx.before(w);w.append(fx);w.insertAdjacentHTML('beforeend',OVAL)}
+  /* margin notes, sticky note and doodles live in the margin column of their section */
+  const add=(id,html)=>{const s=side(id);if(s)s.insertAdjacentHTML('beforeend',html)};
+  add('decomp',`<div class="note-wrap"><p class="margin-note">cos ליד הזווית!<br><span class="ltr">Fx = F·cos α</span></p>${ARROW}</div>`);
+  add('decomp',`<div class="note-wrap"><p class="margin-note red">במחשבון:<br>SHIFT ואז tan</p>${ARROWR}</div>`);
+  add('decomp',`<div aria-hidden="true">${HAND.spring.replace('class="doodle"','class="doodle" width="120" height="150"')}</div>`);
+  const w=q('#mark .warn');if(w){const sn=document.createElement('div');sn.className='stickyn';sn.setAttribute('role','note');sn.innerHTML='<span class="tape t-teal" aria-hidden="true"></span>'+w.innerHTML;w.remove();side('mark')?.append(sn)}
+  add('space',`<div aria-hidden="true">${HAND.push.replace('class="doodle"','class="doodle" width="150" height="110"')}</div>`);
+  /* tape on diagram and simulation cards */
+  pg.querySelectorAll('.simblk').forEach(b=>b.insertAdjacentHTML('afterbegin','<span class="tape t-amber" aria-hidden="true"></span>'));
+  pg.querySelectorAll('.fig').forEach((f,i)=>{if(f.closest('.simblk'))return;const w=document.createElement('div');w.className='figwrap';f.before(w);w.append(f);w.insertAdjacentHTML('afterbegin',`<span class="tape ${['t-teal','t-rose','t-plum','t-amber'][i%4]}" aria-hidden="true"></span>`)});
+  pg.querySelectorAll('.lbl .mnote').forEach(x=>x.remove());
+ });
+}
+
 /* ---------- NOTEBOOK: headers, home, lesson check, exam, mistakes, search, sliders ---------- */
 {const A=window.ATLAS,{S,save,esc,lessons,CH}=A;
- const GRP={1:{n:'גדלים ויחידות',c:'var(--g1)'},2:{n:'כוחות ווקטורים',c:'var(--g2)'},3:{n:'חוקי ניוטון',c:'var(--g3)'},4:{n:'מבחנים',c:'var(--g4)'},5:{n:'הכלים שלי',c:'var(--g4)'}};
+ const GRP={1:{n:'מימדים וגדלים',c:'var(--topic-1)'},2:{n:'כוחות 1',c:'var(--topic-2)'},3:{n:'כוחות 2',c:'var(--topic-3)'},4:{n:'מבחנים לדוגמה',c:'var(--ink-soft)'},5:{n:'הכלים שלי',c:'var(--ink-soft)'}};
  const side=$('#side');
  /* lesson -> unit / group lookup from the sidebar */
  const info={};let g=0;[...side.children].forEach(n=>{if(n.classList.contains('cat'))g=+n.dataset.g;if(n.classList.contains('unit'))n.querySelectorAll('a').forEach(a=>{const id=a.getAttribute('href').slice(1);info[id]??={g,u:n.querySelector('h4')?.textContent.trim()||'',t:a.textContent.trim()}})});
@@ -3116,32 +3494,69 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  document.querySelectorAll('.utf summary>b.m').forEach(b=>{const k=b.textContent.replace(/\s+/g,' ').trim();if(TX[k]){b.classList.remove('m');b.classList.add('tex');b.dataset.tex=TX[k]}});
  const tex=root=>{if(!window.katex)return;root.querySelectorAll('.tex[data-tex]').forEach(e=>{e.dataset.alt??=e.textContent.trim();try{katex.render(e.dataset.tex,e,{throwOnError:false,output:'html'})}catch(x){}})};tex(document);
  /* plain lesson header for pages that keep the old layout (no banners, no waves) */
- document.querySelectorAll('.page').forEach(pg=>{if(pg.id==='home'||pg.classList.contains('nb'))return;const h=pg.querySelector('h1,h2');if(!h)return;const i=info[pg.id],ch=pg.dataset.ch;
+ document.querySelectorAll('.page').forEach(pg=>{if(pg.id==='home'||pg.classList.contains('nb')||pg.classList.contains('tpage'))return;const h=pg.querySelector('h1,h2');if(!h)return;const i=info[pg.id],ch=pg.dataset.ch;
   const grp=i?GRP[i.g]:pg.classList.contains('quizpg')?GRP[CH.find(c=>c.id==ch)?.id<=4?1:CH.find(c=>c.id==ch)?.id<=6?2:3]:GRP[5];
-  const tag=[grp?.n,i?.u&&!/^נושאים/.test(i.u)?i.u:'',lnum(pg.id)?`שיעור ${lnum(pg.id)} מתוך ${lessons.length}`:''].filter(Boolean);
+  const tag=[grp?.n,i?.u&&!/^נושאים/.test(i.u)?i.u:''].filter(Boolean);
   const hd=document.createElement('header');hd.className='lhead';hd.style.setProperty('--gc',grp?.c||'var(--g4)');
   hd.innerHTML=`<div class="ltag"><i></i>${tag.map(esc).join('<span>·</span>')}</div><h1>${h.innerHTML}</h1>`;h.remove();
   (pg.querySelector('.wrap')||pg).prepend(hd)});
  document.querySelectorAll('.page.nb').forEach(pg=>{const c=GRP[pg.dataset.g]?.c;if(c)pg.style.setProperty('--gc',c)});
 
- /* ---------- HOME ---------- */
- const drawDiag=()=>{const svg=$('#hDiag svg');if(!svg||svg.dataset.d)return;svg.dataset.d=1;const F=15,a=40,fx=F*Math.cos(rad(a)),fy=F*Math.sin(rad(a)),k=13,ox=92,oy=238;
-  const X=v=>ox+v*k,Y=v=>oy-v*k;let o='';
-  o+=`<rect x="${ox-62}" y="${oy-30}" width="70" height="30" rx="3" style="fill:var(--surface);stroke:var(--mute)" stroke-width="1.2"/>`+txt(ox-27,oy-10,'m',C.m,'middle',13);
-  o+=ln(20,oy,404,oy,C.m,1)+ln(ox,oy,ox,40,C.m,1)+txt(400,oy-6,'X',C.m,'end',12)+txt(ox+6,48,'Y',C.m,'start',12);
-  o+=ln(X(fx),oy,X(fx),Y(fy),C.m,1.1,'5 5')+ln(ox,Y(fy),X(fx),Y(fy),C.m,1.1,'5 5');
-  o+=`<g opacity=".8">`+arrow(ox,oy,X(fx),oy,'var(--acc)',3)+arrow(ox,oy,ox,Y(fy),'var(--acc)',3)+`</g>`+arrow(ox,oy,X(F*Math.cos(rad(a))),Y(F*Math.sin(rad(a))),'var(--acc)',4.5);
-  o+=`<path d="${arcPath(ox,oy,34,0,a)}" fill="none" style="stroke:var(--ink)" stroke-width="1.3"/>`;
-  o+=txt((ox+X(fx))/2+18,(oy+Y(fy))/2-12,'F = 15 N','var(--acc)','end',14)+txt((ox+X(fx))/2,oy+20,'Fx = 11.49 N','var(--acc)','middle',13)+txt(ox+8,Y(fy)+18,'Fy = 9.64 N','var(--acc)','start',13);
-  const mk=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10" style="fill:var(--ink)"/><text class="mk" x="${x}" y="${y+4}" text-anchor="middle" style="font-size:12px;font-weight:700" direction="ltr">${n}</text>`;
-  o+=mk(X(fx)+14,Y(fy)-6,1)+mk(X(fx)+18,oy+16,2)+mk(ox-16,Y(fy)+6,3)+mk(ox+48,oy-12,4);
-  o+=ln(300,272,300+5*k,272,'var(--ink)',2)+ln(300,267,300,277,'var(--ink)',1.5)+ln(300+5*k,267,300+5*k,277,'var(--ink)',1.5)+txt(300+5*k+8,276,'5 N',C.i,'start',12);
-  svg.innerHTML+=o};
- const groups=()=>{const out=[];let cur=null;[...side.querySelectorAll('.catg')].forEach(gp=>{const b=gp.querySelector('.cat');const gid=+b.dataset.g;if(gid===5)return;cur={g:gid,units:[]};out.push(cur);gp.querySelectorAll('.unit').forEach(u=>cur.units.push({t:u.querySelector('h4')?.textContent.trim(),ids:[...u.querySelectorAll('a:not(.qlink)')].map(a=>a.getAttribute('href').slice(1))}))});return out};
- A.home=()=>{drawDiag();const done=lessons.filter(p=>S.done[p]),next=lessons.find(p=>!S.done[p]);const last=S.last&&lessons.includes(S.last)&&!S.done[S.last]?S.last:next;
-  const cta=$('#hCta');if(!done.length&&!S.last){cta.href='#'+lessons[0];cta.innerHTML=`להתחיל: שיעור 1<small>${esc(info[lessons[0]].t)}</small>`}else if(last){cta.href='#'+last;cta.innerHTML=`חזרה למקום שעצרתי<small>שיעור ${lnum(last)}: ${esc(info[last].t)}</small>`}else{cta.href='#exam-1';cta.innerHTML='סיימתי את כל השיעורים<small>למבחן לדוגמה 1</small>'}
-  const mist=A.dueList().length+Object.keys(S.mist||{}).length;const pg=$('#hProg');pg.hidden=!done.length&&!mist;pg.textContent=[done.length?`סיימתי ${done.length} מתוך ${lessons.length} שיעורים`:'',mist?`${mist} פריטים ב"הטעויות שלי"`:''].filter(Boolean).join(' · ');
-  $('#hIdx').innerHTML=groups().map(gr=>`<section class="hgrp" style="--gc:${GRP[gr.g].c}"><h3><i></i>${GRP[gr.g].n}</h3><div class="hunits">${gr.units.map(u=>`<div class="hunit"><h4>${esc(u.t)}</h4><ol>${u.ids.map(id=>{const n=lnum(id),d=S.done[id],c=id===last&&!d;return `<li><a href="#${id}" class="${d?'done':''}${c?' cur':''}"><span class="n">${n||''}</span><span>${esc(info[id]?.t||id)}</span><span class="st">${d?'✓ סיימתי':c?'כאן עצרתי':''}</span></a></li>`}).join('')}</ol></div>`).join('')}</div></section>`).join('')};
+ /* ---------- HOME: three topic cards + exams + tools ---------- */
+ const fc='var(--force)',axc='var(--mute)';
+ const lbl=(x,y,s,a='middle',sz=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" class="vl" style="font-size:${sz}px" direction="ltr">${s}</text>`;
+ const scaleBar=(x,y,len,t)=>ln(x,y,x+len,y,'var(--ink)',2)+ln(x,y-5,x,y+5,'var(--ink)',1.5)+ln(x+len,y-5,x+len,y+5,'var(--ink)',1.5)+lbl(x+len+6,y+4,t,'start',12);
+ const DIAG={
+  /* "מימדים וגדלים", question 5: m = 500 g, g = 10 m/s² -> W = 5 N. 1 N = 22 px */
+  dims:()=>{const k=22,cx=140,top=18;let o=ln(30,top+56,270,top+56,axc,1.4);
+   o+=`<rect x="${cx-45}" y="${top}" width="90" height="56" rx="4" class="vbox"/>`+`<text x="${cx}" y="${top+24}" text-anchor="middle" class="vt" direction="ltr">m = 500 g</text>`;
+   o+=arrow(cx,top+40,cx,top+40+5*k,fc,4)+lbl(cx+12,top+40+5*k-8,'W = 5 N','start',15);
+   o+=scaleBar(212,162,k,'1 N');return o},
+  /* "כוחות 1", question 6: F = 15 N at 40°. 1 N = 10 px, grid = 5 N */
+  'forces-1':()=>{const k=10,ox=95,oy=150,F=15,a=40*Math.PI/180,fx=F*Math.cos(a),fy=F*Math.sin(a);let o='';
+   for(let v=5;v<=15;v+=5)o+=ln(ox+v*k,oy-10*k,ox+v*k,oy,'var(--line)',1);for(let v=5;v<=10;v+=5)o+=ln(ox,oy-v*k,ox+15*k,oy-v*k,'var(--line)',1);
+   o+=ln(ox,oy,ox+17*k,oy,axc,1.2)+ln(ox,oy,ox,oy-12.5*k,axc,1.2)+lbl(ox+17*k,oy-6,'X','end',12)+lbl(ox+7,oy-12.5*k+10,'Y','start',12);
+   o+=ln(ox+fx*k,oy,ox+fx*k,oy-fy*k,axc,1.2,'4 4')+ln(ox,oy-fy*k,ox+fx*k,oy-fy*k,axc,1.2,'4 4');
+   o+=`<g opacity=".75">`+arrow(ox,oy,ox+fx*k,oy,fc,3)+arrow(ox,oy,ox,oy-fy*k,fc,3)+`</g>`+arrow(ox,oy,ox+fx*k,oy-fy*k,fc,4.5);
+   o+=`<path d="${arcPath(ox,oy,28,0,40)}" fill="none" style="stroke:var(--ink)" stroke-width="1.4"/>`+lbl(ox+38,oy-9,'40°','start',13);
+   o+=lbl(ox+fx*k/2+6,oy-fy*k/2-14,'F = 15 N','end',15)+lbl(ox+fx*k/2,oy+18,'Fx = 11.49 N','middle',13)+lbl(ox-6,oy-fy*k/2+4,'Fy = 9.64 N','end',13);
+   o+=scaleBar(208,22,5*k,'5 N');return o},
+  /* "כוחות 2", example 2: cat of 3 kg on a table, N = mg = 29.4 N. 1 N = 2.4 px */
+  'forces-2':()=>{const k=2.4,cx=140,ty=96;let o=`<rect x="50" y="${ty}" width="180" height="9" rx="2" class="vbox"/>`+ln(68,ty+9,68,170,axc,1.6)+ln(212,ty+9,212,170,axc,1.6);
+   o+=`<rect x="${cx-32}" y="${ty-36}" width="64" height="36" rx="4" class="vbox"/>`+`<text x="${cx-14}" y="${ty-12}" text-anchor="middle" class="vt" direction="ltr">3 kg</text>`;
+   o+=arrow(cx,ty-18,cx,ty-18-29.4*k,fc,4)+lbl(cx+10,ty-18-29.4*k+12,'N = 29.4 N','start',14);
+   o+=arrow(cx,ty-18,cx,ty-18+29.4*k,fc,4)+lbl(cx+10,ty-18+29.4*k-4,'W = mg = 29.4 N','start',14);
+   o+=scaleBar(236,166,10*k,'10 N');return o}};
+ const LEG={dims:['W = משקל הגוף, כלפי מטה','מתוך "מימדים וגדלים", שאלה 5 (g = 10 m/s²)'],'forces-1':['F = הכוח · Fx, Fy = הרכיבים (קו מקווקו = היטל)','מתוך "כוחות 1", שאלה 6'],'forces-2':['N = הכוח הנורמלי מהשולחן · W = כוח המשיכה','מתוך "כוחות 2", דוגמה 2: חתול על שולחן']};
+ const trackSVG=(d,t,cls)=>{const p=t?d/t:0;return `<svg viewBox="0 0 300 12" preserveAspectRatio="none"><path class="base" d="M6 7 C 90 4, 210 10, 294 6"/>${p?`<path class="fill ${cls}" d="M6 7 C 90 4, 210 10, 294 6" pathLength="100" stroke-dasharray="${Math.round(p*100)} 100"/>`:''}</svg>`};
+ const secName=id=>A.NAME[id]||info[id]?.t||id;
+ const TCLS=['teal','terra','plum'],TAPE=['t-teal','t-amber','t-plum'];
+ A.home=()=>{const TT=A.TOPICS;
+  const last=S.last&&A.topicOf(S.last)?S.last:null;const mist=A.dueList().length+Object.keys(S.mist||{}).length;
+  const r=$('#hResume');
+  if(last){const T=A.topicOf(last);r.innerHTML=`<span class="tape t-teal" aria-hidden="true"></span><span class="hand">עצרתי ב${esc(T.t)},<br>בתת־הנושא ${esc(secName(last))}.</span><small>${mist?`<a href="#review">${mist} פריטים מחכים לי בהטעויות שלי</a>`:'&nbsp;'}</small><a class="btn" href="#${last}">חזרה למקום שעצרתי <span class="arr" aria-hidden="true">←</span></a>`}
+  else{r.innerHTML=`<span class="tape t-teal" aria-hidden="true"></span><span class="hand">עוד לא התחלתי.<br>מתחילים מהנושא הראשון.</span><small>${esc(TT[0].t)} · ${esc(secName(TT[0].les[0]))}</small><a class="btn" href="${TT[0].home}">להתחיל <span class="arr" aria-hidden="true">←</span></a>`}
+  $('#hCards').innerHTML=TT.map((T,i)=>{const d=A.tPct(T),t=T.les.length,has=last&&T.ids.includes(last);
+   return `<article class="card span3" style="--tc:var(--t${T.n})" aria-labelledby="tc-${T.id}">
+   <span class="tape ${TAPE[i]}" aria-hidden="true"></span>${has?`<span class="bookmark" aria-hidden="true">${T.n}</span>`:''}${A.tDone(T)?'<span class="stamp" style="top:22px;left:70px">סיימתי</span>':''}
+   <span class="num" style="color:var(--t${T.n})">${T.n}</span>
+   <h3 id="tc-${T.id}"><a href="${T.home}">${esc(T.t)} · ${esc(T.sub.split(' · ')[0])}</a></h3>
+   <svg class="diagram" width="300" height="175" viewBox="0 0 300 175" role="img" aria-label="${esc(LEG[T.id][0])}">${DIAG[T.id]()}</svg>
+   <p class="dcap">${esc(LEG[T.id][1])} · בקנה מידה</p>
+   <ul class="subtopics">${T.les.map((id,j)=>{const dn=!!S.done[id],now=id===last;return `<li class="${dn?'done':''}${now?' now':''}"><a href="#${id}"><span class="mark" aria-hidden="true">${now?j+1:'✓'}</span>${esc(secName(id))}</a>${now?'<span class="now-tag">כאן עצרתי</span>':''}</li>`}).join('')}</ul>
+   <div class="foot"><div class="progress-label"><span>${d?`סיימתי ${d} מתוך ${t} תתי־נושאים`:'עוד לא התחלתי'}</span><span>${Math.round(d/t*100)}%</span></div>
+    <div class="marker-track" aria-hidden="true">${trackSVG(d,t,TCLS[i])}</div>
+    <a class="open-link" href="${T.home}">${T.built?'לפתוח את הנושא':'לפתוח את תת־הנושא הראשון'} <span aria-hidden="true">←</span></a></div>
+   </article>`}).join('')+`<article class="card span3 stickc"><span class="tape t-rose" aria-hidden="true"></span><span class="hand" style="font-size:23px;line-height:1.55;display:block;margin-top:6px">"חובה לעבור על החומר של השיעור הקודם לפני תחילת השיעור הבא."</span><div class="foot"><span class="hand" style="color:#c23b34;font-size:18px">מתוך שקף הפתיחה של הקורס ✎</span></div></article>`};
+ /* topic page header: continue, progress, sub-index state, stamps, "סיימתי את הנושא" */
+ A.topicShow=T=>{const c=$('#tCont');if(!c)return;const last=S.last&&T.ids.includes(S.last)?S.last:null;
+  c.href='#'+(last||T.ids[0]);c.innerHTML=last?`חזרה למקום שעצרתי: ${esc(secName(last))} <span class="arr" aria-hidden="true">←</span>`:`להתחיל מתת־הנושא הראשון <span class="arr" aria-hidden="true">←</span>`;
+  const d=A.tPct(T);$('#tProgM').textContent=d?`סיימתי ${d} מתוך ${T.les.length}`:'עוד לא התחלתי';
+  document.querySelectorAll(`#${T.id} .sub-index a`).forEach(a=>{const id=a.dataset.si,dn=!!S.done[id];a.classList.toggle('done',dn);a.classList.toggle('now',id===last);a.textContent=(dn?'✓ ':'')+a.textContent.replace(/^✓ /,'').replace(/ · כאן אני$/,'')+(id===last?' · כאן אני':'')});
+  T.ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;const dn=!!S.done[id];el.querySelector('.sec-title .done-mark').hidden=!dn;let st=el.querySelector(':scope>.stamp');if(dn&&!st)el.insertAdjacentHTML('afterbegin','<span class="stamp">סיימתי</span>');if(!dn&&st)st.remove()});
+  const b=$('#tDoneBtn'),st=$('#tDoneSt');const all=A.tDone(T);b.textContent=all?'ביטול הסימון':'סיימתי את הנושא';st.innerHTML=all?'<span class="stamp">סיימתי</span>':`<span class="muted">מסמן את כל ${T.les.length} תתי־הנושאים כ"סיימתי".</span>`;
+  b.onclick=()=>{if(A.tDone(T)){T.les.forEach(i=>delete S.done[i])}else{T.les.forEach(i=>{if(!S.done[i])S.done[i]=A.today()})}save();T.les.forEach(i=>A.refreshLesson(i));A.topicShow(T)}};
+
  addEventListener('hashchange',()=>{const id=location.hash.slice(1).split('/')[0];if(lessons.includes(id)){S.last=id;save()}});
 
  /* ---------- END-OF-LESSON CHECK (earned, not self-reported) ---------- */
@@ -3151,7 +3566,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   const render=()=>{box.innerHTML=ids.map((id,i)=>{const q=A.qById[id];const ord=[...q.o.keys()];return `<div class="card qq" data-cq="${id}" data-pid="${pid}"><p class="qt"><small>שאלה ${i+1} מתוך ${ids.length}</small>${esc(q.q)}</p><div class="qo">${ord.map(k=>`<button data-o="${k}">${esc(q.o[k])}</button>`).join('')}</div><div class="qfb" aria-live="polite"></div></div>`}).join('');
    ids.forEach(id=>{if(st[id]===1){const c=box.querySelector(`[data-cq="${id}"]`);c.classList.add('ans');const q=A.qById[id];c.querySelector(`[data-o="${q.a}"]`).classList.add('right');const fb=c.querySelector('.qfb');fb.className='qfb ok';fb.innerHTML='<b>נכון.</b> '+esc(q.ex)}});status()};
   const status=()=>{const ok=ids.filter(id=>st[id]===1).length;const all=ok===ids.length;if(all&&!S.done[pid])A.markDone(pid);stb.classList.toggle('done',all||!!S.done[pid]);
-   stb.innerHTML=all||S.done[pid]?`<span>✓ סיימתי את השיעור${S.done[pid]?` (${S.done[pid].split('-').reverse().slice(0,2).map(Number).join('.')})`:''}</span>`:`<span>עניתי נכון על ${ok} מתוך ${ids.length}. "סיימתי את השיעור" יסומן אחרי שכל התשובות נכונות.</span>`};
+   stb.innerHTML=all||S.done[pid]?`<span>✓ סיימתי את הסעיף${S.done[pid]?` (${S.done[pid].split('-').reverse().slice(0,2).map(Number).join('.')})`:''}</span>`:`<span>עניתי נכון על ${ok} מתוך ${ids.length}. "סיימתי את הסעיף" יסומן אחרי שכל התשובות נכונות.</span>`};
   box.addEventListener('click',e=>{const b=e.target.closest('.qo button');if(!b)return;const c=b.closest('.qq');if(c.classList.contains('ans'))return;const id=c.dataset.cq,q=A.qById[id],ok=+b.dataset.o===q.a;c.classList.add('ans');
    c.querySelector(`[data-o="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');const fb=c.querySelector('.qfb');fb.className='qfb '+(ok?'ok':'no');
    fb.innerHTML=(ok?'<b>נכון.</b> ':`<b>לא נכון.</b> התשובה: <b>${esc(q.o[q.a])}</b>. `)+esc(q.ex)+(ok?'':' <span class="srsn">השאלה נכנסה להטעויות שלי.</span> <button class="btnl" data-cretry>לנסות שוב</button>');
@@ -3204,15 +3619,15 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  const norm=t=>t.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[·•*×]/g,' ').replace(/[\u200e\u200f\u202a-\u202e]/g,'').replace(/\s+/g,' ').trim();
  let IDX=null;
  const txtOf=el=>{const c=el.cloneNode(true);c.querySelectorAll('.tex').forEach(t=>t.replaceWith(t.dataset.alt||''));return c.textContent.replace(/\s+/g,' ').trim()};
- const build=()=>{IDX=[];document.querySelectorAll('.page').forEach(pg=>{const pt=info[pg.id]?.t||pg.querySelector('h1')?.textContent||pg.id;const ln_=lnum(pg.id);const where=(ln_?`שיעור ${ln_} · `:'')+pt;
-   IDX.push({k:norm(pt),t:pt,s:info[pg.id]?(GRP[info[pg.id].g]?.n+' · '+info[pg.id].u):'',h:'#'+pg.id,w:3});
+ const build=()=>{IDX=[];[...document.querySelectorAll('.page:not(.tpage),.tsec')].forEach(pg=>{const T=pg.classList.contains('tsec')&&A.topicOf(pg.id);const pt=A.NAME[pg.id]||info[pg.id]?.t||pg.querySelector('h1')?.textContent||pg.id;const where=(T?T.t+' · ':'')+pt;
+   IDX.push({k:norm(pt),t:pt,s:T?T.t:info[pg.id]?(GRP[info[pg.id].g]?.n+(info[pg.id].u?' · '+info[pg.id].u:'')):'',h:'#'+pg.id,w:3});
    let anchor='#'+pg.id,an='';let hi=0;
-   if(pg.id==='home')return;pg.querySelectorAll('h2,h3,[data-nav],p,li,summary,dd,.qt').forEach(el=>{if(el.closest('.lhead,svg,.qo,.exsolv,.wsteps,.chk,script,.task'))return;
+   if(pg.id==='home')return;pg.querySelectorAll('h2,h3,[data-nav],p,li,summary,dd,.qt').forEach(el=>{if(el.closest('.lhead,.sech,svg,.qo,.exsolv,.wsteps,.chk,script,.task,.mnote'))return;
     if(el.matches('h2,h3,[data-nav]')){if(!el.id)el.id=`${pg.id}--h${hi++}`;const sub=el.id.startsWith(pg.id+'--')?el.id.slice(pg.id.length+2):'';anchor=sub?`#${pg.id}/${sub}`:'#'+pg.id;an=el.dataset.nav||el.textContent.trim();if(el.matches('h2,h3')){const ht=txtOf(el);IDX.push({k:norm(ht),t:ht,s:where,h:anchor,w:2})}return}
     const t=txtOf(el);if(t.length<2)return;IDX.push({k:norm(t),t:t.slice(0,96),s:where+(an?' · '+an:''),h:anchor,w:1})})})};
- const dlg=document.createElement('dialog');dlg.id='sdlg';dlg.setAttribute('aria-label','חיפוש');dlg.innerHTML='<input type="search" id="sq" placeholder="חיפוש שיעור, מושג או נוסחה (למשל Fx, צפיפות, טון)" aria-controls="sres" autocomplete="off"><ul id="sres" role="listbox"></ul>';document.body.append(dlg);
+ const dlg=document.createElement('dialog');dlg.id='sdlg';dlg.setAttribute('aria-label','חיפוש');dlg.innerHTML='<input type="search" id="sq" placeholder="חיפוש נושא, מושג או נוסחה (למשל Fx, צפיפות, טון)" aria-controls="sres" autocomplete="off"><ul id="sres" role="listbox"></ul>';document.body.append(dlg);
  const sq=$('#sq'),sres=$('#sres');let sel=0,hits=[];
- const find=()=>{if(!IDX)build();const q=norm(sq.value);if(!q){sres.innerHTML='<li class="none">אפשר לחפש שם של שיעור, מושג (וקטור, צפיפות) או נוסחה (Fx, ρ = m/V).</li>';hits=[];return}
+ const find=()=>{if(!IDX)build();const q=norm(sq.value);if(!q){sres.innerHTML='<li class="none">אפשר לחפש שם של נושא, מושג (וקטור, צפיפות) או נוסחה (Fx, ρ = m/V).</li>';hits=[];return}
   const words=q.split(' ');const seen=new Set();hits=IDX.filter(e=>words.every(w=>e.k.includes(w))).sort((a,b)=>b.w-a.w).filter(e=>{const key=e.h+'|'+e.t;if(seen.has(key))return false;seen.add(key);return true}).slice(0,30);sel=0;
   sres.innerHTML=hits.length?hits.map((e,i)=>`<li><a href="${e.h}" role="option" class="${i?'':'on'}"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></a></li>`).join(''):'<li class="none">לא נמצאו תוצאות.</li>'};
  const open=()=>{if(!dlg.open)dlg.showModal();sq.value='';find();sq.focus()};A.openSearch=open;
@@ -3224,41 +3639,58 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  $('.topbar .brand').after(sb);
 }
 
-/* ---------- SIDEBAR ACCORDION by learning content ---------- */
+/* ---------- SIDEBAR ACCORDION by topic ---------- */
 {const side=document.getElementById('side');const cats=[...side.querySelectorAll(':scope>.cat')];const GRP=window.ATLAS.GRP;
  cats.forEach((c,i)=>{const g=document.createElement('div');g.className='catg';const body=document.createElement('div');body.className='catb';body.id='catb'+i;
-  const btn=document.createElement('button');btn.type='button';btn.className='cat';btn.dataset.g=c.dataset.g;btn.style.setProperty('--gc',GRP[c.dataset.g]?.c||'var(--g4)');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',body.id);btn.innerHTML='<i class="gt" aria-hidden="true"></i>'+c.innerHTML+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const btn=document.createElement('button');btn.type='button';btn.className='cat';btn.dataset.g=c.dataset.g;btn.style.setProperty('--gc',GRP[c.dataset.g]?.c||'var(--ink-soft)');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',body.id);btn.innerHTML='<i class="gt" aria-hidden="true"></i>'+c.innerHTML+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   let n=c.nextElementSibling;const mv=[];while(n&&!n.classList.contains('cat')){mv.push(n);n=n.nextElementSibling}
-  c.replaceWith(g);g.append(btn,body);const inner=document.createElement('div');body.append(inner);mv.forEach(x=>inner.append(x));
+  c.replaceWith(g);g.append(btn,body);g.style.setProperty('--gc',GRP[c.dataset.g]?.c||'var(--ink-soft)');const inner=document.createElement('div');body.append(inner);mv.forEach(x=>inner.append(x));
   btn.onclick=()=>btn.setAttribute('aria-expanded',btn.getAttribute('aria-expanded')!=='true')});
 }
-/* ---------- ROUTER: page[/section], tab title, sub-navigation in the sidebar ---------- */
-{const A=window.ATLAS,pages=[...document.querySelectorAll('.page')],side=$('#side');const mob=()=>matchMedia('(max-width:1000px)').matches;
+/* ---------- ROUTER: page[/section]; old lesson hashes open their section inside the topic page ---------- */
+{const A=window.ATLAS,pages=[...document.querySelectorAll('.page')],side=$('#side');const mob=()=>true;
  const links=()=>[...side.querySelectorAll('a')];
  const setOpen=o=>{document.body.classList.toggle('closed',!o);$('#menuBtn').setAttribute('aria-expanded',o)};
  setOpen(!mob());
  $('#menuBtn').onclick=()=>setOpen(document.body.classList.contains('closed'));$('#scrim').onclick=()=>setOpen(false);
- addEventListener('keydown',e=>{if(e.key==='Escape'&&mob()&&!document.body.classList.contains('closed'))setOpen(false)});
- const name=id=>A.info[id]?.t||document.getElementById(id)?.querySelector('h1')?.textContent||'';
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('closed')){setOpen(false);$('#menuBtn').focus()}});
+ const name=id=>A.NAME[id]||A.info[id]?.t||document.getElementById(id)?.querySelector('h1')?.textContent||'';
  let curPage=null;
- const subnav=pg=>{side.querySelectorAll('.subnav').forEach(x=>x.remove());const cur=side.querySelector(`.catb a[href="#${pg.id}"]`);if(!cur)return;
+ /* resolve a hash to {page, target element} */
+ const resolve=h=>{const [a,b]=h.split('/');let el=a&&document.getElementById(a);
+  if(el&&el.classList.contains('page'))return{pg:el,tgt:b?(document.getElementById(`${a}--${b}`)||(el.classList.contains('tpage')&&el.querySelector('#'+CSS.escape(b)))):null};
+  if(el){const pg=el.closest('.page');if(pg)return{pg,tgt:b?document.getElementById(`${a}--${b}`)||el:el}}
+  return{pg:pages[0],tgt:null}};
+ const subnav=pg=>{side.querySelectorAll('.subnav').forEach(x=>x.remove());if(pg.classList.contains('tpage'))return;const cur=side.querySelector(`.catb a[href="#${pg.id}"]`);if(!cur)return;
   let hs=[...pg.querySelectorAll('[data-nav]')];if(!hs.length)hs=[...pg.querySelectorAll('h2,h3')].filter(h=>!h.closest('.lhead,details,.qq,.tool,.card')&&h.offsetParent!==null);
   if(hs.length<2)return;hs.forEach((h,i)=>{if(!h.id)h.id=`${pg.id}--s${i}`});
-  const nv=document.createElement('div');nv.className='subnav';nv.setAttribute('aria-label','בשיעור הזה');nv.innerHTML=hs.map(h=>`<a href="#${pg.id}/${h.id.slice(pg.id.length+2)}">${(h.dataset.nav||h.textContent).trim()}</a>`).join('');cur.after(nv)};
- const show=()=>{const [hid,sec]=location.hash.slice(1).split('/');let id=hid;if(!pages.some(p=>p.id===id))id=pages[0].id;const i=pages.findIndex(p=>p.id===id),pg=pages[i];
+  const nv=document.createElement('div');nv.className='subnav';nv.setAttribute('aria-label','בעמוד הזה');nv.innerHTML=hs.map(h=>`<a href="#${pg.id}/${h.id.slice(pg.id.length+2)}">${(h.dataset.nav||h.textContent).trim()}</a>`).join('');cur.after(nv)};
+ const mark=(pg,secId)=>{const key=secId||pg.id;links().forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key||(!secId&&a.getAttribute('href')==='#'+pg.id)));
+  const ca=side.querySelector(`.catb a[href="#${key}"]`)||side.querySelector(`.catb a[href="#${pg.id}"]`);
+  side.querySelectorAll('.catg>.cat').forEach(b=>b.classList.toggle('hascur',!!ca&&b.parentElement.contains(ca)));return ca};
+ const show=()=>{const {pg,tgt}=resolve(location.hash.slice(1));const id=pg.id,i=pages.indexOf(pg);
   const changed=curPage!==id;curPage=id;
-  pages.forEach(p=>p.classList.toggle('act',p.id===id));
-  links().forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
-  /* open the group of the current page */
-  const ca=side.querySelector(`.catb a[href="#${id}"]`);side.querySelectorAll('.catg>.cat').forEach(b=>b.classList.toggle('hascur',!!ca&&b.parentElement.contains(ca)));if(ca)ca.closest('.catg').querySelector('.cat').setAttribute('aria-expanded','true');
+  pages.forEach(p=>p.classList.toggle('act',p===pg));
+  const secId=tgt&&tgt.classList.contains('tsec')?tgt.id:(tgt?.closest('.tsec')?.id||null);
+  const ca=mark(pg,secId);if(ca&&changed)ca.closest('.catg').querySelector('.cat').setAttribute('aria-expanded','true');
   if(changed)subnav(pg);
-  side.querySelectorAll('.subnav a').forEach(a=>a.classList.toggle('on',!!sec&&a.getAttribute('href')===`#${id}/${sec}`));
-  const ln=A.lessons.indexOf(id)+1;document.title=id==='home'?'אטלס פיזיקה':`${ln?`שיעור ${ln}: `:''}${name(id)} · אטלס פיזיקה`;
-  const pgr=pg.querySelector('.pager');if(pgr){const pv=pages[i-1],nx=pages[i+1];pgr.innerHTML=(pv?`<a href="#${pv.id}">→ ${name(pv.id)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${name(nx.id)} ←</a>`:'')}
+  const sec=location.hash.split('/')[1];side.querySelectorAll('.subnav a').forEach(a=>a.classList.toggle('on',!!sec&&a.getAttribute('href')===`#${id}/${sec}`));
+  const T=pg.classList.contains('tpage')&&A.TOPICS.find(t=>t.id===id);
+  const ln=A.lessons.indexOf(id)+1;
+  const OT=!T&&A.topicOf(id);const pn=(pg.querySelector('h1')?.textContent||name(id)).trim();
+  document.title=id==='home'?'המחברת שלי · אטלס פיזיקה':T?`${secId?name(secId)+' · ':''}${T.t} · אטלס פיזיקה`:`${pn}${OT?' · '+OT.t:''} · אטלס פיזיקה`;
+  const pgr=pg.querySelector(':scope>.pager,:scope>.wrap>.pager,:scope>.wrap.pager');if(pgr){const pv=pages[i-1],nx=pages[i+1];pgr.innerHTML=(pv?`<a href="#${pv.id}">→ ${name(pv.id)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${name(nx.id)} ←</a>`:'')}
   if(mob())setOpen(false);
-  const tgt=sec&&document.getElementById(`${id}--${sec}`);
-  if(tgt)requestAnimationFrame(()=>tgt.scrollIntoView({block:'start'}));else if(changed)window.scrollTo(0,0);
+  if(tgt){if(T&&secId){A.S.last=secId;A.save()}requestAnimationFrame(()=>tgt.scrollIntoView({block:'start'}))}else if(changed)window.scrollTo(0,0);
+  if(T&&A.topicShow)A.topicShow(T);
+  const TT=A.topicOf?A.topicOf(id)||A.TOPICS.find(t=>t.id===id):null;document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',!!TT&&a.dataset.t===TT.id||(a.dataset.t==='exams'&&/^exam/.test(id))));
   if(id==='review'&&A.renderMist)A.renderMist()};
+ /* scroll spy on topic pages: highlight the section in view and remember it */
+ let spyT=null;
+ let userScrolled=false;addEventListener('wheel',()=>userScrolled=true,{passive:true});addEventListener('touchmove',()=>userScrolled=true,{passive:true});addEventListener('keydown',e=>{if(/Arrow|Page|Space|Home|End/.test(e.key)||e.key===' ')userScrolled=true});
+ const spy=new IntersectionObserver(es=>{const pg=document.querySelector('.tpage.act');if(!pg)return;const vis=[...pg.querySelectorAll('.tsec')].filter(s=>{const r=s.getBoundingClientRect();return r.top<innerHeight*.45&&r.bottom>innerHeight*.2});const s=vis[0];if(!s)return;mark(pg,s.id);
+  clearTimeout(spyT);if(!userScrolled||scrollY<pg.querySelector('.thead').offsetHeight)return;spyT=setTimeout(()=>{if(A.S.last!==s.id){A.S.last=s.id;A.save()}},1500)},{threshold:[0,.25,.5]});
+ document.querySelectorAll('.tsec').forEach(s=>spy.observe(s));
  addEventListener('hashchange',show);show();
 }
 
