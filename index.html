@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fbf6ea">
 <meta name="apple-mobile-web-app-title" content="אטלס פיזיקה">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700;800&family=Playpen+Sans+Hebrew:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <style>
 /* VOICE everyday study: clear, calm, one visual language from top to bottom
@@ -812,7 +812,7 @@ body.hastoc main{padding-left:clamp(16px,3vw,44px)!important}
  --plum:light-dark(#7766a8,#ab9ce0);--plum-soft:light-dark(#e7e2f4,#2f2a40);
  --amber:light-dark(#d99a26,#ebb558);--amber-soft:light-dark(#f9ecd2,#3a2f19);
  --line:light-dark(#e3dcc8,#4a4237);--card-b:light-dark(#e0d7bf,#4d453a);--dotc:light-dark(#d8d0ba,#3d362e);
- --serif:"Frank Ruhl Libre",serif;--sans:"Heebo",system-ui,sans-serif;--hand:"Playpen Sans Hebrew","Heebo",cursive;
+ --serif:"Frank Ruhl Libre",serif;--sans:"Heebo",system-ui,sans-serif;--hand:"Fredoka","Heebo",sans-serif;
  --force:light-dark(#2b5ea7,#8fb4ea);
  --t1:var(--teal);--t2:var(--terra);--t3:var(--plum);
  --surface:var(--paper2);--rule2:var(--line);--mute:var(--ink-soft);--panel:var(--paper2);--glass:var(--paper2);--band:var(--paper);--page:var(--paper);--bg:var(--paper);
@@ -1074,6 +1074,13 @@ svg text{--x:var(--force);--y:var(--force);--navy:var(--force);--r:var(--force)}
 .home .card h3 a{display:inline-flex;align-items:center;min-height:44px}
 body.focus main#main{width:auto!important;max-width:1120px!important;margin:14px auto 40px!important;padding:44px 72px 56px 52px!important}
 @media (max-width:640px){body.focus main#main{margin:6px 8px 28px!important;padding:34px 34px 44px 50px!important}}
+/* topics 1 and 3: a whole formula line circled in red */
+.circled.circ-block{display:block;width:fit-content;max-width:100%;margin:14px auto;padding:6px 18px;white-space:normal}
+.circled.circ-block>svg{inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px)}
+/* touch targets on tool and exam pages */
+.exdl a{min-height:44px;display:inline-flex!important;align-items:center}
+.utabs button{min-height:44px}
+a.btnl{min-height:44px;display:inline-flex;align-items:center;padding:0 14px}
 </style>
 </head>
 <body>
@@ -1082,6 +1089,7 @@ body.focus main#main{width:auto!important;max-width:1120px!important;margin:14px
 <aside id="side" aria-label="ניווט">
  <a href="#home">המחברת שלי</a>
  <div class="cat" data-g="1">מימדים וגדלים</div>
+ <div class="unit tunit"><a href="#dims" class="tlink">כל הנושא בעמוד אחד</a></div>
  <div class="unit"><h4>גדלים ויחידות פיזיקליות</h4>
   <a href="#dim-intro">פיזיקה וגדלים פיזיקליים</a>
   <a href="#dim-units">יחידת מידה וסימול</a>
@@ -1118,6 +1126,7 @@ body.focus main#main{width:auto!important;max-width:1120px!important;margin:14px
   <a href="#quiz-6">בוחן: זיהוי, פירוק וחישוב</a>
  </div>
  <div class="cat" data-g="3">כוחות 2</div>
+ <div class="unit tunit"><a href="#forces-2" class="tlink">כל הנושא בעמוד אחד</a></div>
  <div class="unit"><h4>חוק ראשון ושלישי</h4>
   <a href="#nw-intro">חוקי ניוטון: מבוא</a>
   <a href="#nw-first">החוק הראשון: התמדה</a>
@@ -1152,7 +1161,7 @@ body.focus main#main{width:auto!important;max-width:1120px!important;margin:14px
 <div class="scrim" id="scrim"></div>
 <main id="main">
 <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<nav class="tabs" aria-label="הנושאים"><a href="#dim-intro" data-t="dims">מימדים וגדלים</a><a href="#forces-1" data-t="forces-1">כוחות 1</a><a href="#nw-intro" data-t="forces-2">כוחות 2</a><a href="#exam-1" data-t="exams">מבחנים</a></nav>
+<nav class="tabs" aria-label="הנושאים"><a href="#dims" data-t="dims">מימדים וגדלים</a><a href="#forces-1" data-t="forces-1">כוחות 1</a><a href="#forces-2" data-t="forces-2">כוחות 2</a><a href="#exam-1" data-t="exams">מבחנים</a></nav>
 <section class="page home" id="home">
  <div class="top-row">
   <div style="flex:1 1 420px;position:relative">
@@ -2901,7 +2910,7 @@ density:[
  ['S','שאלה 5','הצפיפות של אלומיניום היא 2.7 גרם/סמ"ק. מה נפחו של גוש אלומיניום שמסתו 270 גרם?','S','<span class="m">V = 270 / 2.7 = 100</span> סמ"ק'],
  ['S','שאלה 6','הצפיפות של שמן היא 0.92 גרם/סמ"ק. מה מסת 500 סמ"ק שמן?','S','<span class="m">m = 0.92 × 500 = 460</span> גרם'],
  ['S','חשיבה','מה יותר כבד: קילו ברזל או קילו נוצות?','M','לשניהם <b>אותה מסה – 1 ק"ג</b>. ההבדל הוא בצפיפות: לפי <span class="m">ρ = m/V</span>, אותה מסה של חומר פחות צפוף תופסת נפח גדול יותר.']]};
-document.querySelectorAll('.pr2').forEach(box=>{const L=EXD[box.dataset.set]||[];box.innerHTML=`<h3 style="margin-top:30px">תרגול בנושא</h3><p style="font-size:15px;color:var(--mute)">לחצו על שאלה כדי לראות פתרון. "פתרון מהמצגת" – כפי שמופיע במצגת; "חישוב בשיטת המצגת" – שאלה שאין לה פתרון במצגת.</p>`+L.map(q=>`<details><summary><span class="qno">${q[1]}</span> ${q[2]}</summary><div><b>${q[3]==='S'?'פתרון מהמצגת:':'חישוב בשיטת המצגת:'}</b><br>${q[4]}</div></details>`).join('')});
+document.querySelectorAll('.pr2').forEach(box=>{const L=EXD[box.dataset.set]||[];box.innerHTML=`<h3 style="margin-top:30px">תרגול בנושא</h3><p style="font-size:15px;color:var(--mute)">לחיצה על שאלה פותחת את הפתרון. "פתרון מהמצגת" – כפי שמופיע במצגת; "חישוב בשיטת המצגת" – שאלה שאין לה פתרון במצגת.</p>`+L.map(q=>`<details><summary><span class="qno">${q[1]}</span> ${q[2]}</summary><div><b>${q[3]==='S'?'פתרון מהמצגת:':'חישוב בשיטת המצגת:'}</b><br>${q[4]}</div></details>`).join('')});
 
 /* story */
 $('#storyBtn').onclick=()=>{const s=$('#story');s.hidden=!s.hidden;$('#storyBtn').textContent=s.hidden?'הצג תשובה':'הסתר תשובה'};
@@ -3169,11 +3178,11 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  window.ATLAS={CH};
  const units=[...document.querySelectorAll('aside .unit')];
  CH.forEach(c=>{const last=document.getElementById(c.p[c.p.length-1]);const sec=document.createElement('section');sec.className='band page quizpg';sec.id='quiz-'+c.id;sec.dataset.ch=c.id;
-  sec.innerHTML=`<div class="wrap"><h2>מבחן פרק: ${c.t}</h2><p class="lead2">שאלות קצרות מתוך החומר של הפרק. אחרי כל תשובה מקבלים משוב מיידי והסבר. שאלה שטעית בה תחזור אלייך בעמוד "חזרה מרווחת" אחרי יום, ואחר כך במרווחים הולכים וגדלים.</p><div class="qz" id="qz-${c.id}"></div><h3 class="sec-h">התאמת מושג להגדרה</h3><p class="muted">גררו כל מושג אל ההגדרה שלו, או הקישו על מושג ואז על ההגדרה.</p><div class="mt" id="mt-${c.id}"></div></div><div class="wrap pager"></div>`;
-  last.after(sec);const u=units.find(u=>u.querySelector('h4')?.textContent.trim()===c.t);if(u)u.insertAdjacentHTML('beforeend',`<a href="#quiz-${c.id}" class="qlink">מבחן הפרק</a>`)});
+  sec.innerHTML=`<div class="wrap"><h2>בוחן: ${c.t}</h2><p class="lead2">שאלות קצרות מתוך החומר של הפרק. אחרי כל תשובה מקבלים משוב מיידי והסבר. שאלה שטעיתי בה תחזור אליי בעמוד "הטעויות שלי" אחרי יום, ואחר כך במרווחים הולכים וגדלים.</p><div class="qz" id="qz-${c.id}"></div><h3 class="sec-h">התאמת מושג להגדרה</h3><p class="muted">גררו כל מושג אל ההגדרה שלו, או הקישו על מושג ואז על ההגדרה.</p><div class="mt" id="mt-${c.id}"></div></div><div class="wrap pager"></div>`;
+  last.after(sec);const u=units.find(u=>u.querySelector('h4')?.textContent.trim()===c.t);if(u)u.insertAdjacentHTML('beforeend',`<a href="#quiz-${c.id}" class="qlink">בוחן הפרק</a>`)});
  const main=document.getElementById('main');
- main.insertAdjacentHTML('beforeend',`<section class="band page meta" id="map" data-chip="מסלול הלמידה"><div class="wrap"><h2>מפת הקורס</h2><p class="lead2">כל הפרקים כמסלול אחד. תחנה מלאה היא שיעור שהושלם, הטבעת המודגשת היא השיעור הבא שלך, והכוכבים הם מבחני הפרקים.</p><div class="mapbox" id="mapBox"></div></div></section>
-<section class="band page meta" id="review" data-chip="חזרה מרווחת"><div class="wrap"><h2>הטעויות שלי</h2><p class="lead2">שאלות שטעית בהן חוזרות אלייך אחרי יום, ואם עונים נכון – אחרי 3 ימים, 7 ימים ו־14 ימים. ככה החומר נשמר בזיכרון לטווח ארוך.</p><div id="revBox"></div></div></section>
+ main.insertAdjacentHTML('beforeend',`<section class="band page meta" id="map" data-chip="מסלול הלמידה"><div class="wrap"><h2>מפת הקורס</h2><p class="lead2">כל הפרקים כמסלול אחד. תחנה מלאה היא סעיף שסיימתי, הטבעת המודגשת היא הסעיף הבא שלי, והכוכבים הם הבחנים.</p><div class="mapbox" id="mapBox"></div></div></section>
+<section class="band page meta" id="review" data-chip="חזרה מרווחת"><div class="wrap"><h2>הטעויות שלי</h2><p class="lead2">שאלות שטעיתי בהן חוזרות אליי אחרי יום, ואם אני עונה נכון – אחרי 3 ימים, 7 ימים ו־14 ימים.</p><div id="revBox"></div></div></section>
 <section class="band page meta" id="me" data-chip="ההתקדמות שלי"><div class="wrap"><h2>ההתקדמות שלי</h2><div id="meBox"></div></div></section>`);
  const tb=document.querySelector('.topbar');tb.insertAdjacentHTML('beforeend',`<div class="hud"><a href="#me" class="hchip warm" id="hStreak" title="רצף ימים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 7-8 7-13z"/></svg><b>0</b></a><a href="#me" class="hchip" id="hPts" title="נקודות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><b>0</b></a><button id="focusBtn" class="ib" aria-label="מצב פוקוס" title="מצב פוקוס"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="setBtn" class="ib" aria-label="הגדרות תצוגה" title="תצוגה" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button><div class="pop" id="setPop" hidden><div class="pl">גודל טקסט</div><div class="seg" id="fsSeg"><button data-fs="1">א</button><button data-fs="1.12" style="font-size:18px">א</button><button data-fs="1.25" style="font-size:21px">א</button></div><div class="pl">מצב תצוגה</div><div class="seg" id="thSeg"><button data-th="">אוטומטי</button><button data-th="light">בהיר</button><button data-th="dark">כהה ללילה</button></div></div></div>`);
  document.body.insertAdjacentHTML('beforeend',`<div id="rprog" aria-hidden="true"><i></i></div><nav id="toc" aria-label="בעמוד הזה" hidden></nav><div id="toast" role="status" aria-live="polite"></div><button id="hlBtn" hidden>הדגשה</button><button id="focusExit" hidden>יציאה ממצב פוקוס</button>`);
@@ -3335,12 +3344,12 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
  /* spaced repetition */
  function dueList(){return Object.entries(S.srs).filter(([id,v])=>qById[id]&&v.due<=today()).map(([id])=>id)}
  const renderReview=()=>{const due=dueList(),up=Object.entries(S.srs).filter(([id,v])=>v.due>today()).sort((a,b)=>a[1].due<b[1].due?-1:1);
-  let h=due.length?`<div class="revhead"><b>${due.length}</b> שאלות לחזרה היום</div>`+due.map(id=>qCard(qById[id],'review')).join(''):`<div class="card empty">${svgI('repeat','big')}<h3>אין שאלות לחזרה היום</h3><p class="muted">${up.length?`החזרה הבאה: ${fmtD(up[0][1].due)} (${up.length} שאלות בתור).`:'שאלה שתטעי בה במבחן פרק תופיע כאן אחרי יום.'}</p><a class="btnl" href="#quiz-${CH.find(c=>!c.p.every(p=>S.done[p]))?.id||1}">למבחן פרק</a></div>`;
+  let h=due.length?`<div class="revhead"><b>${due.length}</b> שאלות לחזרה היום</div>`+due.map(id=>qCard(qById[id],'review')).join(''):`<div class="card empty">${svgI('repeat','big')}<h3>אין שאלות לחזרה היום</h3><p class="muted">${up.length?`החזרה הבאה: ${fmtD(up[0][1].due)} (${up.length} שאלות בתור).`:'שאלה שאטעה בה בבוחן תופיע כאן אחרי יום.'}</p><a class="btnl" href="#quiz-${CH.find(c=>!c.p.every(p=>S.done[p]))?.id||1}">לבוחן</a></div>`;
   if(up.length){const by={};up.forEach(([id,v])=>by[v.due]=(by[v.due]||0)+1);h+=`<h3 class="sec-h">בתור לימים הבאים</h3><div class="upl">${Object.entries(by).map(([d,n])=>`<div><b>${fmtD(d)}</b><span>${n} שאלות</span></div>`).join('')}</div>`}
   $('#revBox').innerHTML=h};
  /* map */
  const mapBox=$('#mapBox');
- const renderMap=()=>{const next=lessons.find(p=>!S.done[p]);let k=0;mapBox.innerHTML=`<svg class="mpath" aria-hidden="true"></svg>`+CH.map(c=>`<div class="mch" style="--gc:${GCOL[c.id]}"><div class="mchh"><span>פרק ${c.id}</span><b>${c.t}</b><i>${chPct(c)}%</i></div>${c.p.map(p=>{const off=Math.sin(k++*1.15)*34;return `<a class="mnode${S.done[p]?' done':''}${p===next?' cur':''}" href="#${p}" style="--off:${off.toFixed(0)}%"><span class="dot">${S.done[p]?svgI('check'):''}</span><span class="ml">${esc(pname(p))}</span></a>`}).join('')}<a class="mnode quiz" href="#quiz-${c.id}" style="--off:${(Math.sin(k++*1.15)*34).toFixed(0)}%"><span class="dot">${svgI('star')}</span><span class="ml">מבחן הפרק</span></a></div>`).join('');drawPath()};
+ const renderMap=()=>{const next=lessons.find(p=>!S.done[p]);let k=0;mapBox.innerHTML=`<svg class="mpath" aria-hidden="true"></svg>`+CH.map(c=>`<div class="mch" style="--gc:${GCOL[c.id]}"><div class="mchh"><span>פרק ${c.id}</span><b>${c.t}</b><i>${chPct(c)}%</i></div>${c.p.map(p=>{const off=Math.sin(k++*1.15)*34;return `<a class="mnode${S.done[p]?' done':''}${p===next?' cur':''}" href="#${p}" style="--off:${off.toFixed(0)}%"><span class="dot">${S.done[p]?svgI('check'):''}</span><span class="ml">${esc(pname(p))}</span></a>`}).join('')}<a class="mnode quiz" href="#quiz-${c.id}" style="--off:${(Math.sin(k++*1.15)*34).toFixed(0)}%"><span class="dot">${svgI('star')}</span><span class="ml">בוחן</span></a></div>`).join('');drawPath()};
  const drawPath=()=>{const svg=mapBox.querySelector('.mpath');if(!svg||!mapBox.offsetParent)return;const R=mapBox.getBoundingClientRect();const pts=[...mapBox.querySelectorAll('.mnode .dot')].map(d=>{const r=d.getBoundingClientRect();return[r.left+r.width/2-R.left,r.top+r.height/2-R.top]});svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
   let d='',dd='';const doneN=[...mapBox.querySelectorAll('.mnode')].findIndex(n=>!n.classList.contains('done'));pts.forEach((p,i)=>{if(!i){d=`M${p[0]},${p[1]}`;return}const q=pts[i-1],my=(q[1]+p[1])/2;const seg=` C${q[0]},${my} ${p[0]},${my} ${p[0]},${p[1]}`;d+=seg});
   const lim=doneN<0?pts.length:Math.max(1,doneN+1);pts.slice(0,lim).forEach((p,i)=>{if(!i){dd=`M${p[0]},${p[1]}`;return}const q=pts[i-1],my=(q[1]+p[1])/2;dd+=` C${q[0]},${my} ${p[0]},${my} ${p[0]},${p[1]}`});
@@ -3395,15 +3404,22 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
 /* ---------- TOPICS: one presentation = one topic = one page ---------- */
 {const A=window.ATLAS,{S,save,esc,lessons}=A;
  const TOPICS=[
-  {id:'dims',n:1,t:'מימדים וגדלים',sub:'גדלים ויחידות, מסה ומשקל, נפח וצפיפות',src:'מצגת "מימדים וגדלים"',
-   parts:[{ids:['dim-intro','dim-units','quiz-1','dim-prefix','dim-convert','dim-sci','quiz-2','dim-mass','dim-g','quiz-3','dim-volume','dim-density','quiz-4']}]},
+  {id:'dims',n:1,t:'מימדים וגדלים',sub:'גדלים ויחידות, מסה ומשקל, נפח וצפיפות',src:'מצגת "מימדים וגדלים"',built:true,
+   srcl:'מקור: מצגת "מימדים וגדלים" (מבוא למדעים – פיזיקה, ד"ר אסנת רוה).',
+   parts:[{h:'גדלים ויחידות פיזיקליות',ids:['dim-intro','dim-units','quiz-1']},{h:'יחידות מידה והמרות',ids:['dim-prefix','dim-convert','dim-sci','quiz-2']},
+          {h:'מסה ומשקל',ids:['dim-mass','dim-g','quiz-3']},{h:'נפח וצפיפות',ids:['dim-volume','dim-density','quiz-4']}]},
   {id:'forces-1',n:2,t:'כוחות 1',sub:'מדידת כוחות, וקטורים · זיהוי, פירוק וחישוב',src:'מצגת "כוחות 1" ומצגת התוספת',built:true,
+   srcl:'מקורות: מצגת "כוחות 1: מדידת כוחות, וקטורים" (ד"ר אסנת רוה) ומצגת "כוחות ווקטורים: זיהוי, פירוק וחישוב – צעד אחר צעד" (מצגת התוספת).',
    parts:[{h:'מצגת "כוחות 1": מדידת כוחות, וקטורים',ids:['force','mark','line','trig','decomp','space','examples','quiz-5']},
-          {h:'מצגת התוספת: כוחות ווקטורים, זיהוי, פירוק וחישוב צעד אחר צעד',ids:['film','lab','toolbox','quiz-6']}]},
-  {id:'forces-2',n:3,t:'כוחות 2',sub:'חוקי ניוטון',src:'מצגת "כוחות 2"',
-   parts:[{ids:['nw-intro','nw-first','nw-third','quiz-7','nw-types','nw-combo','nw-friction','nw-fricprob','quiz-8','nw-second','nw-secex','quiz-9']}]}];
- const NAME={force:'מהו כוח',mark:'סימון כוח',line:'שקול כוחות על קו אחד',trig:'מבוא לטריגונומטריה',decomp:'פירוק כוח לרכיבים',space:'חיבור כוחות במרחב',examples:'דוגמאות פתורות מהמצגות','quiz-5':'בוחן: מדידת כוחות, וקטורים',film:'סרטון: חיבור כוחות צעד אחר צעד',lab:'מחשבון שיטת הטבלה',toolbox:'ארגז הכלים השלם: גזרו ושמרו','quiz-6':'בוחן: זיהוי, פירוק וחישוב'};
- TOPICS.forEach(T=>{T.ids=T.parts.flatMap(p=>p.ids);T.les=T.ids.filter(i=>lessons.includes(i));T.home=T.built?'#'+T.id:'#'+T.ids[0]});
+          {h:'מצגת התוספת: כוחות ווקטורים, זיהוי, פירוק וחישוב צעד אחר צעד',ids:['film','lab','toolbox','quiz-6'],div:'חלק ב׳'}]},
+  {id:'forces-2',n:3,t:'כוחות 2',sub:'חוקי ניוטון',src:'מצגת "כוחות 2"',built:true,
+   srcl:'מקור: מצגת "כוחות 2: חוקי ניוטון" (ד"ר אסנת רוה).',
+   parts:[{h:'חוק ראשון ושלישי',ids:['nw-intro','nw-first','nw-third','quiz-7']},{h:'סוגי כוחות וחיכוך',ids:['nw-types','nw-combo','nw-friction','nw-fricprob','quiz-8']},
+          {h:'החוק השני של ניוטון',ids:['nw-second','nw-secex','quiz-9']}]}];
+ const NAME={force:'מהו כוח',mark:'סימון כוח',line:'שקול כוחות על קו אחד',trig:'מבוא לטריגונומטריה',decomp:'פירוק כוח לרכיבים',space:'חיבור כוחות במרחב',examples:'דוגמאות פתורות מהמצגות','quiz-5':'בוחן: מדידת כוחות, וקטורים',film:'סרטון: חיבור כוחות צעד אחר צעד',lab:'מחשבון שיטת הטבלה',toolbox:'ארגז הכלים השלם: גזרו ושמרו','quiz-6':'בוחן: זיהוי, פירוק וחישוב',
+  'dim-intro':'פיזיקה וגדלים פיזיקליים','dim-units':'יחידת מידה וסימול','quiz-1':'בוחן: גדלים ויחידות פיזיקליות','dim-prefix':'קידומות','dim-convert':'שיטת מעבר היחידות','dim-sci':'רישום אקספוננציאלי','quiz-2':'בוחן: יחידות מידה והמרות','dim-mass':'מסה ומשקל','dim-g':'תאוצת הכובד g','quiz-3':'בוחן: מסה ומשקל','dim-volume':'נפח ומצבי צבירה','dim-density':'צפיפות','quiz-4':'בוחן: נפח וצפיפות',
+  'nw-intro':'חוקי ניוטון: מבוא','nw-first':'החוק הראשון: התמדה','nw-third':'החוק השלישי: פעולה ותגובה','quiz-7':'בוחן: חוק ראשון ושלישי','nw-types':'סוגי כוחות','nw-combo':'שילוב חוק ראשון ושלישי','nw-friction':'כוח החיכוך','nw-fricprob':'בעיות תנועה עם חיכוך','quiz-8':'בוחן: סוגי כוחות וחיכוך','nw-second':'החוק השני של ניוטון','nw-secex':'דוגמאות לחוק השני','quiz-9':'בוחן: החוק השני של ניוטון'};
+ TOPICS.forEach(T=>{T.ids=T.parts.flatMap(p=>p.ids);T.les=T.ids.filter(i=>lessons.includes(i));T.home='#'+T.id});
  const topicOf=id=>TOPICS.find(T=>T.ids.includes(id));
  const tPct=T=>T.les.filter(i=>S.done[i]).length;
  const tDone=T=>T.les.every(i=>S.done[i]);
@@ -3436,13 +3452,13 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
     <span class="crumb">נושא ${T.n} מתוך ${TOPICS.length} · ${esc(T.src)} · כל תתי־הנושאים כאן בעמוד אחד</span>
     <h1 class="ttl">${esc(T.t)}</h1>
     <p class="goal">${esc(T.sub)}</p>
-    <div class="tmeta"><a class="btn" id="tCont" href="#${T.ids[0]}"></a><span id="tProgM"></span><span>${T.ids.length} תתי־נושאים</span></div>
+    <div class="tmeta"><a class="btn" id="tCont-${T.id}" href="#${T.ids[0]}"></a><span id="tProgM-${T.id}"></span><span>${T.ids.length} תתי־נושאים</span></div>
     <nav class="sub-index" aria-label="תתי־הנושאים בעמוד הזה"><span class="lbl">בעמוד הזה:</span>${idx}</nav>
    </header>`;
   first.before(pg);
   let n=0;
   T.parts.forEach((p,pi)=>{
-   if(pi>0){const d=document.createElement('div');d.className='tpart';d.innerHTML=`<span>חלק ב׳ · ${esc(p.h)}</span>`;pg.append(d)}
+   if(p.div){const d=document.createElement('div');d.className='tpart';d.innerHTML=`<span>${p.div} · ${esc(p.h)}</span>`;pg.append(d)}
    p.ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;n++;
     el.classList.remove('page','act','band','alt','hero');el.classList.add('tsec');el.dataset.sec=n;
     el.querySelectorAll(':scope .pager,:scope .lend,:scope>header.lhead,:scope nav.lnav').forEach(x=>x.remove());
@@ -3454,9 +3470,9 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
     pg.append(el)})});
   const end=document.createElement('footer');end.className='tend';
   const nT=TOPICS[T.n],pT=TOPICS[T.n-2];
-  end.innerHTML=`<div class="tdone"><button type="button" id="tDoneBtn" class="pri"></button><span id="tDoneSt" aria-live="polite"></span></div>
+  end.innerHTML=`<div class="tdone"><button type="button" id="tDoneBtn-${T.id}" class="pri"></button><span id="tDoneSt-${T.id}" aria-live="polite"></span></div>
    <nav class="tnav" aria-label="מעבר בין נושאים">${pT?`<a href="${pT.home}"><small>הנושא הקודם</small>→ ${esc(pT.t)}</a>`:'<span></span>'}${nT?`<a href="${nT.home}"><small>הנושא הבא</small>${esc(nT.t)} ←</a>`:''}</nav>
-   <p class="srcl">מקורות: מצגת "כוחות 1: מדידת כוחות, וקטורים" (ד"ר אסנת רוה) ומצגת "כוחות ווקטורים: זיהוי, פירוק וחישוב – צעד אחר צעד" (מצגת התוספת).</p>`;
+   <p class="srcl">${esc(T.srcl)}</p>`;
   pg.append(end);
   /* ---- notebook layer, only on existing text ---- */
   const q=s=>pg.querySelector(s);
@@ -3478,6 +3494,11 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   pg.querySelectorAll('.simblk').forEach(b=>b.insertAdjacentHTML('afterbegin','<span class="tape t-amber" aria-hidden="true"></span>'));
   pg.querySelectorAll('.fig').forEach((f,i)=>{if(f.closest('.simblk'))return;const w=document.createElement('div');w.className='figwrap';f.before(w);w.append(f);w.insertAdjacentHTML('afterbegin',`<span class="tape ${['t-teal','t-rose','t-plum','t-amber'][i%4]}" aria-hidden="true"></span>`)});
   pg.querySelectorAll('.lbl .mnote').forEach(x=>x.remove());
+  /* topics 1 and 3: key formula circled in red, the slide warning as a sticky note, doodles */
+  [['dim-mass','.formula'],['dim-density','.formula'],['nw-first','.formula'],['nw-second','.formula']].forEach(([id,sel])=>{const f=q('#'+id+' '+sel);if(f&&!f.closest('.circled')){f.classList.add('circled','circ-block');f.insertAdjacentHTML('beforeend',OVAL)}});
+  const w3=q('#nw-third .warn');if(w3){const sn=document.createElement('div');sn.className='stickyn';sn.setAttribute('role','note');sn.innerHTML='<span class="tape t-rose" aria-hidden="true"></span>'+w3.innerHTML;w3.remove();side('nw-third')?.append(sn)}
+  add('nw-friction',`<div aria-hidden="true">${HAND.push.replace('class="doodle"','class="doodle" width="150" height="110"')}</div>`);
+  add('dim-mass',`<div aria-hidden="true">${HAND.spring.replace('class="doodle"','class="doodle" width="120" height="150"')}</div>`);
  });
 }
 
@@ -3549,12 +3570,12 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
     <a class="open-link" href="${T.home}">${T.built?'לפתוח את הנושא':'לפתוח את תת־הנושא הראשון'} <span aria-hidden="true">←</span></a></div>
    </article>`}).join('')+`<article class="card span3 stickc"><span class="tape t-rose" aria-hidden="true"></span><span class="hand" style="font-size:23px;line-height:1.55;display:block;margin-top:6px">"חובה לעבור על החומר של השיעור הקודם לפני תחילת השיעור הבא."</span><div class="foot"><span class="hand" style="color:#c23b34;font-size:18px">מתוך שקף הפתיחה של הקורס ✎</span></div></article>`};
  /* topic page header: continue, progress, sub-index state, stamps, "סיימתי את הנושא" */
- A.topicShow=T=>{const c=$('#tCont');if(!c)return;const last=S.last&&T.ids.includes(S.last)?S.last:null;
+ A.topicShow=T=>{const c=$('#tCont-'+T.id);if(!c)return;const last=S.last&&T.ids.includes(S.last)?S.last:null;
   c.href='#'+(last||T.ids[0]);c.innerHTML=last?`חזרה למקום שעצרתי: ${esc(secName(last))} <span class="arr" aria-hidden="true">←</span>`:`להתחיל מתת־הנושא הראשון <span class="arr" aria-hidden="true">←</span>`;
-  const d=A.tPct(T);$('#tProgM').textContent=d?`סיימתי ${d} מתוך ${T.les.length}`:'עוד לא התחלתי';
+  const d=A.tPct(T);$('#tProgM-'+T.id).textContent=d?`סיימתי ${d} מתוך ${T.les.length}`:'עוד לא התחלתי';
   document.querySelectorAll(`#${T.id} .sub-index a`).forEach(a=>{const id=a.dataset.si,dn=!!S.done[id];a.classList.toggle('done',dn);a.classList.toggle('now',id===last);a.textContent=(dn?'✓ ':'')+a.textContent.replace(/^✓ /,'').replace(/ · כאן אני$/,'')+(id===last?' · כאן אני':'')});
   T.ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;const dn=!!S.done[id];el.querySelector('.sec-title .done-mark').hidden=!dn;let st=el.querySelector(':scope>.stamp');if(dn&&!st)el.insertAdjacentHTML('afterbegin','<span class="stamp">סיימתי</span>');if(!dn&&st)st.remove()});
-  const b=$('#tDoneBtn'),st=$('#tDoneSt');const all=A.tDone(T);b.textContent=all?'ביטול הסימון':'סיימתי את הנושא';st.innerHTML=all?'<span class="stamp">סיימתי</span>':`<span class="muted">מסמן את כל ${T.les.length} תתי־הנושאים כ"סיימתי".</span>`;
+  const b=$('#tDoneBtn-'+T.id),st=$('#tDoneSt-'+T.id);const all=A.tDone(T);b.textContent=all?'ביטול הסימון':'סיימתי את הנושא';st.innerHTML=all?'<span class="stamp">סיימתי</span>':`<span class="muted">מסמן את כל ${T.les.length} תתי־הנושאים כ"סיימתי".</span>`;
   b.onclick=()=>{if(A.tDone(T)){T.les.forEach(i=>delete S.done[i])}else{T.les.forEach(i=>{if(!S.done[i])S.done[i]=A.today()})}save();T.les.forEach(i=>A.refreshLesson(i));A.topicShow(T)}};
 
  addEventListener('hashchange',()=>{const id=location.hash.slice(1).split('/')[0];if(lessons.includes(id)){S.last=id;save()}});
@@ -3681,7 +3702,7 @@ $('#sn').addEventListener('input',sci);document.querySelectorAll('[data-sn]').fo
   document.title=id==='home'?'המחברת שלי · אטלס פיזיקה':T?`${secId?name(secId)+' · ':''}${T.t} · אטלס פיזיקה`:`${pn}${OT?' · '+OT.t:''} · אטלס פיזיקה`;
   const pgr=pg.querySelector(':scope>.pager,:scope>.wrap>.pager,:scope>.wrap.pager');if(pgr){const pv=pages[i-1],nx=pages[i+1];pgr.innerHTML=(pv?`<a href="#${pv.id}">→ ${name(pv.id)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${name(nx.id)} ←</a>`:'')}
   if(mob())setOpen(false);
-  if(tgt){if(T&&secId){A.S.last=secId;A.save()}requestAnimationFrame(()=>tgt.scrollIntoView({block:'start'}))}else if(changed)window.scrollTo(0,0);
+  if(tgt){if(T&&secId){A.S.last=secId;A.save()}requestAnimationFrame(()=>tgt.scrollIntoView({block:'start'}))}else if(changed){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
   if(T&&A.topicShow)A.topicShow(T);
   const TT=A.topicOf?A.topicOf(id)||A.TOPICS.find(t=>t.id===id):null;document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',!!TT&&a.dataset.t===TT.id||(a.dataset.t==='exams'&&/^exam/.test(id))));
   if(id==='review'&&A.renderMist)A.renderMist()};
